@@ -1,0 +1,190 @@
+qid_jabatan,jabatanLabel,judul_artikel_jabatan,qid_orang,orangLabel,judul_artikel,mulai,presisi_mulai,selesai,presisi_selesai,aktif_terverifikasi,perlu_cek_berita,konflik_sumber,id_koreksi,aktif_tidak_pasti,aktif_ganda
+Q109534226,Governor of Bank Indonesia,,Q3498269,Agus Martowardojo,Agus Martowardojo,2013-05-24,11,2018-05-24,11,False,False,,,False,False
+Q109534226,Governor of Bank Indonesia,,Q51417348,Perry Warjiyo,Perry Warjiyo,2018-05-24,11,2026-07-27,11,False,False,,,False,False
+Q102251452,Gubernur Aceh,Gubernur Aceh,Q8064854,Zaini Abdullah,Zaini Abdullah,2012-06-25,11,2017-06-25,11,False,False,,,False,False
+Q102251452,Gubernur Aceh,Gubernur Aceh,Q12500925,Nova Iriansyah,Nova Iriansyah,2020-11-05,11,2022-07-05,11,False,False,,,False,False
+Q102251452,Gubernur Aceh,Gubernur Aceh,Q19723670,Achmad Marzuki,Achmad Marzuki,2022-07-06,11,2024-03-13,11,False,False,,K015,False,False
+Q102251452,Gubernur Aceh,Gubernur Aceh,Q109434839,Safrizal ZA,Safrizal Zakaria Ali,2024-08-22,11,2025-02-12,11,False,False,,K014,False,False
+Q102251452,Gubernur Aceh,Gubernur Aceh,Q17410816,Muzakkir Manaf,Muzakir Manaf,2025-02-12,11,,,True,False,,K016,False,False
+Q98073913,Gubernur Bali,Gubernur Bali,Q54805204,I Wayan Koster,I Wayan Koster,2018-09-05,11,2023-09-05,11,False,False,,,False,False
+Q74520759,Gubernur Banten,Gubernur Banten,Q7296050,Ratu Atut Chosiyah,Ratu Atut Chosiyah,2005-10-20,11,2014-05-13,11,False,False,,,False,False
+Q74520759,Gubernur Banten,Gubernur Banten,Q517317,Rano Karno,Rano Karno,2014-05-13,11,2017-01-11,11,False,False,,,False,False
+Q74520759,Gubernur Banten,Gubernur Banten,Q17411648,Wahidin Halim,Wahidin Halim,2017-05-12,11,2022-05-12,11,False,False,,,False,False
+Q74520759,Gubernur Banten,Gubernur Banten,Q112111127,Al Muktabar,Al Muktabar,2022-05-12,11,,,False,False,,K005,True,False
+Q102251454,Gubernur Bengkulu,Gubernur Bengkulu,Q25467863,Rohidin Mersyah,Rohidin Mersyah,2018-12-10,11,2021-02-12,11,False,False,,,False,False
+Q102251454,Gubernur Bengkulu,Gubernur Bengkulu,Q25467863,Rohidin Mersyah,Rohidin Mersyah,2021-02-25,11,2024-01-01,9,False,False,,K013,False,False
+Q102251455,Gubernur Daerah Istimewa Yogyakarta,,Q2669342,Hamengkubuwana X,Hamengkubuwana X,1998-10-03,11,,,True,False,,K028,False,False
+Q54239443,Gubernur Daerah Khusus Jakarta,Gubernur Daerah Khusus Jakarta,Q3318231,Joko Widodo,Joko Widodo,2012-10-15,11,2014-10-20,11,False,False,,,False,False
+Q54239443,Gubernur Daerah Khusus Jakarta,Gubernur Daerah Khusus Jakarta,Q3701615,Basuki Tjahaja Purnama,Basuki Tjahaja Purnama,2014-11-19,11,2017-05-09,11,False,False,,,False,False
+Q54239443,Gubernur Daerah Khusus Jakarta,Gubernur Daerah Khusus Jakarta,Q19745886,Djarot Saiful Hidayat,Djarot Saiful Hidayat,2017-05-09,11,2017-10-15,11,False,False,,,False,False
+Q54239443,Gubernur Daerah Khusus Jakarta,Gubernur Daerah Khusus Jakarta,Q4263230,Anies Baswedan,Anies Baswedan,2017-10-16,11,2022-10-16,11,False,False,,,False,False
+Q54239443,Gubernur Daerah Khusus Jakarta,Gubernur Daerah Khusus Jakarta,Q16181126,Heru Budi Hartono,Heru Budi Hartono,2022-10-17,11,2024-10-18,11,False,False,,,False,False
+Q54239443,Gubernur Daerah Khusus Jakarta,Gubernur Daerah Khusus Jakarta,Q130394025,Teguh Setyabudi,Teguh Setyabudi,2024-10-18,11,2025-02-20,11,False,False,,,False,False
+Q54239443,Gubernur Daerah Khusus Jakarta,Gubernur Daerah Khusus Jakarta,Q12506342,Pramono Anung,Pramono Anung,2025-02-20,11,,,True,False,,K001,False,False
+Q102251456,Gubernur Gorontalo,Gubernur Gorontalo,Q10860321,Rusli Habibie,Rusli Habibie,2012-01-16,11,2022-05-12,11,False,False,,,False,False
+Q102251456,Gubernur Gorontalo,Gubernur Gorontalo,Q111982395,Hamka Hendra Noer,Hamka Hendra Noer,2022-05-12,11,2023-05-12,11,False,False,,,False,False
+Q102251456,Gubernur Gorontalo,Gubernur Gorontalo,Q129966706,Mohammad Rudy Salahuddin,Mohammad Rudy Salahuddin,2024-05-17,11,2025-02-01,10,False,False,,K017,False,False
+Q97057913,Gubernur Jambi,Gubernur Jambi,Q25466192,Al Haris,Al Haris,2021-07-07,11,,,True,False,,K011,False,False
+Q56843107,Gubernur Jawa Barat,Gubernur Jawa Barat,Q3745,Ahmad Heryawan,Ahmad Heryawan,2008-06-13,11,2018-06-13,11,False,False,,,False,False
+Q56843107,Gubernur Jawa Barat,Gubernur Jawa Barat,Q12498705,Mochamad Iriawan,Mochamad Iriawan,2018-06-18,11,2018-09-05,11,False,False,,,False,False
+Q56843107,Gubernur Jawa Barat,Gubernur Jawa Barat,Q7333042,Ridwan Kamil,Ridwan Kamil,2018-09-05,11,2023-09-05,11,False,False,,,False,False
+Q56843107,Gubernur Jawa Barat,Gubernur Jawa Barat,Q114288861,Bey Machmudin,Bey Machmudin,2023-09-05,11,2025-02-20,11,False,False,,,False,False
+Q56843107,Gubernur Jawa Barat,Gubernur Jawa Barat,Q16174166,Dedi Mulyadi,Dedi Mulyadi,2025-02-20,11,,,True,False,,K002,False,False
+Q74372673,Gubernur Jawa Tengah,Gubernur Jawa Tengah,Q12483474,Ganjar Pranowo,Ganjar Pranowo,2013-08-23,11,2023-09-05,11,False,False,,,False,False
+Q75697178,Gubernur Jawa Timur,Gubernur Jawa Timur,Q7553490,H. Soekarwo,Soekarwo,2009-02-12,11,2019-02-12,11,False,False,,,False,False
+Q75697178,Gubernur Jawa Timur,Gubernur Jawa Timur,Q12491600,Khofifah Indar Parawansa,Khofifah Indar Parawansa,2019-02-13,11,2024-02-01,10,False,False,,K006,False,False
+Q75697178,Gubernur Jawa Timur,Gubernur Jawa Timur,Q124610108,Adhy Karyono,Adhy Karyono,2024-02-13,11,2025-02-20,11,False,False,mulai: Wikidata 2024-02-13 vs Wikipedia 2024-02-16,K008;K009,False,False
+Q75697178,Gubernur Jawa Timur,Gubernur Jawa Timur,Q12491600,Khofifah Indar Parawansa,Khofifah Indar Parawansa,2025-02-20,11,,,True,False,,K007,False,False
+Q56152803,Gubernur Kalimantan Barat,Gubernur Kalimantan Barat,Q17411498,Sutarmidji,Sutarmidji,2018-09-05,11,2023-09-05,11,False,False,,,False,False
+Q102251461,Gubernur Kalimantan Selatan,Gubernur Kalimantan Selatan,Q10860263,Rudy Ariffin,Rudy Ariffin,2010-08-05,11,2015-08-05,11,False,False,,,False,False
+Q102251461,Gubernur Kalimantan Selatan,Gubernur Kalimantan Selatan,Q25467522,Sahbirin Noor,Sahbirin Noor,2016-02-12,11,2024-11-13,11,False,False,,K018,False,False
+Q102251461,Gubernur Kalimantan Selatan,Gubernur Kalimantan Selatan,Q109434839,Safrizal ZA,Safrizal Zakaria Ali,2021-02-18,11,2021-08-25,11,False,False,,,False,False
+Q65941697,Gubernur Kalimantan Tengah,Gubernur Kalimantan Tengah,Q25469637,Sugianto Sabran,Sugianto Sabran,2016-05-25,11,2025-02-20,11,False,False,,K003,False,False
+Q102251462,Gubernur Kalimantan Timur,Gubernur Kalimantan Timur,Q12486828,Isran Noor,Isran Noor,2018-10-01,11,2023-10-01,11,False,False,,,False,False
+Q97097789,Gubernur Kalimantan Utara,Gubernur Kalimantan Utara,Q130394025,Teguh Setyabudi,Teguh Setyabudi,2020-09-26,11,2020-12-05,11,False,False,,,False,False
+Q97097789,Gubernur Kalimantan Utara,Gubernur Kalimantan Utara,Q107366847,Zainal Arifin Paliwang,Zainal Arifin Paliwang,2021-02-15,11,,,True,False,,K012,False,False
+Q102251466,Gubernur Kepulauan Bangka Belitung,Gubernur Kepulauan Bangka Belitung,Q25468911,Erzaldi Rosman Djohan,Erzaldi Rosman Djohan,2017-05-12,11,2022-05-12,11,False,False,,,False,False
+Q102251466,Gubernur Kepulauan Bangka Belitung,Gubernur Kepulauan Bangka Belitung,Q112111125,Ridwan Djamaluddin,Ridwan Djamaluddin,2022-05-12,11,2023-03-30,11,False,False,,,False,False
+Q102251466,Gubernur Kepulauan Bangka Belitung,Gubernur Kepulauan Bangka Belitung,Q109434839,Safrizal ZA,Safrizal Zakaria Ali,2023-11-13,11,2024-08-22,11,False,False,,,False,False
+Q102251467,Gubernur Kepulauan Riau,Gubernur Kepulauan Riau,Q10860139,Muhammad Sani,Muhammad Sani,2010-08-19,11,2016-04-08,11,False,False,,,False,False
+Q102251467,Gubernur Kepulauan Riau,Gubernur Kepulauan Riau,Q49250480,Ansar Ahmad,Ansar Ahmad (politikus Indonesia),2021-02-25,11,,,True,False,,K019,False,False
+Q102251468,Gubernur Lampung,Gubernur Lampung,Q56416583,Arinal Djunaidi,Arinal Djunaidi,2019-06-12,11,2024-01-01,9,False,False,,K022,False,False
+Q102251468,Gubernur Lampung,Gubernur Lampung,Q123874198,Rahmat Mirzani Djausal,Rahmat Mirzani Djausal,2025-02-20,11,,,True,False,,K021,False,False
+Q74254596,Gubernur Maluku,Gubernur Maluku,Q17411195,Said Assagaff,Said Assagaff,2014-03-10,11,2019-03-10,11,False,False,,,False,False
+Q74254596,Gubernur Maluku,Gubernur Maluku,Q19943861,Murad Ismail,Murad Ismail,2019-04-24,11,,,False,False,,K004,True,False
+Q102251470,Gubernur Maluku Utara,Gubernur Maluku Utara,Q16162222,Abdul Ghani Kasuba,Abdul Ghani Kasuba,2014-05-05,11,2023-12-20,11,False,False,,,False,False
+Q102251470,Gubernur Maluku Utara,Gubernur Maluku Utara,Q131406018,Sherly Tjoanda,Sherly Tjoanda,2025-02-20,11,,,True,False,,K020,False,False
+Q102251471,Gubernur Nusa Tenggara Barat,Gubernur Nusa Tenggara Barat,Q49255869,Zulkieflimansyah,Zulkieflimansyah,2018-09-19,11,2023-09-19,11,False,False,,,False,False
+Q98073406,Gubernur Nusa Tenggara Timur,Gubernur Nusa Tenggara Timur,Q18421325,Victor Laiskodat,Viktor Laiskodat,2018-09-05,11,2023-09-05,11,False,False,,,False,False
+Q75697367,Gubernur Papua,Gubernur Papua,Q12495539,Lukas Enembe,Lukas Enembe,2013-04-09,11,2023-01-11,11,False,False,,,False,False
+Q75697563,Gubernur Papua Barat,Gubernur Papua Barat,Q16175168,Dominggus Mandacan,Dominggus Mandacan,2017-05-12,11,2022-05-12,11,False,False,,,False,False
+Q75697563,Gubernur Papua Barat,Gubernur Papua Barat,Q12503830,Paulus Waterpauw,Paulus Waterpauw,2022-05-12,11,2023-11-01,11,False,False,,,False,False
+Q75697563,Gubernur Papua Barat,Gubernur Papua Barat,Q16175168,Dominggus Mandacan,Dominggus Mandacan,2025-02-20,11,,,True,False,,K010,False,False
+Q116531663,Gubernur Papua Barat Daya,Gubernur Papua Barat Daya,Q115653921,Muhammad Musa'ad,Muhammad Musa'ad,2022-12-09,11,2025-02-20,11,False,False,,K027,False,False
+Q115165781,Gubernur Papua Pegunungan,Gubernur Papua Pegunungan,Q115165776,Nikolaus Kondomo,Nikolaus Kondomo,2022-11-11,11,2023-11-13,11,False,False,,,False,False
+Q115165781,Gubernur Papua Pegunungan,Gubernur Papua Pegunungan,Q12523641,Velix Wanggai,Velix Wanggai,2023-11-13,11,2025-03-26,11,False,False,mulai: Wikidata 2023-11-13 vs Wikipedia 2023-11-12,K025;K026,False,False
+Q115165725,Gubernur Papua Selatan,Gubernur Papua Selatan,Q97374063,Apolo Safanpo,Apolo Safanpo,2022-11-11,11,2024-01-01,9,False,False,,K023,False,False
+Q115165725,Gubernur Papua Selatan,Gubernur Papua Selatan,Q97374063,Apolo Safanpo,Apolo Safanpo,2025-02-20,11,,,True,False,,K024,False,False
+Q15939406,Gubernur Riau,Gubernur Riau,Q15939327,Annas Maamun,Annas Maamun,2014-02-19,11,2016-04-29,11,False,False,,,False,False
+Q15939406,Gubernur Riau,Gubernur Riau,Q61119218,Syamsuar,Syamsuar,2019-02-20,11,2023-11-03,11,False,False,,,False,False
+Q15939406,Gubernur Riau,Gubernur Riau,Q120221128,Abdul Wahid,Abdul Wahid (politikus),2025-02-20,11,2025-11-05,11,False,False,,,False,False
+Q102251474,Gubernur Sulawesi Barat,Gubernur Sulawesi Barat,Q40168296,Ali Baal Masdar,Ali Baal Masdar,2017-05-12,11,2022-05-12,11,False,False,,,False,False
+Q102251474,Gubernur Sulawesi Barat,Gubernur Sulawesi Barat,Q109435196,Akmal Malik,Akmal Malik,2022-05-12,11,2023-05-12,11,False,False,,,False,False
+Q74374433,Gubernur Sulawesi Selatan,Gubernur Sulawesi Selatan,Q10860301,Syahrul Yasin Limpo,Syahrul Yasin Limpo,2008-04-08,11,2018-04-08,11,False,False,,,False,False
+Q74374433,Gubernur Sulawesi Selatan,Gubernur Sulawesi Selatan,Q19752310,Nurdin Abdullah,Nurdin Abdullah,2018-09-05,11,2021-02-26,11,False,False,,,False,False
+Q74374433,Gubernur Sulawesi Selatan,Gubernur Sulawesi Selatan,Q49252587,Andi Sudirman Sulaiman,Andi Sudirman Sulaiman,2022-03-10,11,2023-09-05,11,False,False,,,False,False
+Q102251475,Gubernur Sulawesi Tengah,Gubernur Sulawesi Tengah,Q12509193,Rusdi Mastura,Rusdy Mastura,2021-06-16,11,2025-01-01,9,False,False,,K046,False,False
+Q102251478,Gubernur Sulawesi Tenggara,Gubernur Sulawesi Tenggara,Q130394025,Teguh Setyabudi,Teguh Setyabudi,2018-02-18,11,2018-09-05,11,False,False,,,False,False
+Q102251478,Gubernur Sulawesi Tenggara,Gubernur Sulawesi Tenggara,Q12471485,Ali Mazi,Ali Mazi,2018-09-05,11,2023-09-05,11,False,False,,,False,False
+Q20668532,Gubernur Sulawesi Utara,Gubernur Sulawesi Utara,Q10860275,Sinyo Harry Sarundajang,Sinyo Harry Sarundajang,2010-09-14,11,2015-09-20,11,False,False,,,False,False
+Q20668532,Gubernur Sulawesi Utara,Gubernur Sulawesi Utara,Q25467525,Olly Dondokambey,Olly Dondokambey,2016-02-12,11,2021-02-12,11,False,False,,,False,False
+Q20668532,Gubernur Sulawesi Utara,Gubernur Sulawesi Utara,Q25467525,Olly Dondokambey,Olly Dondokambey,2021-02-15,11,2025-02-19,11,False,False,,K043,False,False
+Q20668532,Gubernur Sulawesi Utara,Gubernur Sulawesi Utara,Q85995331,Yulius Selvanus,Yulius Selvanus,2025-02-20,11,,,True,False,,K042,False,False
+Q102251479,Gubernur Sumatera Barat,Gubernur Sumatera Barat,Q4213590,Irwan Prayitno,Irwan Prayitno,2010-08-15,11,2015-08-15,11,False,False,,,False,False
+Q102251479,Gubernur Sumatera Barat,Gubernur Sumatera Barat,Q4213590,Irwan Prayitno,Irwan Prayitno,2016-02-12,11,2021-02-12,11,False,False,,,False,False
+Q102251479,Gubernur Sumatera Barat,Gubernur Sumatera Barat,Q17410383,Mahyeldi,Mahyeldi Ansharullah,2021-02-25,11,,,True,False,,K047,False,False
+Q98766672,Gubernur Sumatera Selatan,Gubernur Sumatera Selatan,Q4717563,Alex Noerdin,Alex Noerdin,2008-11-07,11,2018-09-21,11,False,False,,,False,False
+Q98766672,Gubernur Sumatera Selatan,Gubernur Sumatera Selatan,Q16180910,Herman Deru,Herman Deru,2018-10-01,11,2023-10-01,11,False,False,,,False,False
+Q66716873,Gubernur Sumatera Utara,Gubernur Sumatera Utara,Q19725548,Edy Rahmayadi,Edy Rahmayadi,2018-09-05,11,2023-09-05,11,False,False,,,False,False
+Q66716873,Gubernur Sumatera Utara,Gubernur Sumatera Utara,Q54200649,Bobby Nasution,Bobby Nasution,2025-02-20,11,,,True,False,,K045,False,False
+Q16184207,Jaksa Agung Indonesia,Jaksa Agung Republik Indonesia,Q12474901,Basrief Arief,Basrief Arief,2010-11-26,11,2014-10-20,11,False,False,,,False,False
+Q16184207,Jaksa Agung Indonesia,Jaksa Agung Republik Indonesia,Q19747237,Muhammad Prasetyo,Muhammad Prasetyo,2014-11-20,11,2019-10-21,11,False,False,,,False,False
+Q16184207,Jaksa Agung Indonesia,Jaksa Agung Republik Indonesia,Q83236699,ST Burhanuddin,Sanitiar Burhanuddin,2019-10-23,11,,,True,False,,K041,False,False
+Q136532288,Kepala Badan Gizi Nasional,Kepala Badan Gizi Nasional,Q136532231,Dadan Hindayana,Dadan Hindayana,2024-08-19,11,2026-06-02,11,False,False,,,False,False
+Q136532288,Kepala Badan Gizi Nasional,Kepala Badan Gizi Nasional,Q136417091,Nanik Sudaryati Deyang,Nanik Sudaryati Deyang,2026-06-02,11,2026-07-22,11,False,False,,,False,False
+Q136532288,Kepala Badan Gizi Nasional,Kepala Badan Gizi Nasional,Q127599362,Sudaryono,Sudaryono,2026-07-22,11,,,True,False,,K051,False,False
+Q25453522,Kepala Badan Intelijen Negara,Kepala Badan Intelijen Negara,Q12477379,Budi Gunawan,Budi Gunawan,2016-09-09,11,2024-10-20,11,False,False,,,False,False
+Q65210450,Kepala Badan Kepegawaian Negara,Kepala Badan Kepegawaian Negara,Q25464761,Bima Haria Wibisana,Bima Haria Wibisana,2015-05-15,11,2021-07-16,11,False,False,,,False,False
+Q108299939,Kepala Badan Koordinasi Penanaman Modal,,Q65204620,Bahlil Lahadalia,Bahlil Lahadalia,2019-10-23,11,2024-08-19,11,False,False,,K035,False,False
+Q26736167,Kepala Badan Pusat Statistik Indonesia,,Q26736156,Suryamin,,2012-02-21,11,2015-01-01,9,False,False,,,False,False
+Q26736167,Kepala Badan Pusat Statistik Indonesia,,Q118234645,Suhariyanto,,2015-01-01,9,2021-01-01,9,False,False,,,False,False
+Q26736167,Kepala Badan Pusat Statistik Indonesia,,Q114243753,Margo Yuwono,,2021-01-01,9,,,False,False,,K030,True,False
+Q11282034,Kepala Kepolisian Negara Republik Indonesia,Kepala Kepolisian Negara Republik Indonesia,Q12486250,Idham Azis,Idham Azis,2019-11-01,11,2021-01-27,11,False,False,,,False,False
+Q11282034,Kepala Kepolisian Negara Republik Indonesia,Kepala Kepolisian Negara Republik Indonesia,Q28723955,Listyo Sigit Prabowo,Listyo Sigit Prabowo,2021-01-07,11,2026-10-01,11,False,False,,,False,False
+Q11282034,Kepala Kepolisian Negara Republik Indonesia,Kepala Kepolisian Negara Republik Indonesia,Q56399428,Suyudi Ario Seto,Suyudi Ario Seto,2026-10-01,11,,,True,False,,K040,False,False
+Q58856162,Menteri Agama Republik Indonesia,Menteri Agama Indonesia,Q12482714,Fahrul Razi,Fachrul Razi (militer),2019-10-23,11,2020-12-23,11,False,False,,,False,False
+Q58856162,Menteri Agama Republik Indonesia,Menteri Agama Indonesia,Q56391957,Yaqut Cholil Qoumas,Yaqut Cholil Qoumas,2020-12-23,11,2024-10-20,11,False,False,,K044,False,False
+Q108300192,Menteri Agraria dan Tata Ruang,,Q12515797,Sofyan Djalil,Sofyan Djalil,2016-07-27,11,2022-06-15,11,False,False,,,False,False
+Q108300192,Menteri Agraria dan Tata Ruang,,Q25469937,Hadi Tjahjanto,Hadi Tjahjanto,2022-06-15,11,2024-02-21,11,False,False,mulai: Wikidata/artikel kabinet 2022-06-15 vs artikel Hadi Tjahjanto 2022-06-21,K037;K038,False,False
+Q108299837,Menteri BUMN,,Q4252078,Dahlan Iskan,Dahlan Iskan,2011-10-19,11,2014-10-24,11,False,False,,,False,False
+Q108299837,Menteri BUMN,,Q5388188,Erick Thohir,Erick Thohir,2019-10-23,11,2025-09-17,11,False,False,,K034,False,False
+Q16861769,Menteri Dalam Negeri,,Q5519592,Gamawan Fauzi,Gamawan Fauzi,2009-10-22,11,2014-10-20,11,False,False,,,False,False
+Q16861769,Menteri Dalam Negeri,,Q12521725,Tjahjo Kumolo,Tjahjo Kumolo,2014-10-27,11,2019-10-18,11,False,False,,,False,False
+Q16861769,Menteri Dalam Negeri,,Q12521705,Muhammad Tito Karnavian,Tito Karnavian,2019-10-23,11,,,True,False,,K029,False,False
+Q108298100,Menteri Energi dan Sumber Daya Mineral Indonesia,Menteri Energi dan Sumber Daya Mineral Indonesia,Q14917375,Luhut Binsar Panjaitan,Luhut Binsar Pandjaitan,2016-08-15,11,2016-10-14,11,False,False,,,False,False
+Q108298100,Menteri Energi dan Sumber Daya Mineral Indonesia,Menteri Energi dan Sumber Daya Mineral Indonesia,Q12472460,Arifin Tasrif,Arifin Tasrif,2019-10-23,11,2024-08-19,11,False,False,,,False,False
+Q131694861,Menteri Hukum Indonesia,Menteri Hukum Indonesia,Q123290568,Supratman Andi Agtas,Supratman Andi Agtas,2024-10-21,11,,,True,False,,K050,False,False
+Q53920130,Menteri Hukum dan Hak Asasi Manusia Republik Indonesia,,Q12525045,Yasonna Laoly,Yasonna Laoly,2014-10-27,11,2019-09-30,11,False,False,,,False,False
+Q53920130,Menteri Hukum dan Hak Asasi Manusia Republik Indonesia,,Q12525045,Yasonna Laoly,Yasonna Laoly,2019-10-23,11,2024-08-19,11,False,False,,K031,False,False
+Q53920130,Menteri Hukum dan Hak Asasi Manusia Republik Indonesia,,Q123290568,Supratman Andi Agtas,Supratman Andi Agtas,2024-08-19,11,2024-10-20,11,False,False,,,False,False
+Q108299924,Menteri Investasi dan Hilirisasi Indonesia,Menteri Investasi dan Hilirisasi Indonesia,Q65204620,Bahlil Lahadalia,Bahlil Lahadalia,2021-04-28,11,2024-08-19,11,False,False,,K036,False,False
+Q108298341,Menteri Kelautan dan Perikanan Republik Indonesia,Menteri Kelautan dan Perikanan Indonesia,Q72086432,Edhy Prabowo,Edhy Prabowo,2019-10-23,11,2020-11-26,11,False,False,,,False,False
+Q108298341,Menteri Kelautan dan Perikanan Republik Indonesia,Menteri Kelautan dan Perikanan Indonesia,Q73854259,Wahyu Sakti Trenggono,Sakti Wahyu Trenggono,2020-12-23,11,,,True,False,,K048,False,False
+Q108298729,Menteri Kesehatan Indonesia,Menteri Kesehatan Indonesia,Q12499835,Nafsiah Mboi,Nafsiah Mboi,2012-06-14,11,2014-10-20,11,False,False,,,False,False
+Q108298729,Menteri Kesehatan Indonesia,Menteri Kesehatan Indonesia,Q13095464,Nila Moeloek,Nila Moeloek,2014-10-27,11,2019-10-20,11,False,False,,,False,False
+Q108298729,Menteri Kesehatan Indonesia,Menteri Kesehatan Indonesia,Q72040942,Terawan Agus Putranto,Terawan Agus Putranto,2019-10-23,11,2020-12-23,11,False,False,,,False,False
+Q108298729,Menteri Kesehatan Indonesia,Menteri Kesehatan Indonesia,Q85989277,Budi Gunadi Sadikin,Budi Gunadi Sadikin,2020-12-23,11,,,True,False,,K049,False,False
+Q108298641,Menteri Ketenagakerjaan,,Q17410595,Ida Fauziyah,Ida Fauziyah,2019-10-23,11,2024-10-20,11,False,False,,K033,False,False
+Q57948304,Menteri Keuangan,Menteri Keuangan Indonesia,Q12499347,Muhammad Chatib Basri,Chatib Basri,2013-05-21,11,2014-11-20,11,False,False,,,False,False
+Q57948304,Menteri Keuangan,Menteri Keuangan Indonesia,Q16169810,Bambang Brodjonegoro,Bambang Brodjonegoro,2014-10-27,11,2016-07-27,11,False,False,,,False,False
+Q57948304,Menteri Keuangan,Menteri Keuangan Indonesia,Q3177708,Sri Mulyani Indrawati,Sri Mulyani,2016-07-27,11,2025-09-08,11,False,False,,,False,False
+Q57948304,Menteri Keuangan,Menteri Keuangan Indonesia,Q117349989,Purbaya Yudhi Sadewa,Purbaya Yudhi Sadewa,2025-09-08,11,2026-09-14,11,False,False,,,False,False
+Q57729161,Menteri Komunikasi dan dan Digital,,Q4250974,Tifatul Sembiring,Tifatul Sembiring,2009-10-22,11,2014-10-27,11,False,False,,,False,False
+Q57729161,Menteri Komunikasi dan dan Digital,,Q72119052,Johnny G. Plate,Johnny Gerard Plate,2019-10-23,11,2023-05-17,11,False,False,,,False,False
+Q57729161,Menteri Komunikasi dan dan Digital,,Q56416296,Budi Arie Setiadi,Budi Arie Setiadi,2023-07-17,11,2024-10-20,11,False,False,,K032,False,False
+Q108300471,Menteri Koordinator Bidang Kemaritiman dan Investasi,,Q14917375,Luhut Binsar Panjaitan,Luhut Binsar Pandjaitan,2016-07-27,11,2024-10-20,11,False,False,,K039,False,False
+Q138719519,Menteri Koordinator Bidang Pembangunan Manusia dan Kebudayaan,,Q12506406,Pratikno,Pratikno,2024-10-21,11,2026-10-01,11,False,False,,,False,False
+Q108300292,Menteri Koordinator Bidang Politik dan Keamanan,,Q14917375,Luhut Binsar Panjaitan,Luhut Binsar Pandjaitan,2015-08-12,11,2016-07-27,11,False,False,,,False,False
+Q108300292,Menteri Koordinator Bidang Politik dan Keamanan,,Q6892160,Mahfud MD,Mahfud MD,2019-10-23,11,2024-02-01,10,False,False,,K069,False,False
+Q108300292,Menteri Koordinator Bidang Politik dan Keamanan,,Q12477379,Budi Gunawan,Budi Gunawan,2024-10-21,11,2025-09-08,11,False,False,,,False,False
+Q108298235,Menteri Lingkungan Hidup dan Kehutanan Indonesia,Menteri Lingkungan Hidup dan Kehutanan Indonesia,Q18421248,Siti Nurbaya Bakar,Siti Nurbaya Bakar,2014-10-27,11,2024-10-20,11,False,False,,K061,False,False
+Q19827130,Menteri Luar Negeri,Menteri Luar Negeri Indonesia,Q58290,Marty Natalegawa,Marty Natalegawa,2009-10-22,11,2014-10-20,11,False,False,,,False,False
+Q19827130,Menteri Luar Negeri,Menteri Luar Negeri Indonesia,Q18342668,Retno Marsudi,Retno Marsudi,2014-10-27,11,2024-10-20,11,False,False,,,False,False
+Q19827130,Menteri Luar Negeri,Menteri Luar Negeri Indonesia,Q96987568,Sugiono,Sugiono (politikus),2024-10-01,10,2026-10-01,11,False,False,,,False,False
+Q19827130,Menteri Luar Negeri,Menteri Luar Negeri Indonesia,Q109752012,Arrmanatha Nasir,Arrmanatha Nasir,2026-10-01,11,,,True,False,,K055,False,False
+Q108299861,Menteri Pariwisata dan Ekonomi Kreatif,,Q12524647,Wishnutama,Wishnutama,2019-10-23,11,2020-12-23,11,False,False,,,False,False
+Q108299861,Menteri Pariwisata dan Ekonomi Kreatif,,Q7416335,Sandiaga Uno,Sandiaga Uno,2020-12-23,11,2024-10-20,11,False,False,,,False,False
+Q108298684,Menteri Pekerjaan Umum,,Q18421298,Basuki Hadimuljono,Basuki Hadimuljono,2014-10-27,11,2024-10-20,11,False,False,,K067,False,False
+Q108299899,Menteri Pemuda dan Olah Raga,,Q72061950,Zainudin Amali,Zainudin Amali,2019-10-23,11,2023-03-13,11,False,False,,,False,False
+Q108299788,Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi,Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi Republik Indonesia,Q12521725,Tjahjo Kumolo,Tjahjo Kumolo,2019-10-23,11,2022-07-01,11,False,False,,,False,False
+Q108299788,Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi,Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi Republik Indonesia,Q6892160,Mahfud MD,Mahfud MD,2022-06-24,11,2022-07-04,11,False,False,,,False,False
+Q19752438,Menteri Pendidikan Dasar dan Kebudayaan Indonesia,Menteri Pendidikan Dasar Indonesia,Q26236935,Muhadjir Effendy,Muhadjir Effendy,2016-07-27,11,2019-10-20,11,False,False,,,False,False
+Q19752438,Menteri Pendidikan Dasar dan Kebudayaan Indonesia,Menteri Pendidikan Dasar Indonesia,Q25464675,Nadiem Makarim,Nadiem Makarim,2019-10-23,11,2021-04-28,11,False,False,,,False,False
+Q12479877,Menteri Pendidikan dan Kebudayaan Indonesia,Daftar Menteri Pendidikan Dasar dan Menengah Indonesia,Q4263230,Anies Baswedan,Anies Baswedan,2014-10-20,11,2016-07-27,11,False,False,,,False,False
+Q12479877,Menteri Pendidikan dan Kebudayaan Indonesia,Daftar Menteri Pendidikan Dasar dan Menengah Indonesia,Q25464675,Nadiem Makarim,Nadiem Makarim,2021-04-28,11,2024-10-20,11,False,False,,K054,False,False
+Q108298162,Menteri Perdagangan,,Q12499368,Muhammad Lutfi,Muhammad Lutfi,2014-02-14,11,2014-10-20,11,False,False,,,False,False
+Q108298162,Menteri Perdagangan,,Q19943079,Enggartiasto Lukita,Enggartiasto Lukita,2016-07-27,11,2019-10-20,11,False,False,,,False,False
+Q108298162,Menteri Perdagangan,,Q72087658,Agus Suparmanto,Agus Suparmanto,2019-10-23,11,2020-12-23,11,False,False,,,False,False
+Q108298162,Menteri Perdagangan,,Q12499368,Muhammad Lutfi,Muhammad Lutfi,2020-12-23,11,2022-06-15,11,False,False,,,False,False
+Q108298162,Menteri Perdagangan,,Q4260406,Zulkifli Hasan,Zulkifli Hasan,2022-06-15,11,2024-10-20,11,False,False,,K065,False,False
+Q108298162,Menteri Perdagangan,,Q130604835,Budi Santoso,Budi Santoso (birokrat),2024-10-21,11,,,True,False,mulai: Wikidata/artikel kabinet 2024-10-21 vs artikel Budi Santoso 2024-10-22,K063;K064,False,False
+Q108299521,Menteri Perencanaan Pembangunan Nasional Indonesia,,Q16169810,Bambang Brodjonegoro,Bambang Brodjonegoro,2016-07-27,11,2019-10-20,11,False,False,,,False,False
+Q108299521,Menteri Perencanaan Pembangunan Nasional Indonesia,,Q12516581,Suharso Monoarfa,Suharso Monoarfa,2019-10-23,11,2024-10-20,11,False,False,,K068,False,False
+Q57946840,Menteri Perhubungan Indonesia,Menteri Perhubungan Indonesia,Q12473898,Bambang Susantono,Bambang Susantono,2014-10-01,11,2014-10-20,11,False,False,,,False,False
+Q57946840,Menteri Perhubungan Indonesia,Menteri Perhubungan Indonesia,Q28723650,Budi Karya Sumadi,Budi Karya Sumadi,2016-07-27,11,2024-10-20,11,False,False,,K057,False,False
+Q108300310,Menteri Perindustrian,Menteri Perindustrian Indonesia,Q19745898,Saleh Husin,Saleh Husin,2014-10-27,11,2016-07-27,11,False,False,,K066,False,False
+Q108300310,Menteri Perindustrian,Menteri Perindustrian Indonesia,Q12471140,Airlangga Hartarto,Airlangga Hartarto,2016-07-27,11,2019-10-20,11,False,False,,,False,False
+Q108300310,Menteri Perindustrian,Menteri Perindustrian Indonesia,Q12470931,Agus Gumiwang Kartasasmita,Agus Gumiwang Kartasasmita,2019-10-23,11,2026-10-01,11,False,False,,K058;K059,False,False
+Q29076377,Menteri Pertahanan,Menteri Pertahanan Indonesia,Q4251398,Purnomo Yusgiantoro,Purnomo Yusgiantoro,2009-10-22,11,2014-10-20,11,False,False,,,False,False
+Q29076377,Menteri Pertahanan,Menteri Pertahanan Indonesia,Q7419814,Ryamizard Ryacudu,Ryamizard Ryacudu,2014-10-27,11,2019-10-20,11,False,False,,,False,False
+Q29076377,Menteri Pertahanan,Menteri Pertahanan Indonesia,Q2107268,Prabowo Subianto,Prabowo Subianto,2019-10-23,11,2024-10-20,11,False,False,,,False,False
+Q29076377,Menteri Pertahanan,Menteri Pertahanan Indonesia,Q12515621,Sjafrie Sjamsoeddin,Sjafrie Sjamsoeddin,2024-10-21,11,,,True,False,,K056,False,False
+Q108298207,Menteri Pertanian,,Q19752868,Andi Amran Sulaiman,Andi Amran Sulaiman,2014-10-27,11,2019-10-23,11,False,False,,,False,False
+Q108298207,Menteri Pertanian,,Q10860301,Syahrul Yasin Limpo,Syahrul Yasin Limpo,2019-10-23,11,2023-10-06,11,False,False,,,False,False
+Q108298207,Menteri Pertanian,,Q19752868,Andi Amran Sulaiman,Andi Amran Sulaiman,2023-10-25,11,2026-12-11,11,False,False,,K071;K072,False,False
+Q108299386,Menteri Riset dan Teknologi,,Q16169810,Bambang Brodjonegoro,Bambang Brodjonegoro,2019-10-23,11,2021-04-28,11,False,False,,,False,False
+Q53938865,Menteri Sekretaris Negara Republik Indonesia,,Q13097278,Sudi Silalahi,Sudi Silalahi,2009-10-22,11,2014-10-20,11,False,False,,,False,False
+Q53938865,Menteri Sekretaris Negara Republik Indonesia,,Q12506406,Pratikno,Pratikno,2014-10-27,11,2024-10-20,11,False,False,,K062,False,False
+Q108298107,Menteri Sosial Indonesia,Menteri Sosial Indonesia,Q12470931,Agus Gumiwang Kartasasmita,Agus Gumiwang Kartasasmita,2018-08-24,11,2019-10-20,11,False,False,,,False,False
+Q108298107,Menteri Sosial Indonesia,Menteri Sosial Indonesia,Q72061436,Juliari Batubara,Juliari Batubara,2019-10-23,11,2020-12-06,11,False,False,,,False,False
+Q108298107,Menteri Sosial Indonesia,Menteri Sosial Indonesia,Q12522317,Tri Rismaharini,Tri Rismaharini,2020-12-23,11,2024-09-06,11,False,False,,K060,False,False
+Q11281667,Panglima Tentara Nasional Indonesia,Panglima Tentara Nasional Indonesia,Q12498731,Moeldoko,Moeldoko,2013-08-30,11,2015-07-08,11,False,False,,,False,False
+Q11281667,Panglima Tentara Nasional Indonesia,Panglima Tentara Nasional Indonesia,Q25469937,Hadi Tjahjanto,Hadi Tjahjanto,2017-12-08,11,2021-11-17,11,False,False,,,False,False
+Q11281667,Panglima Tentara Nasional Indonesia,Panglima Tentara Nasional Indonesia,Q18421241,Andika Perkasa,Andika Perkasa,2021-11-17,11,2022-12-19,11,False,False,,,False,False
+Q11281667,Panglima Tentara Nasional Indonesia,Panglima Tentara Nasional Indonesia,Q49252573,Yudo Margono,Yudo Margono,2022-12-19,11,2023-11-22,11,False,False,,,False,False
+Q11755916,Presiden Indonesia,Presiden Indonesia,Q57405,Susilo Bambang Yudhoyono,Susilo Bambang Yudhoyono,2004-10-20,11,2014-10-20,11,False,False,,,False,False
+Q11755916,Presiden Indonesia,Presiden Indonesia,Q3318231,Joko Widodo,Joko Widodo,2014-10-20,11,2024-10-20,11,False,False,,,False,False
+Q11755916,Presiden Indonesia,Presiden Indonesia,Q2107268,Prabowo Subianto,Prabowo Subianto,2024-10-20,11,,,True,False,,K053,False,False
+Q3543445,Wakil Presiden Indonesia,Wakil Presiden Indonesia,Q12497177,Ma'ruf Amin,Ma'ruf Amin,2019-10-20,11,2024-10-20,11,False,False,,,False,False
+Q3543445,Wakil Presiden Indonesia,Wakil Presiden Indonesia,Q18342893,Gibran Rakabuming Raka,Gibran Rakabuming Raka,2024-10-20,11,2026-11-11,11,False,False,selesai: Wikidata 2026-11-11 vs Wikipedia 2026-11-10 (menyatakan mundur),K070,False,False
+Q3543445,Wakil Presiden Indonesia,Wakil Presiden Indonesia,Q19752868,Andi Amran Sulaiman,Andi Amran Sulaiman,2026-12-11,11,,,True,False,,K052,False,False

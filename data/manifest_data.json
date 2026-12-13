@@ -1,0 +1,20 @@
+{
+  "dibuat": "2026-12-13",
+  "file": {
+    "fakta_jabatan.csv": {
+      "sumber": "Wikidata (P39/P580/P582)",
+      "lisensi": "CC0",
+      "sha256": "0c862e79eaa5780683ea742551c0c81498a11c51c3293a3b29132facc1d5ef53"
+    },
+    "koreksi_fakta_manual.csv": {
+      "sumber": "Koreksi manual dengan bukti dari korpus.jsonl (Wikipedia bahasa Indonesia, revid per baris)",
+      "lisensi": "CC BY-SA 4.0 (kutipan Wikipedia)",
+      "sha256": "15549e33ba3933e96a31902fefbcd2fd1dc1f2ff1618d77e2a68e900dd09e008"
+    },
+    "fakta_jabatan_v2.csv": {
+      "sumber": "fakta_jabatan.csv + koreksi_fakta_manual.csv",
+      "lisensi": "CC0 + CC BY-SA 4.0",
+      "sha256": "11ad7d1bd8f0f9d8b82229486593716c9444aebfbe9583e0eeb96e7936ea293f"
+    }
+  }
+}
