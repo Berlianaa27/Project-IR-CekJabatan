@@ -1,0 +1,25 @@
+# Rahasia: email User-Agent, token, kunci API
+.env
+*.env
+!.env.example
+
+# Data mentah (tidak diedit manual, tidak di-commit)
+cache_wiki/
+**/cache_wiki/
+jabatan/cache_wiki/
+
+# Lingkungan Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model dan adapter besar (simpan di Drive/HF, catat di manifest)
+*.safetensors
+*.bin
+*.gguf
+checkpoints/
+
+# Sistem
+.DS_Store
+.vscode/settings.json
