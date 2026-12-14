@@ -12,7 +12,7 @@ CekJabat adalah sistem cek fakta yang menilai klaim "siapa menjabat apa" pada ta
 
 1. **Ambil data** – Wikidata (siapa menjabat, mulai–selesai) dan artikel Wikipedia Indonesia sebagai korpus.
 2. **Buat klaim** – otomatis dari tabel fakta, ditambah klaim manual multi-hop dan konflik.
-3. **Anotasi** – 150 klaim test dilabeli blind oleh 2 orang, hasilnya jadi ground truth dan qrels.
+3. **Anotasi** – 199 klaim test dilabeli blind oleh 2 orang, hasilnya jadi ground truth dan qrels.
 4. **Bangun sistem B0–B6** – dari LLM polos sampai agentic dengan tools.
 5. **Eksperimen** – metrik, ablation A1–A7, red-team 20 kasus, 3× run.
 6. **Demo dan laporan** – UI + API, laporan eksperimen.
@@ -27,7 +27,7 @@ CekJabat adalah sistem cek fakta yang menilai klaim "siapa menjabat apa" pada ta
 | `source_register.csv` | URL, revisi, lisensi, SHA-256 | Bukti sumber legal |
 | `klaim.csv` | Semua klaim + label otomatis + split | Train/dev/test |
 | `manifest_split.json` | Hash tiap split + hasil cek duplikat | Bukti benchmark terkunci |
-| `anotasi_test.csv` | 150 klaim test tanpa label | Lembar anotasi blind |
+| `anotasi_test.csv` | 199 klaim test tanpa label | Lembar anotasi blind |
 
 Script yang dipakai: `jabatan_wikidata.py` versi 3 (lengkap di **Lampiran A** di akhir file ini). Setiap blok `# %% [n]` di script = satu sel Colab.
 
@@ -133,8 +133,8 @@ Output: `klaim.csv` dengan kolom `claim_id`, `klaim`, `as_of`, `label`, `tipe`, 
 
 ### Sel [6] – Lembar anotasi test
 
-- Mengambil maksimal 50 klaim test per label supaya seimbang.
-- `anotasi_test.csv` hanya berisi `claim_id`, `klaim`, `as_of_teks`, dan kolom kosong `label_A`, `bukti_A`, `label_B`, `bukti_B`. Label otomatis **tidak** ikut, supaya anotasi tetap blind.
+- Semua 199 klaim test masuk lembar anotasi.
+- `anotasi_test.csv` hanya berisi `claim_id`, `klaim`, `as_of_teks`, dan kolom kosong `label`, `bukti_doc_id`, `catatan`. Tiap annotator mengisi file Excel dengan drop-down (`data/anotasi/anotasi_A.xlsx`, `anotasi_B.xlsx`, dibuat oleh `src/buat_lembar_anotasi.py`). Label otomatis **tidak** ikut, supaya anotasi tetap blind.
 - Label otomatis disimpan terpisah di `test_gold_otomatis.csv`. Annotator tidak boleh membuka file ini sebelum anotasi selesai.
 
 ### Sel [6b] – Manifest split
@@ -153,8 +153,8 @@ Ground truth final adalah label hasil verifikasi dua annotator terhadap dokumen 
 
 ### Langkah anotasi
 
-1. **Tulis pedoman anotasi** di `docs/pedoman_anotasi.md` sebelum mulai. Minimal berisi: definisi tiga label, cara membaca as_of, urutan otoritas sumber, dan cara menangani penjabat (Pj) atau rangkap jabatan.
-2. **Kalibrasi:** kalian berdua melabeli 15 klaim dari train bersama-sama, bahas perbedaannya, lalu bekukan pedoman sebagai v1.0.
+1. **Pedoman anotasi** ada di `docs/pedoman_anotasi.md`; bukti dicari dengan `python src/cari_korpus.py`. Minimal berisi: definisi tiga label, cara membaca as_of, urutan otoritas sumber, dan cara menangani penjabat (Pj) atau rangkap jabatan.
+2. **Kalibrasi:** kalian berdua melabeli 15 klaim train di Lampiran 1 pedoman, bahas perbedaannya, lalu bekukan pedoman sebagai v1.0.
 3. **Anotasi blind:** masing-masing mengisi `anotasi_test.csv` sendiri-sendiri (salinan terpisah), tanpa melihat label otomatis maupun jawaban partner. Untuk setiap klaim, cari bukti di `korpus_retrieval.jsonl`, isi label, dan catat `doc_id` + kalimat buktinya.
 4. **Agreement:** hitung Cohen's kappa antara A dan B.
 5. **Adjudikasi:** klaim yang labelnya berbeda didiskusikan. Catat di `disagreement_log.csv`: claim_id, label A, label B, keputusan, alasan, pasal pedoman. Kalau tetap tidak sepakat, beri NOT_ENOUGH_EVIDENCE dan tandai sebagai kasus sulit.
@@ -162,12 +162,13 @@ Ground truth final adalah label hasil verifikasi dua annotator terhadap dokumen 
 
 ### Urutan otoritas sumber
 
-Kalau sumber saling bertentangan, yang dipakai adalah sumber dengan otoritas lebih tinggi; untuk sumber setara, yang paling baru tetapi masih ≤ as_of:
+Aturan lengkap ada di `docs/pedoman_anotasi.md` pasal 4–5. Ringkasnya:
 
-1. Artikel Wikipedia revisi terbaru yang `rev_waktu`-nya ≤ as_of dan menyebut tanggal eksplisit
-2. Artikel Wikipedia lain (kabinet, jabatan, pilkada) dengan tanggal eksplisit
-3. Revisi lama Wikipedia (dipakai bila revisi terbaru tidak tersedia untuk as_of tersebut)
-4. Wikidata (hanya cross-reference annotator; tidak ada di korpus retrieval)
+1. Tanggal eksplisit (mulai/selesai, atau tanggal penerus dilantik) mengalahkan kalimat "saat ini menjabat".
+2. Revisi lama (`REV-`) hanya berlaku sampai `rev_waktu`-nya; untuk as_of lebih baru, dokumen yang lebih baru menang.
+3. Dua tanggal eksplisit yang bertentangan: pakai dokumen dengan `rev_waktu` lebih baru; kalau as_of jatuh tepat di antaranya, NOT_ENOUGH_EVIDENCE.
+4. as_of sesudah 13 Desember 2026 (batas data) selalu NOT_ENOUGH_EVIDENCE.
+5. Wikidata hanya cross-reference annotator untuk catatan `[korpus_salah]`; label tetap mengikuti korpus.
 
 Keppres/situs resmi tidak dipakai (ADR-001).
 
