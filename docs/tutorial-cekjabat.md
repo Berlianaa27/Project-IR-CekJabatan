@@ -164,10 +164,12 @@ Ground truth final adalah label hasil verifikasi dua annotator terhadap dokumen 
 
 Kalau sumber saling bertentangan, yang dipakai adalah sumber dengan otoritas lebih tinggi; untuk sumber setara, yang paling baru tetapi masih ≤ as_of:
 
-1. Keppres atau dokumen hukum
-2. Situs resmi instansi
-3. Wikipedia
-4. Wikidata
+1. Artikel Wikipedia revisi terbaru yang `rev_waktu`-nya ≤ as_of dan menyebut tanggal eksplisit
+2. Artikel Wikipedia lain (kabinet, jabatan, pilkada) dengan tanggal eksplisit
+3. Revisi lama Wikipedia (dipakai bila revisi terbaru tidak tersedia untuk as_of tersebut)
+4. Wikidata (hanya cross-reference annotator; tidak ada di korpus retrieval)
+
+Keppres/situs resmi tidak dipakai (ADR-001).
 
 ### Format qrels
 
@@ -244,7 +246,7 @@ Centang setiap poin saat sudah selesai dan buktinya tersimpan di repo.
 **Data dan benchmark**
 
 - [ ] Korpus ≥300 dokumen + `source_register.csv` (revid, lisensi, SHA-256)
-- [ ] Sumber kedua (Keppres atau situs resmi) untuk kasus konflik
+- [ ] Sumber kedua untuk kasus konflik: konflik antar-dokumen Wikipedia + revisi lama Wikipedia (ADR-001)
 - [ ] ≥100 klaim test (target 150) termasuk 30–40 klaim manual
 - [ ] `manifest_split.json` dengan SHA-256 dan cek near-duplicate = 0
 - [ ] Qrels untuk semua klaim answerable + label unanswerable
