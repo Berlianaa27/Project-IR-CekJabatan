@@ -1,0 +1,47 @@
+{
+  "dibuat": "2026-12-13",
+  "seed": 42,
+  "tahun_mulai": "2014-01-01",
+  "aturan_split": "per kantor (jabatan), test 30% / dev 10% / train 60%",
+  "split": {
+    "train": {
+      "n": 412,
+      "label": {
+        "SUPPORTED": 183,
+        "REFUTED": 183,
+        "NOT_ENOUGH_EVIDENCE": 46
+      },
+      "sha256": "70815ade52e6c997529fc73713acdacd0103c817e1cb7371048b7c1ca0264506"
+    },
+    "dev": {
+      "n": 43,
+      "label": {
+        "SUPPORTED": 18,
+        "REFUTED": 18,
+        "NOT_ENOUGH_EVIDENCE": 7
+      },
+      "sha256": "3848c943015667869b7d3fdc35294d755bc6bf59fe6eab1f24bac97c24074b93"
+    },
+    "test": {
+      "n": 199,
+      "label": {
+        "SUPPORTED": 91,
+        "REFUTED": 91,
+        "NOT_ENOUGH_EVIDENCE": 17
+      },
+      "sha256": "e9819edccd4a1dfd41ef2878fcb0676697c112c3d8e87ceda2b490fcb21d8626"
+    }
+  },
+  "file": {
+    "klaim.csv": "c99e999f093803c7d1a8757bfc3e6b446b7fd3f6abb40f3f072c397703623659",
+    "korpus_retrieval.jsonl": "fc4158ac8b6bfb2e1aa670b0ead1d00f959cb5c37f83d2eb5ef9809f68056120",
+    "anotasi_test.csv": "86cabe219510af21983b4554c063bc8fb34e2b94f76c983857979a4797d5e6f8",
+    "test_gold_otomatis.csv": "e9819edccd4a1dfd41ef2878fcb0676697c112c3d8e87ceda2b490fcb21d8626",
+    "tokoh_tersembunyi.csv": "a3aac94ef2bd1adb7f41638278caf284e2a2d6318b7c485f2cae9229ed253678",
+    "fakta_jabatan_v2.csv": "11ad7d1bd8f0f9d8b82229486593716c9444aebfbe9583e0eeb96e7936ea293f"
+  },
+  "korpus_retrieval_n": 356,
+  "duplikat_persis": 0,
+  "near_duplicate_test_vs_train": 0,
+  "catatan": "Test dikunci setelah manifest ini dibuat. Perubahan klaim/split/anotasi harus seizin pemilik proyek."
+}
