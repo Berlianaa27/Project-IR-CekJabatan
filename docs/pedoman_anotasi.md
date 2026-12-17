@@ -1,11 +1,22 @@
 # Pedoman Anotasi CekJabat
 
-**Versi:** v0.1 (draf; dibekukan menjadi v1.0 setelah kalibrasi)
+**Versi:** v1.0 (dibekukan 2026-12-17 setelah kalibrasi; tidak diubah selama anotasi test)
 **Berlaku untuk:** `data/anotasi/anotasi_A.xlsx` dan `anotasi_B.xlsx` (199 klaim test) dan klaim manual Tahap 3
 
 Pedoman ini dipakai oleh dua annotator (A dan B) untuk memberi label klaim secara terpisah. Kalau dua orang mengikuti pedoman yang sama, label mereka seharusnya sama. Setiap kali ragu, cari pasal yang cocok di sini dan sebut nomornya di kolom `catatan`.
 
 ---
+
+## 0. Cek cepat (lakukan untuk SETIAP klaim, berurutan)
+
+| Urutan | Pertanyaan | Kalau "ya" |
+|---|---|---|
+| 1 | Apakah as_of **sesudah 13 Desember 2026**? | Langsung `NOT_ENOUGH_EVIDENCE`, bukti `NONE`. Tidak perlu mencari (pasal 4.6). |
+| 2 | Apakah nama orang itu **tidak ditemukan** di korpus (`cari_korpus.py` → "0 dokumen cocok"), juga dengan variasi namanya? | `NOT_ENOUGH_EVIDENCE`, bukti `NONE` (pasal 2.1). **Bukan** REFUTED: REFUTED butuh bukti yang membantah. |
+| 3 | Apakah ada dokumen yang menunjukkan tanggal mulai/selesai jabatan itu? | Bandingkan dengan as_of → `SUPPORTED` atau `REFUTED` (pasal 4–6). |
+| 4 | Tanggalnya hanya tahun/bulan dan as_of jatuh di periode pergantian, atau dokumen bertentangan tepat di as_of? | `NOT_ENOUGH_EVIDENCE` + tag (pasal 4.5, 5.4). |
+
+Periode masa jabatan yang tertulis di dokumen (mis. "periode 2025–2030") **tidak** mengalahkan urutan 1.
 
 ## 1. Tugas annotator
 
@@ -137,7 +148,16 @@ Daftar drop-down bukti panjang (357 pilihan, urut doc_id). Cari doc_id dulu deng
 | `kasus_sulit` | Ragu walaupun sudah membaca pedoman, atau pasal 6.2/6.4 |
 | `korpus_salah` | Korpus tampak berbeda dari fakta yang kamu tahu (pasal 2.2) |
 
-Simpan tetap sebagai **.xlsx**. Jangan ubah urutan baris, nama sheet, atau nama kolom.
+**Pasal 7.1 – Isian wajib.**
+- `SUPPORTED` dan `REFUTED` **wajib** punya `bukti_utama` (bukan `NONE`) dan `kutipan_bukti`.
+- `kutipan_bukti` cukup **satu kalimat** (atau potongannya) yang memuat nama/jabatan/tanggal penentu label, bukan satu paragraf.
+- `bukti_utama` adalah dokumen yang **paling menentukan** label. Contoh: kalau klaim REFUTED karena orang itu baru dilantik sesudah as_of, bukti utama adalah dokumen yang menyebut tanggal pelantikannya, bukan artikel pilkada tahun lain.
+- `NONE` **hanya** boleh untuk `NOT_ENOUGH_EVIDENCE`. Klaim NEE yang tetap punya dokumen relevan (mis. pasal 4.5 atau 4.6) boleh mengisi bukti, tetapi tidak wajib.
+- Tulis nomor pasal yang dipakai di `catatan`.
+
+**Pasal 7.2 – Tag hanya kalau berpengaruh.** Isi `tag` hanya kalau masalahnya **memengaruhi** label. Contoh: dokumen hanya menyebut "2017–2022" tetapi as_of = Maret 2020 (jelas di tengah) → tidak perlu tag `tanggal_tidak_presisi`. Sebagian besar klaim tidak punya tag.
+
+Simpan tetap sebagai **.xlsx**. Jangan ubah urutan baris, nama sheet, atau nama kolom (termasuk sel judul `claim_id` di A1).
 
 ## 8. Alur kerja
 
@@ -198,3 +218,4 @@ Labeli dulu tanpa melihat Lampiran 2.
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | v0.1 | 2026-12-15 | Draf awal sebelum kalibrasi |
+| v1.0 | 2026-12-17 | Setelah kalibrasi (A–B sepakat 11/15, κ = 0,57; 4 beda semuanya NEE, disepakati sesuai kunci). Tambah bagian 0 (cek cepat), pasal 7.1 (isian wajib), pasal 7.2 (tag hanya kalau berpengaruh). Pedoman dibekukan. |
