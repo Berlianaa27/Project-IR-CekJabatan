@@ -1,0 +1,7 @@
+claim_id,klaim,as_of,label_otomatis,label_gold,tipe,tag
+C-00065,Gubernur Banten dijabat oleh Rano Karno.,12 Juni 2014,SUPPORTED,NOT_ENOUGH_EVIDENCE,benar,tanggal_tidak_presisi
+C-00168,Gubernur Banten dijabat oleh Ratu Atut Chosiyah.,17 April 2014,SUPPORTED,NOT_ENOUGH_EVIDENCE,benar_batas,tanggal_tidak_presisi
+C-00229,Gubernur Sulawesi Selatan dijabat oleh Andi Sudirman Sulaiman.,9 Juni 2023,SUPPORTED,NOT_ENOUGH_EVIDENCE,benar_batas,tanggal_tidak_presisi
+C-00255,Said Assagaff menjabat sebagai Gubernur Maluku.,18 Februari 2019,SUPPORTED,NOT_ENOUGH_EVIDENCE,benar_batas,tanggal_tidak_presisi
+C-00356,Ridwan Kamil menjabat sebagai Gubernur Jawa Barat.,10 Juli 2023,SUPPORTED,NOT_ENOUGH_EVIDENCE,benar_batas,tanggal_tidak_presisi
+C-00457,Rano Karno menjabat sebagai Gubernur Banten.,20 April 2017,REFUTED,NOT_ENOUGH_EVIDENCE,sudah_tidak_menjabat,tanggal_tidak_presisi

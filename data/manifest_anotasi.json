@@ -1,0 +1,26 @@
+{
+  "dibuat": "2026-12-18",
+  "pedoman": {
+    "file": "docs/pedoman_anotasi.md",
+    "versi": "1.0",
+    "sha256": "dc7431f0e5274ea0acc99d2429097f397f778ab7c74d2993937b0adec060ac69"
+  },
+  "input": {
+    "data/anotasi/hasil/anotasi_A_selesai.xlsx": "4930e16b39bc619afc1a912f84da8f14afa75f87baed331bc5ccd518db48475c",
+    "data/anotasi/hasil/anotasi_B_selesai.xlsx": "88ff7dd727078fb3fd4f987e3ff558dec5ead3ab428ec85f7a04a21fc6c7e90b",
+    "data/anotasi_test.csv": "86cabe219510af21983b4554c063bc8fb34e2b94f76c983857979a4797d5e6f8"
+  },
+  "output": {
+    "data/anotasi/disagreement_log.csv": "a5963f8d29e3b8ac8d3c8e5bd60c61814d74e580d24caf7d9f44fe461ade9833",
+    "data/gold_test.csv": "ac9229f0233c03e920bc3fdd761f9e7393912fef8d32a7b15cb9ec3f1a5e4ffb",
+    "data/qrels.csv": "cdaeb5e7112d4a582291d59d4ce98740ae154db1325223e812e8c96c4748ed1c",
+    "data/anotasi/banding_gold_otomatis.csv": "9fb14f8f5ff6023ad7d14afcecce1532de663b55a9b5287beb76e89bf9033d93"
+  },
+  "jumlah_klaim": 199,
+  "label_gold": {
+    "SUPPORTED": 86,
+    "REFUTED": 90,
+    "NOT_ENOUGH_EVIDENCE": 23
+  },
+  "adjudikasi": 5
+}
