@@ -1,0 +1,97 @@
+# UI Demo CekJabat
+
+Folder ini berisi semua bagian **tampilan demo** CekJabat: halaman web untuk mengecek klaim
+"X menjabat Y pada tanggal T", beserta API-nya.
+
+## Struktur folder
+
+```
+ui/
+├── README.md          ← file ini
+├── backend/           ← "dapur": menerima permintaan dan memanggil sistem
+│   ├── api.py         ← server FastAPI: alamat /api/... + menyajikan halaman web
+│   └── sistem.py      ← colokan sistem B0–B6 + fallback BM25 + log
+├── frontend/          ← "etalase": yang dilihat pengguna di browser
+│   ├── index.html     ← struktur halaman (sidebar, form, kartu hasil)
+│   ├── gaya.css       ← gaya "liquid glass" ala iOS (kartu kaca, latar gradasi)
+│   └── app.js         ← logika: kirim klaim ke API, tampilkan hasil
+└── gradio/
+    └── app.py         ← versi cadangan memakai Gradio (memakai sistem.py yang sama)
+```
+
+## Cara menjalankan
+
+Dari folder `IR/`:
+
+```bash
+source .venv/bin/activate
+uvicorn api:app --app-dir ui/backend --reload
+```
+
+Buka **http://127.0.0.1:8000** di browser. Hentikan dengan `Ctrl + C`.
+
+- Dokumentasi dan uji coba API: **http://127.0.0.1:8000/docs**
+- Versi cadangan Gradio: `python ui/gradio/app.py`, lalu buka http://127.0.0.1:7860
+
+## Cara kerjanya
+
+```
+ Pengguna di browser
+        │  1. isi klaim + tanggal + pilih sistem, klik "Periksa"
+        ▼
+ frontend/app.js ── 2. fetch POST /api/periksa ──►  backend/api.py
+                                                        │ 3. periksa_klaim(klaim, as_of, sistem)
+                                                        ▼
+                                                  backend/sistem.py
+                                                   ├─ sistem B0–B6 tersambung? → jalankan
+                                                   └─ belum / error / >120 detik → FALLBACK
+                                                        │ 4. catat ke runs/demo/log_<tanggal>.jsonl
+        ┌───────────────── 5. jawaban JSON ◄────────────┘
+        ▼
+ frontend/app.js ── 6. tampilkan vonis, bukti, kutipan, link revisi Wikipedia
+```
+
+## Syarat demo (tutorial Tahap 6) dan di mana dipenuhi
+
+| Syarat | Di mana |
+|---|---|
+| **UI**: input klaim + tanggal; output vonis, kutipan, link revisi Wikipedia | `frontend/` |
+| **Pilihan konfigurasi** supaya B0 vs B6 bisa dibandingkan | tombol B0–B6 dan halaman *Bandingkan sistem* |
+| **API** | `backend/api.py`: `GET /api/info`, `POST /api/periksa`, `POST /api/bandingkan` |
+| **Fallback**: bukti kosong atau sistem gagal → abstain | `backend/sistem.py`, fungsi `fallback()` |
+| **Log dan trace** setiap permintaan | `runs/demo/log_<tanggal>.jsonl` + panel *Jejak proses* di halaman |
+
+## Halaman
+
+1. **Cek klaim**: form, kartu vonis berwarna (hijau SUPPORTED, merah REFUTED, abu-abu NEE),
+   cincin *confidence*, ubin statistik, klaim diurai, dan daftar bukti (mendukung / membantah / terkait).
+2. **Bandingkan sistem**: satu klaim, dua sistem, berdampingan.
+3. **Riwayat**: 20 pemeriksaan terakhir, disimpan di browser.
+4. **Tentang**: arti label, sumber data, fallback, log.
+
+## Format jawaban (sama untuk semua sistem)
+
+```json
+{"verdict": "REFUTED", "as_of": "2025-05-26",
+ "klaim_terurai": {"orang": "...", "jabatan": "...", "waktu": "2025-05-26"},
+ "evidence_for": [], "evidence_against": [{"doc_id": "TKH-00057", "kutipan": "..."}],
+ "alasan": "...", "confidence": 0.86}
+```
+
+## Menyambungkan sistem B0–B6
+
+Di `backend/sistem.py`, isi kamus `SISTEM` dengan fungsi yang menerima `(klaim, as_of)`
+dan mengembalikan JSON berformat di atas:
+
+```python
+from sistem_b3 import jalankan as jalankan_b3
+SISTEM["B3"] = jalankan_b3
+```
+
+Tombol sistem yang sudah tersambung diberi titik hijau. Yang belum tersambung memakai fallback.
+
+## Aturan
+
+- UI hanya membaca `data/korpus_retrieval.jsonl` (tidak membaca gold, klaim berlabel, atau qrels).
+- Contoh klaim di halaman diambil dari split **train**, bukan test.
+- Folder `runs/demo/` tidak di-commit karena berisi ketikan pengguna.

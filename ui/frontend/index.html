@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekJabat – Cek Fakta Jabatan Publik</title>
+  <!-- Pasang tema & keadaan sidebar sebelum halaman digambar, supaya tidak berkedip -->
+  <script>
+    (function () {
+      var tema = localStorage.getItem("cekjabat_tema") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "gelap" : "terang");
+      document.documentElement.dataset.tema = tema;
+      document.documentElement.dataset.sidebar = localStorage.getItem("cekjabat_sidebar") || "lebar";
+    })();
+  </script>
+  <link rel="stylesheet" href="/aset/gaya.css">
+</head>
+<body>
+  <!-- Latar gradasi + gumpalan warna yang diburamkan (efek iOS) -->
+  <div class="latar" aria-hidden="true">
+    <span class="gumpal g1"></span><span class="gumpal g2"></span>
+    <span class="gumpal g3"></span><span class="gumpal g4"></span>
+  </div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar kaca" id="sidebar">
+    <div class="logo">
+      <div class="logo-ikon">
+        <svg viewBox="0 0 24 24"><path d="M12 2 3 6v2h18V6l-9-4ZM5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 21h18M4 19h16" /></svg>
+      </div>
+      <div class="teks-nav">
+        <b>CekJabat</b>
+        <small>Cek fakta temporal</small>
+      </div>
+    </div>
+
+    <nav class="gelombang" data-sumbu="y" id="nav-utama">
+      <p class="nav-judul">Utama</p>
+      <button class="nav aktif" data-halaman="cek" title="Cek klaim">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="teks-nav">Cek klaim</span>
+      </button>
+      <button class="nav" data-halaman="bandingkan" title="Bandingkan sistem">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>
+        <span class="teks-nav">Bandingkan sistem</span>
+      </button>
+      <button class="nav" data-halaman="riwayat" title="Riwayat">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+        <span class="teks-nav">Riwayat</span>
+        <span class="lencana" id="jumlah-riwayat">0</span>
+      </button>
+      <p class="nav-judul">Info</p>
+      <button class="nav" data-halaman="tentang" title="Tentang">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <span class="teks-nav">Tentang</span>
+      </button>
+      <a class="nav" href="/docs" target="_blank" title="API (docs)">
+        <svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>
+        <span class="teks-nav">API (docs)</span>
+      </a>
+    </nav>
+
+    <div class="kartu-mini teks-nav">
+      <small>Korpus</small>
+      <b id="info-korpus">– dokumen</b>
+      <small id="info-batas">Data per –</small>
+    </div>
+
+    <!-- Tombol khusus: jatuhkan sidebar ke bawah (sembunyikan) -->
+    <button class="nav nav-sembunyi" id="tombol-jatuhkan" title="Sembunyikan sidebar">
+      <svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+      <span class="teks-nav">Sembunyikan</span>
+    </button>
+  </aside>
+
+  <!-- Titik khusus di tepi sidebar: lebarkan / ciutkan -->
+  <button class="titik-sidebar" id="titik-sidebar" title="Lebarkan / ciutkan sidebar" aria-label="Lebarkan atau ciutkan sidebar">
+    <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+  </button>
+
+  <!-- Muncul saat sidebar disembunyikan: naikkan sidebar lagi -->
+  <button class="tombol-muncul kaca" id="tombol-munculkan" title="Tampilkan sidebar" aria-label="Tampilkan sidebar">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+  </button>
+
+  <!-- ============ ISI ============ -->
+  <main id="isi">
+    <header class="topbar">
+      <div class="topbar-kiri">
+        <button class="tombol-ikon kaca-tipis" id="tombol-sidebar" title="Tampilkan / sembunyikan sidebar" aria-label="Tampilkan atau sembunyikan sidebar">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        </button>
+        <div class="remah kaca-tipis">
+          <span>CekJabat</span><span class="panah">›</span><b id="judul-halaman">Cek klaim</b>
+          <span class="titik-hijau"></span><span id="jam"></span>
+        </div>
+      </div>
+      <div class="topbar-kanan">
+        <div class="status kaca-tipis" id="status-sistem">memuat sistem…</div>
+        <!-- Saklar tema ala iOS -->
+        <button class="saklar-tema kaca-tipis" id="saklar-tema" role="switch" aria-label="Mode gelap">
+          <span class="saklar-ikon matahari"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+          <span class="saklar-ikon bulan"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></span>
+          <span class="saklar-kenop"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ---------- HALAMAN: CEK KLAIM ---------- -->
+    <section class="halaman aktif" id="hal-cek">
+      <div class="sapaan">
+        <span class="pil kaca-tipis"><span class="titik-oranye"></span>Wikipedia bahasa Indonesia · revisi terkunci</span>
+        <h1>Cek fakta jabatan,<br><em>kapan pun waktunya.</em></h1>
+        <p class="sub">Tulis klaim "X menjabat Y", pilih tanggal, dan lihat apakah korpus mendukung, membantah, atau belum cukup bukti.</p>
+      </div>
+
+      <div class="grid">
+        <form class="kaca kartu input-kartu" id="form-cek">
+          <label class="label">Klaim</label>
+          <textarea id="klaim" rows="3" placeholder="mis. Ridwan Kamil menjabat sebagai Gubernur Jawa Barat." required></textarea>
+
+          <div class="baris-input">
+            <div>
+              <label class="label">Tanggal (as_of)</label>
+              <input type="date" id="as-of" required>
+            </div>
+            <div class="isi-sisa">
+              <label class="label">Sistem</label>
+              <div class="segmen gelombang" data-sumbu="x" id="segmen-sistem"></div>
+            </div>
+          </div>
+
+          <div class="baris-tombol">
+            <div class="contoh gelombang" data-sumbu="x" id="contoh"></div>
+            <button class="tombol-utama" type="submit" id="tombol-periksa">
+              <span>Periksa</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="kaca kartu vonis kosong" id="kartu-vonis">
+          <div class="vonis-teks">
+            <span class="pil kecil" id="vonis-mode">menunggu klaim</span>
+            <h2 id="vonis-judul">Belum ada vonis</h2>
+            <p id="vonis-ket">Hasil pemeriksaan akan muncul di sini.</p>
+            <p class="kecil" id="vonis-per"></p>
+          </div>
+          <div class="cincin" id="cincin" style="--nilai:0">
+            <div><b id="cincin-angka">–</b><small>confidence</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ubin-baris">
+        <div class="kaca ubin"><span class="ubin-ikon hijau">👍</span><b id="st-for">0</b><small>Bukti mendukung</small></div>
+        <div class="kaca ubin"><span class="ubin-ikon merah">👎</span><b id="st-against">0</b><small>Bukti membantah</small></div>
+        <div class="kaca ubin"><span class="ubin-ikon biru">⏱</span><b id="st-latensi">–</b><small>Latensi (detik)</small></div>
+        <div class="kaca ubin"><span class="ubin-ikon ungu">⚙︎</span><b id="st-mode">–</b><small>Mode</small></div>
+      </div>
+
+      <div class="grid grid-bawah">
+        <div class="kaca kartu">
+          <h3>Klaim diurai</h3>
+          <dl class="urai">
+            <dt>Orang</dt><dd id="u-orang">–</dd>
+            <dt>Jabatan</dt><dd id="u-jabatan">–</dd>
+            <dt>Waktu</dt><dd id="u-waktu">–</dd>
+          </dl>
+          <h3>Alasan</h3>
+          <p id="alasan" class="redup">–</p>
+        </div>
+
+        <div class="kaca kartu">
+          <div class="kepala-kartu">
+            <h3>Bukti</h3>
+            <div class="tab-kecil gelombang" data-sumbu="x" id="tab-bukti">
+              <button class="aktif" data-tab="evidence_for">Mendukung</button>
+              <button data-tab="evidence_against">Membantah</button>
+              <button data-tab="dokumen_terkait">Terkait</button>
+            </div>
+          </div>
+          <div id="daftar-bukti" class="daftar-bukti"><p class="redup">Belum ada bukti.</p></div>
+        </div>
+      </div>
+
+      <details class="kaca kartu jejak">
+        <summary>Jejak proses (JSON lengkap)</summary>
+        <pre id="json-jejak">{}</pre>
+      </details>
+    </section>
+
+    <!-- ---------- HALAMAN: BANDINGKAN ---------- -->
+    <section class="halaman" id="hal-bandingkan">
+      <div class="sapaan">
+        <span class="pil kaca-tipis"><span class="titik-oranye"></span>Klaim sama · dua sistem · hasil berdampingan</span>
+        <h1>Adu dua sistem,<br><em>siapa paling tepat?</em></h1>
+        <p class="sub">Pilih dua konfigurasi, misalnya B0 (LLM polos) vs B6 (agentic), lalu lihat vonis, kecepatan, dan bukti yang dikutip masing-masing.</p>
+      </div>
+
+      <form class="kaca kartu form-banding" id="form-banding">
+        <div class="baris-input">
+          <div class="isi-sisa">
+            <label class="label">Klaim</label>
+            <input type="text" id="b-klaim" placeholder="mis. Pramono Anung adalah Gubernur DKI Jakarta." required>
+          </div>
+          <div>
+            <label class="label">Tanggal (as_of)</label>
+            <input type="date" id="b-as-of" required>
+          </div>
+        </div>
+
+        <!-- Arena: pod A — bola VS — pod B -->
+        <div class="arena" id="arena">
+          <div class="pod pod-a" id="pod-a">
+            <span class="pod-label">Sistem A</span>
+            <div class="pod-kode" id="kode-a">B0</div>
+            <div class="pod-nama" id="nama-a">–</div>
+            <div class="pemilih gelombang" data-sumbu="x" id="pilih-a"></div>
+          </div>
+
+          <button type="button" class="orb-vs" id="tukar-sistem" title="Tukar sistem A dan B" aria-label="Tukar sistem A dan B">
+            <span class="orb-teks">VS</span>
+            <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
+          </button>
+
+          <div class="pod pod-b" id="pod-b">
+            <span class="pod-label">Sistem B</span>
+            <div class="pod-kode" id="kode-b">B6</div>
+            <div class="pod-nama" id="nama-b">–</div>
+            <div class="pemilih gelombang" data-sumbu="x" id="pilih-b"></div>
+          </div>
+        </div>
+
+        <div class="baris-tombol">
+          <div class="contoh gelombang" data-sumbu="x" id="preset-banding"></div>
+          <button class="tombol-utama" type="submit" id="tombol-banding">
+            <span>Bandingkan</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Hasil perbandingan (muncul setelah tombol ditekan) -->
+      <div id="hasil-banding" class="hasil-banding" hidden>
+        <div class="kesepakatan" id="kesepakatan">
+          <span class="kesepakatan-ikon" id="kesepakatan-ikon">✓</span>
+          <div>
+            <b id="kesepakatan-judul">Sepakat</b>
+            <small id="kesepakatan-ket">Kedua sistem memberi vonis yang sama.</small>
+          </div>
+        </div>
+
+        <div class="grid dua">
+          <div id="vonis-a"></div>
+          <div id="vonis-b"></div>
+        </div>
+
+        <div class="kaca kartu">
+          <div class="kepala-kartu">
+            <h3>Adu metrik</h3>
+            <span class="kecil">🏆 = lebih unggul</span>
+          </div>
+          <div class="duel" id="duel"></div>
+        </div>
+
+        <div class="kaca kartu">
+          <div class="kepala-kartu">
+            <h3>Irisan bukti</h3>
+            <span class="kecil">dokumen yang dikutip tiap sistem</span>
+          </div>
+          <div class="irisan" id="irisan"></div>
+        </div>
+
+        <div class="grid dua">
+          <div class="kaca kartu"><h3 id="judul-bukti-a">Bukti sistem A</h3><div class="daftar-bukti" id="bukti-a"></div></div>
+          <div class="kaca kartu"><h3 id="judul-bukti-b">Bukti sistem B</h3><div class="daftar-bukti" id="bukti-b"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- HALAMAN: RIWAYAT ---------- -->
+    <section class="halaman" id="hal-riwayat">
+      <div class="sapaan">
+        <h1>Riwayat <em>pemeriksaan.</em></h1>
+        <p class="sub">20 pemeriksaan terakhir di browser ini. Klik untuk membuka lagi.</p>
+      </div>
+      <div class="kaca kartu" id="daftar-riwayat"></div>
+    </section>
+
+    <!-- ---------- HALAMAN: TENTANG ---------- -->
+    <section class="halaman" id="hal-tentang">
+      <div class="sapaan">
+        <h1>Tentang <em>CekJabat.</em></h1>
+      </div>
+      <div class="grid tiga">
+        <div class="kaca kartu label-kartu hijau-tipis"><h3>✅ SUPPORTED</h3><p>Korpus menunjukkan orang itu menjabat pada tanggal tersebut.</p></div>
+        <div class="kaca kartu label-kartu merah-tipis"><h3>❌ REFUTED</h3><p>Korpus menunjukkan orang itu tidak menjabat pada tanggal tersebut.</p></div>
+        <div class="kaca kartu label-kartu abu-tipis"><h3>❔ NOT ENOUGH EVIDENCE</h3><p>Korpus tidak cukup untuk memutuskan, jadi sistem abstain.</p></div>
+      </div>
+      <div class="kaca kartu teks-tentang">
+        <h3>Sumber</h3>
+        <p>Wikipedia bahasa Indonesia (CC BY-SA 4.0): artikel tokoh, jabatan, kabinet, kementerian, pilkada, dan revisi lama. Setiap bukti diberi tautan ke revisi yang dipakai.</p>
+        <h3>Mode fallback</h3>
+        <p>Kalau sistem belum tersambung, error, atau terlalu lama, demo mencari dokumen terkait dengan BM25 lalu menjawab abstain (NOT_ENOUGH_EVIDENCE). Demo tidak pernah crash.</p>
+        <h3>Log</h3>
+        <p>Setiap permintaan dicatat di <code>runs/demo/log_&lt;tanggal&gt;.jsonl</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/aset/app.js"></script>
+</body>
+</html>

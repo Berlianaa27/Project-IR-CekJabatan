@@ -23,3 +23,6 @@ checkpoints/
 # Sistem
 .DS_Store
 .vscode/settings.json
+
+# Log demo lokal (berisi input pengguna, tidak di-commit)
+runs/demo/
