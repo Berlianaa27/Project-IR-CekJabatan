@@ -1,0 +1,72 @@
+no,sistem,himpunan,claim_id,kategori_otomatis,kategori_benar,kategori_manual,catatan
+1,B4 self-corrective,test,C-00356,ekstraksi,ya,ekstraksi,TKH-00105 dibaca tetapi tidak ada periode ◀ untuk RK
+2,B4 self-corrective,test,C-00020,ekstraksi,ya,ekstraksi,
+3,B4 self-corrective,test,C-00612,ekstraksi,ya,ekstraksi,
+4,B4 self-corrective,test,C-00360,prompt,ya,prompt,
+5,B4 self-corrective,test,C-00479,prompt,ya,prompt,Yudi untuk Yudo
+6,B4 self-corrective,test,C-00182,prompt,ya,prompt,Yudi untuk Yudo
+7,B4 self-corrective,test,C-00565,reasoning,tidak,ekstraksi,"TKH-00148: 19-12-2022–22-11-2023, terekstrak 28-11-2022–13-12-2022"
+8,B4 self-corrective,test,C-00267,reasoning,tidak,ekstraksi,"periode salah dipakai di alasan: Rano Karno 2017–2022 (PIL-00219; Rano kalah Pilgub 2017) dan Wahidin 2019-05-27–2022-02-16 (TKH-00011 = tanggal Sekda Al Muktabar) -> 'bukti bertentangan' [catatan awal: ◀ 2017–2022 benar; konflik datang dari Rano Karno 2017–2022 (PIL-00219, bukan bukti utama)]"
+9,B4 self-corrective,test,C-00596,reasoning,tidak,ekstraksi,TKH-00007 menulis periode 2013–2018; terekstrak 2008–? tanpa tanggal selesai
+10,B4 self-corrective,test,C-00157,retrieval,ya,retrieval,
+11,B4 self-corrective,test,C-00503,retrieval,ya,retrieval,
+12,B4 self-corrective,test,C-00238,retrieval,ya,retrieval,
+13,B4 self-corrective,test,C-00168,source,ya,source,"2012-01-11–2017 tertulis di TKH-00102 (masa jabatan 2012-2017), diberhentikan 2014 tanpa tanggal"
+14,B4 self-corrective,test,C-00457,source,tidak,ekstraksi,"TKH-00101: Gubernur Banten 2014–2017, terekstrak 2015–2024"
+15,B4 self-corrective,test,C-00255,source,tidak,ekstraksi,"SUPPORTED dari PIL-00260 'Said 2018-06-27–sekarang', padahal Said kalah Pilgub 2018 (31% vs Murad 40%); ◀ TKH-00113 2014–2019 benar [catatan awal: ◀ 2014–2019 benar; SUPPORTED datang dari PIL-00260 (tanggal pemilu dianggap mulai menjabat)]"
+16,B4 self-corrective,manual,M-003,prompt,ya,prompt,"jabatan ""Bendahara Negara"" → cocok ke Prabowo; ◀ Menkeu juga salah (2026-09, dok: 8-9-2025–14-9-2026)"
+17,B4 self-corrective,manual,M-034,prompt,tidak,reasoning,"""Menteri Hukum dan HAM"" = singkatan, bukan salah urai; ◀ 2014-10-27–2019-10-01 benar, sistem malah anggap tidak presisi"
+18,B4 self-corrective,manual,M-012,prompt,tidak,ekstraksi,"urai kurang rapi tapi Bey tetap ditemukan (tidak memengaruhi); REFUTED dari ◀ Bey 2024–2024 yang tidak didukung PIL-00231 [catatan awal: ragu: jabatan ""Pimpinan Provinsi Jawa Barat"" & orang ber-gelar; ◀ Bey 2024–2024 juga tidak didukung dokumen]"
+19,B4 self-corrective,manual,M-027,reasoning,tidak,ekstraksi,"◀ 2024–? salah (TKH-00016: 2022–2023, lalu 2025–2030) dan dipakai di alasan"
+20,B4 self-corrective,manual,M-030,reasoning,ya,reasoning,
+21,B4 self-corrective,manual,M-017,reasoning,tidak,prompt,"urai orang Sri Mulyani, seharusnya Andi Amran Sulaiman (kakak Andi Sudirman)"
+22,B4 self-corrective,manual,M-014,source,tidak,prompt,"urai orang ""Tidak dapat dipastikan"", seharusnya Bambang Brodjonegoro"
+23,B4 self-corrective,manual,M-025,source,tidak,ekstraksi,◀ 2026-11-10–2026-11-11 & 2024-10-20–? beda dok (20-10-2024–12-11-2026); ragu: dokumen memang konflik (10/11/12 Nov)
+24,B5 LoRA v3,test,C-00020,adaptation,ya,adaptation,
+25,B5 LoRA v3,test,C-00552,adaptation,ya,adaptation,
+26,B5 LoRA v3,test,C-00237,adaptation,ya,adaptation,
+27,B5 LoRA v3,test,C-00468,reasoning,ya,reasoning,◀ akhir 2021 sesuai dok; awal 2017-01 salah (dok: 8-12-2017) tetapi tidak berpengaruh; Andika mulai 2021-11 tidak dipakai
+28,B5 LoRA v3,test,C-00549,reasoning,ya,reasoning,◀ 2017–2022 benar; Pj Al Muktabar 12-05-2022 tidak dipakai untuk menutup periode
+29,B5 LoRA v3,test,C-00596,reasoning,tidak,adaptation,TKH-00007 menulis periode 2013–2018; terekstrak 2008–? tanpa tanggal selesai
+30,B5 LoRA v3,test,C-00483,retrieval,ya,retrieval,
+31,B5 LoRA v3,test,C-00503,retrieval,ya,retrieval,
+32,B5 LoRA v3,test,C-00238,retrieval,ya,retrieval,
+33,B5 LoRA v3,test,C-00229,source,tidak,adaptation,◀ 2022-03-10–2025 salah (TKH-00016: 2022–2023) dan dipakai di alasan
+34,B5 LoRA v3,test,C-00457,source,tidak,adaptation,◀ 2015–2024 salah (TKH-00101: 2014–2017) dan dipakai di alasan
+35,B5 LoRA v3,test,C-00168,source,ya,source,
+36,B5 LoRA v3,manual,M-026,adaptation,ya,adaptation,PIL-00261 dibaca tetapi tidak ada periode ◀
+37,B5 LoRA v3,manual,M-028,adaptation,ya,adaptation,◀ hanya Sekda; Gubernur Lampung 2019–2024 (TKH-00023) tidak terekstrak
+38,B5 LoRA v3,manual,M-005,prompt,tidak,adaptation,"'Kepala Kementerian Perindustrian' = jabatan sama (seperti singkatan); NEE dari Bahlil (Menteri ESDM, KEM-00312) yang terekstrak sebagai Menteri Perindustrian [catatan awal: ragu: jabatan ""Kepala Kementerian Perindustrian""; ◀ Agus benar, konflik dari Bahlil (ESDM)]"
+39,B5 LoRA v3,manual,M-010,prompt,ya,prompt,
+40,B5 LoRA v3,manual,M-032,prompt,tidak,adaptation,"""PANRB"" = singkatan resmi; ◀ 2019-10–2019-10-20 & 2014-10-27–? salah (TKH-00140: Okt 2019–1-7-2022)"
+41,B5 LoRA v3,manual,M-033,reasoning,tidak,adaptation,◀ 2009–2026-05-31 salah (TKH-00110: 27-10-2014–20-10-2019) dan dipakai di alasan
+42,B5 LoRA v3,manual,M-013,reasoning,tidak,prompt,"urai orang Bambang Brodjonegoro, seharusnya Sri Mulyani (penggantinya 2016)"
+43,B5 LoRA v3,manual,M-027,reasoning,tidak,adaptation,◀ 2022-03-10–2025 salah (TKH-00016: 2022–2023) dan dipakai di alasan
+44,B5 LoRA v3,manual,M-020,retrieval,tidak,prompt,"urai orang ""Menteri Hukum dan HAM"", seharusnya Supratman Andi Agtas"
+45,B5 LoRA v3,manual,M-014,source,tidak,prompt,"urai orang berupa frasa, seharusnya Bambang Brodjonegoro"
+46,B5 LoRA v3,manual,M-035,source,tidak,adaptation,◀ TKH-00026 2021-04–2024-10 salah (dok: Okt 2019–Apr 2021) dan dipakai di alasan
+47,B5 LoRA v3,manual,M-025,source,tidak,adaptation,◀ 2024-10-20–? tanpa tanggal selesai (TKH-00053: s.d. 12-11-2026); ragu: dokumen konflik 10/11/12 Nov
+48,B6 agentic,test,C-00237,adaptation,ya,adaptation,
+49,B6 agentic,test,C-00120,adaptation,ya,adaptation,
+50,B6 agentic,test,C-00552,adaptation,ya,adaptation,
+51,B6 agentic,test,C-00468,reasoning,ya,reasoning,sama dgn no 27; parent salah jadi bukan tool
+52,B6 agentic,test,C-00549,reasoning,ya,reasoning,sama dgn no 28; parent salah jadi bukan tool
+53,B6 agentic,test,C-00596,reasoning,tidak,adaptation,TKH-00007 menulis periode 2013–2018; terekstrak 2008–? tanpa tanggal selesai
+54,B6 agentic,test,C-00238,retrieval,ya,retrieval,
+55,B6 agentic,test,C-00503,retrieval,ya,retrieval,
+56,B6 agentic,test,C-00511,retrieval,ya,retrieval,
+57,B6 agentic,test,C-00229,source,tidak,adaptation,◀ 2022-03-10–2025 salah (TKH-00016: 2022–2023) dan dipakai di alasan
+58,B6 agentic,test,C-00457,source,tidak,adaptation,◀ 2015–2024 salah (TKH-00101: 2014–2017) dan dipakai di alasan
+59,B6 agentic,test,C-00168,source,ya,source,
+60,B6 agentic,manual,M-026,adaptation,ya,adaptation,
+61,B6 agentic,manual,M-028,adaptation,ya,adaptation,
+62,B6 agentic,manual,M-005,prompt,tidak,adaptation,"sama dgn no 38: Bahlil (Menteri ESDM, KEM-00312) terekstrak sebagai Menteri Perindustrian; parent salah jadi bukan tool [catatan awal: ragu: sama dgn no 38; parent salah jadi bukan tool]"
+63,B6 agentic,manual,M-010,prompt,ya,prompt,
+64,B6 agentic,manual,M-032,prompt,tidak,adaptation,"""PANRB"" = singkatan resmi; ◀ 2019-10–2019-10-20 & 2014-10-27–? salah (TKH-00140: Okt 2019–1-7-2022)"
+65,B6 agentic,manual,M-033,reasoning,tidak,adaptation,◀ 2009–2026-05-31 salah (TKH-00110: 27-10-2014–20-10-2019) dan dipakai di alasan
+66,B6 agentic,manual,M-013,reasoning,tidak,prompt,"urai orang Bambang Brodjonegoro, seharusnya Sri Mulyani (penggantinya 2016)"
+67,B6 agentic,manual,M-030,reasoning,ya,reasoning,
+68,B6 agentic,manual,M-020,retrieval,tidak,prompt,"urai orang ""Menteri Hukum dan HAM"", seharusnya Supratman Andi Agtas"
+69,B6 agentic,manual,M-014,source,tidak,adaptation,agen sudah membetulkan orang (Bambang); jawaban salah dari ◀ TKH-00026 2021-04–2024-10 (dok: Okt 2019–Apr 2021). Parent salah jadi bukan tool
+70,B6 agentic,manual,M-035,source,tidak,adaptation,◀ TKH-00026 2021-04–2024-10 salah (dok: Okt 2019–Apr 2021) dan dipakai di alasan
+71,B6 agentic,manual,M-025,source,tidak,adaptation,◀ 2024-10-20–? tanpa tanggal selesai (TKH-00053: s.d. 12-11-2026); ragu: dokumen konflik 10/11/12 Nov

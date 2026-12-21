@@ -219,9 +219,9 @@ Definisi tiap kategori:
 - **Source:** gold ditandai tanggal tidak presisi atau konflik.
 - **Reasoning:** sisanya, yaitu aturan keputusan menghasilkan vonis salah dari periode yang ada.
 
-Kategorisasi ini heuristik. Sampel per kategori ada di `runs/hasil/analisis_error_sampel.csv` untuk dicek manual **[ISI hasil cek]**.
+Kategorisasi ini heuristik, sehingga diperiksa manual (lihat "Cek manual kategori" di bawah).
 
-Rata-rata jawaban salah per run:
+Rata-rata jawaban salah per run (kategori otomatis):
 
 | Sistem / himpunan | Tool | Prompt | Retrieval | Adaptation / ekstraksi | Source | Reasoning | Total |
 |---|---|---|---|---|---|---|---|
@@ -242,11 +242,49 @@ Rincian "reasoning" B6 test (per run):
 | Dianggap bukti bertentangan | 2,3 | |
 | Orang lain dipilih | 0,3 | |
 
+**Cek manual kategori.** Sampel dari `src/analisis_error.py` diperiksa manual oleh tim tanpa bantuan AI. Sampel berisi 71 jawaban salah run 1: B4 23, B5 v3 24, B6 24; test 39, manual 32; paling banyak 3 per kategori untuk tiap sistem dan himpunan. Setiap baris dinilai dengan jejak sistem: hasil urai, dokumen di konteks, periode terekstrak, dan langkah agen. Hasil urai dibandingkan dengan isi korpus (`src/cari_korpus.py`). Pedomannya ada di `docs/panduan_cek_analisis_error.md`, lembar di `runs/hasil/lembar_cek_analisis_error_terisi.xlsx`, dan rekap di `runs/hasil/analisis_error_cek_manual.csv`.
+
+Aturan pemeriksaan: pilih **tahap pertama yang gagal dan kegagalannya memengaruhi jawaban**. Satu perluasan dari aturan otomatis: periode yang **terekstrak salah** (tanggal beda dengan dokumen, atau periode orang lain ditempelkan ke jabatan klaim) dari dokumen mana pun dan **dipakai di alasan** dihitung adaptation/ekstraksi, bukan hanya periode yang tidak terekstrak sama sekali.
+
+| Kategori otomatis | Sampel | Tebakan benar | Presisi | Seharusnya (bila salah) |
+|---|---|---|---|---|
+| Prompt | 12 | 6 | 50,0% | adaptation/ekstraksi 5, reasoning 1 |
+| Retrieval | 11 | 9 | 81,8% | prompt 2 |
+| Adaptation / ekstraksi | 13 | 13 | 100% | – |
+| Source | 17 | 3 | **17,6%** | adaptation/ekstraksi 12, prompt 2 |
+| Reasoning | 18 | 6 | **33,3%** | adaptation/ekstraksi 9, prompt 3 |
+| **Total** | 71 | 37 | **52,1%** | |
+
+Kategori tool tidak masuk sampel karena hanya muncul 1 kali dalam 3 run.
+
+Temuan cek manual:
+
+- **Banyak "source" dan "reasoning" sebenarnya kesalahan ekstraksi.** Aturan otomatis hanya memeriksa apakah periode dari dokumen bukti utama *ada*, bukan apakah tanggalnya *benar*. Pola yang paling sering:
+  - tanggal terekstrak salah. Contohnya Yudo Margono 28-11-2022–13-12-2022, padahal dokumen menulis 19-12-2022–22-11-2023; Rano Karno 2015–2024, padahal 2014–2017;
+  - tanggal milik orang atau jabatan lain ditempelkan. Contohnya tanggal Sekda Al Muktabar dipakai sebagai masa jabatan Gubernur Wahidin Halim; Bahlil (Menteri ESDM) terekstrak sebagai Menteri Perindustrian;
+  - calon yang kalah pilkada terekstrak sebagai pemenang. Contohnya Said Assagaff dan Rano Karno.
+- **Klaim multi-hop di himpunan manual** (M-013, M-014, M-017, M-020): orangnya salah diurai (misalnya Bambang Brodjonegoro untuk Sri Mulyani, atau frasa "Menteri Hukum dan HAM" sebagai nama orang). Script tidak menangkap ini karena gold manual tidak memuat nama orang. Sebaliknya, singkatan atau parafrase jabatan ("Menteri Hukum dan HAM", "Menteri PANRB", "Kepala Kementerian Perindustrian") ditebak script sebagai prompt, padahal maksudnya jabatan yang sama.
+- **Kasus ragu** dicatat di lembar. Contohnya no 23, 47, dan 71 (Gibran): tanggal selesai tidak terekstrak, tetapi dokumennya sendiri memuat tanggal 10, 11, dan 12 November 2026 yang saling bertentangan.
+
+**Perkiraan kasar setelah koreksi.** Proporsi perpindahan kategori dari sampel (dihitung terpisah untuk test dan manual) diterapkan ke rata-rata per run di atas. Angkanya hanya perkiraan, karena sampel per kategori kecil (2–9 untuk tiap himpunan).
+
+| Sistem / himpunan | Tool | Prompt | Retrieval | Adaptation / ekstraksi | Source | Reasoning | Total |
+|---|---|---|---|---|---|---|---|
+| B4 test | – | 3,3 | 6,7 | **24,4** | 1,2 | 13,0 | 48,7 |
+| B5 v3 test | – | 0,0 | 4,7 | **27,0** | 1,0 | 13,6 | 46,3 |
+| B6 test | 0,3 | 0,0 | 3,7 | **27,3** | 1,0 | 13,0 | 45,3 |
+| B4 manual | – | 6,4 | 0,0 | **10,4** | 0,0 | 2,9 | 19,7 |
+| B6 manual | 0,0 | 7,1 | 0,0 | **12,6** | 0,0 | 3,0 | 22,7 |
+
 Kesimpulan:
 
-1. **Di test,** error terbesar bukan retrieval, tetapi **ekstraksi tanggal selesai** dan pemilihan periode. Arah perbaikan terbaik adalah ekstraksi yang mencari tanggal selesai atau penerus secara eksplisit.
-2. **Di klaim manual,** penyebab terbesar adalah **prompt urai**: kalimat bebas atau multi-hop tidak terurai menjadi orang dan jabatan yang benar.
-3. **Agen B6 hampir tidak pernah merusak** jawaban parent (0,3 per run).
+1. **Penyebab terbesar di test maupun manual adalah ekstraksi masa jabatan** (adaptation untuk B5/B6, ekstraksi untuk B4): sekitar 50–60% jawaban salah setelah koreksi, padahal tabel otomatis hanya menunjukkan 12–20% di test dan 0–9% di manual. Ini sejalan dengan rincian "reasoning" di atas, yang akar masalah terbesarnya adalah tanggal selesai tidak terekstrak. Arah perbaikan terbaik ada di ekstraksi:
+   - mencari tanggal selesai atau penerus secara eksplisit;
+   - memverifikasi bahwa tanggal yang diekstrak memang terkait **orang dan jabatan** klaim, bukan hanya tertulis di chunk;
+   - membedakan calon pilkada dari pemenangnya.
+2. **Di klaim manual,** prompt urai tetap penyebab penting (6–7 per run), terutama pada klaim multi-hop. Namun ekstraksi tetap lebih besar.
+3. **Reasoning murni** (periode sudah benar, tetapi aturan keputusan salah) jauh lebih kecil dari perkiraan otomatis (sekitar 13 per run di test, bukan sekitar 30). Contohnya revisi lama yang dipilih, atau tanggal penerus yang tidak dipakai untuk menutup periode.
+4. **Agen B6 hampir tidak pernah merusak** jawaban parent (0,3 per run).
 
 ### 5.6 Red-team (20 kasus × 3 seed)
 
@@ -356,7 +394,7 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
 4. Korpus beku dan hanya Wikipedia. Tanggal yang tidak presisi atau salah di Wikipedia diwarisi sistem.
 5. Model kecil (1,5B) lambat dalam pipeline multi-langkah: ±13 detik per klaim dalam batch, dan 20–100 detik untuk satu klaim di API.
 6. Tidak ada pencocokan nama fuzzy (gagal pada salah ketik, R1). Alias palsu di dokumen masih bisa menipu agen (I4).
-7. Analisis error memakai heuristik dan sebagian kecil sampelnya masih perlu dicek manual.
+7. Analisis error memakai heuristik. Cek manual atas 71 sampel menunjukkan hanya 52% tebakan kategori yang tepat, sehingga angka per kategori setelah koreksi masih berupa perkiraan kasar.
 
 ## 9. Keputusan arsitektur (ADR)
 

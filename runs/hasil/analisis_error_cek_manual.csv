@@ -1,0 +1,7 @@
+kategori_otomatis,n_sampel,n_benar,presisi_pct,dipindah_ke
+prompt,12,6,50.0,"adaptation 4, reasoning 1, ekstraksi 1"
+retrieval,11,9,81.8,prompt 2
+adaptation,10,10,100.0,-
+ekstraksi,3,3,100.0,-
+source,17,3,17.6,"adaptation 9, ekstraksi 3, prompt 2"
+reasoning,18,6,33.3,"adaptation 5, ekstraksi 4, prompt 3"
