@@ -5,10 +5,10 @@ disentuh). Acuan = B5 v3 (pipeline B4 + adapter b5_lora_v3), konfigurasi terbaik
   A2 hybrid RRF tanpa reranker            (acuan: dengan reranker bge-reranker-v2-m3)
   A3 tanpa verifier tanggal               (acuan: tanggal hasil ekstraksi harus tertulis di chunk)
   A4 tanpa retry                          (acuan: retry <= 2x bila bukti belum cukup)
-  A5 konteks awal 3 chunk                 (acuan: 6 chunk)
-  A6 analisis per slice klaim manual      (bebas / multi-hop / konflik) untuk B0-B6 - tanpa run baru
-  A7 tanpa pemotongan oleh penerus        (acuan: masa jabatan tanpa tanggal selesai dipotong oleh mulai penerus,
+  A5 tanpa pemotongan oleh penerus        (acuan: masa jabatan tanpa tanggal selesai dipotong oleh mulai penerus,
                                            pedoman pasal 5.1)
+  A6 analisis per slice klaim manual      (bebas / multi-hop / konflik) untuk B0-B6 - tanpa run baru
+  A7 budget konteks: konteks awal 3 chunk (acuan: 6 chunk; ADR-002: batas konteks/budget token untuk model 1.5B)
 
 Variabel diubah lewat subkelas/penggantian fungsi modul b4 di proses ablation saja; src/b4.py tidak diedit.
 
@@ -33,8 +33,8 @@ KETERANGAN = {
     "A2": "hybrid BM25+dense RRF tanpa reranker",
     "A3": "tanpa verifier tanggal (tanggal ekstraksi diterima apa adanya)",
     "A4": "tanpa retry (MAKS_RETRY=0)",
-    "A5": "konteks awal 3 chunk (N_KONTEKS=3)",
-    "A7": "tanpa pemotongan masa jabatan oleh penerus (pasal 5.1 dimatikan)",
+    "A5": "tanpa pemotongan masa jabatan oleh penerus (pasal 5.1 dimatikan)",
+    "A7": "budget konteks: konteks awal 3 chunk (N_KONTEKS=3)",
 }
 
 
@@ -64,9 +64,9 @@ def buat_sistem(ablasi, llm, retr):
     elif ablasi == "A4":
         modul_b4.MAKS_RETRY = 0
     elif ablasi == "A5":
-        modul_b4.N_KONTEKS = 3
-    elif ablasi == "A7":
         modul_b4.rentang = rentang_tanpa_penerus
+    elif ablasi == "A7":
+        modul_b4.N_KONTEKS = 3
     return B4(llm, retr)
 
 
