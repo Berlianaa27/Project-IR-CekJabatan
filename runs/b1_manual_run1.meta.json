@@ -1,0 +1,23 @@
+{
+  "konfigurasi": "b1",
+  "himpunan": "manual",
+  "run": 1,
+  "seed": 1,
+  "versi_prompt": "b1_v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "versi_index": null,
+  "parameter": {
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "max_new_tokens": 320,
+    "batch": 16,
+    "catatan_latensi": "latensi = waktu batch / ukuran batch"
+  },
+  "commit_git": "120bcf7",
+  "python": "3.11.9",
+  "mulai": "2026-12-19T17:17:52+00:00",
+  "selesai": "2026-12-19T17:18:26+00:00",
+  "jumlah_klaim": 38,
+  "durasi_detik": 33.7,
+  "status": "selesai"
+}

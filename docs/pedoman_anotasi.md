@@ -1,7 +1,7 @@
 # Pedoman Anotasi CekJabat
 
-**Versi:** v1.0 (dibekukan 2026-12-17 setelah kalibrasi; tidak diubah selama anotasi test)
-**Berlaku untuk:** `data/anotasi/anotasi_A.xlsx` dan `anotasi_B.xlsx` (199 klaim test) dan klaim manual Tahap 3
+**Versi:** v1.1 (2026-12-19). Pasal 0–8 sama persis dengan v1.0 (dibekukan 2026-12-17); v1.1 hanya **menambah** bagian 9 untuk klaim manual.
+**Berlaku untuk:** `data/anotasi/anotasi_A.xlsx` dan `anotasi_B.xlsx` (199 klaim test, dianotasi dengan v1.0) dan `data/anotasi_manual/anotasi_manual_A.xlsx` dan `anotasi_manual_B.xlsx` (38 klaim manual Tahap 3, pakai v1.1)
 
 Pedoman ini dipakai oleh dua annotator (A dan B) untuk memberi label klaim secara terpisah. Kalau dua orang mengikuti pedoman yang sama, label mereka seharusnya sama. Setiap kali ragu, cari pasal yang cocok di sini dan sebut nomornya di kolom `catatan`.
 
@@ -17,6 +17,8 @@ Pedoman ini dipakai oleh dua annotator (A dan B) untuk memberi label klaim secar
 | 4 | Tanggalnya hanya tahun/bulan dan as_of jatuh di periode pergantian, atau dokumen bertentangan tepat di as_of? | `NOT_ENOUGH_EVIDENCE` + tag (pasal 4.5, 5.4). |
 
 Periode masa jabatan yang tertulis di dokumen (mis. "periode 2025–2030") **tidak** mengalahkan urutan 1.
+
+**Klaim manual (`M-…`):** baca bagian 9 dulu. Untuk klaim yang tidak menyebut nama orang, urutan 2 diganti pasal 9.4.
 
 ## 1. Tugas annotator
 
@@ -167,6 +169,42 @@ Simpan tetap sebagai **.xlsx**. Jangan ubah urutan baris, nama sheet, atau nama 
 4. **Adjudikasi.** Klaim dengan label berbeda dibahas bersama. Keputusannya dicatat di `data/anotasi/disagreement_log.csv` (kolom: `claim_id`, `label_A`, `label_B`, `keputusan`, `alasan`, `pasal`). Kalau tetap tidak sepakat, labelnya `NOT_ENOUGH_EVIDENCE` dengan tag `kasus_sulit`.
 5. **Hasil.** Label akhir menjadi gold label. Kolom bukti dan kutipan menjadi `data/qrels.csv`. Bukti utama diberi relevance 2, bukti pendukung relevance 1, dan `NONE` relevance 0.
 
+## 9. Klaim manual (tambahan v1.1)
+
+Klaim manual ditulis tim, bukan dibuat dari template. Kalimatnya lebih bebas, bisa memuat beberapa keterangan sekaligus, dan sebagian tidak menyebut nama orang. Semua pasal 0–8 tetap berlaku. Bagian ini hanya menjelaskan hal yang tidak muncul di klaim template.
+
+**Pasal 9.1 – Lembar dan file.** A mengisi `data/anotasi_manual/anotasi_manual_A.xlsx`, B mengisi `anotasi_manual_B.xlsx`. Kedua lembar dibuat dari `data/klaim_manual.csv` oleh `src/buat_lembar_anotasi_manual.py`. Isinya hanya sheet `anotasi` (38 klaim, urutan acak) dan `dokumen`. Tidak ada sheet `latihan`. Kolom dan cara mengisi sama dengan pasal 7. Selain file di pasal 3.1, file berikut **dilarang dibuka** selama anotasi: semua isi folder `data/draf_klaim_manual/` dan `docs/pedoman_klaim_manual.md` (pedoman untuk penulis klaim, memuat jawaban).
+
+**Pasal 9.2 – Tanggal acuan adalah kolom `as_of`.** Kalimat klaim boleh memakai kata waktu bebas, misalnya "pertengahan 2021", "di akhir tahun", atau "pada hari kabinet X dilantik". Penulis klaim sudah menerjemahkannya ke kolom `as_of`, jadi nilai klaim pada tanggal `as_of`. Kalau kata waktu di kalimat jelas tidak cocok dengan `as_of`, tetap pakai `as_of`, beri tag `kasus_sulit`, dan jelaskan di `catatan`.
+
+**Pasal 9.3 – Klaim dengan beberapa keterangan.** Kalimat bisa memuat lebih dari satu pernyataan, misalnya orang, jabatan, ditambah keterangan seperti "mantan …", "sejak …", "yang dulu menjadi …", atau "bukan A, melainkan B". Semua bagian dinilai:
+- **`SUPPORTED`** hanya kalau **semua** bagian didukung korpus.
+- **`REFUTED`** kalau **ada satu bagian** yang dibantah korpus, walaupun bagian lain benar.
+- **`NOT_ENOUGH_EVIDENCE`** kalau tidak ada bagian yang dibantah, tetapi ada bagian yang tidak bisa dipastikan dari korpus (pasal 2.1).
+
+Bukti utama adalah dokumen untuk bagian yang menentukan label. Dokumen untuk keterangan lain masuk ke bukti pendukung. Tulis di `catatan` bagian mana yang menentukan.
+
+**Pasal 9.4 – Klaim multi-hop (orang tidak disebut namanya).** Sebagian klaim menyebut orangnya lewat deskripsi, misalnya "menteri yang menggantikan A", "gubernur periode 2022–2023", atau "kakak dari B". Kerjakan dua langkah:
+1. **Langkah 1: cari siapa orangnya dari korpus.** Deskripsi dinilai pada waktu yang disebut **di deskripsi itu sendiri** (mis. "Kepala lembaga X pada 2019"), bukan pada `as_of`. Hanya korpus yang boleh dipakai, sama seperti pasal 2.1.
+   - Kalau korpus tidak menyebut siapa orangnya, labelnya **`NOT_ENOUGH_EVIDENCE`** dengan bukti `NONE` atau dokumen yang paling dekat. Jangan menebak dari pengetahuan sendiri.
+   - Kalau korpus memberi lebih dari satu calon dan tidak bisa dipilih, labelnya **`NOT_ENOUGH_EVIDENCE`** dengan tag `kasus_sulit`.
+2. **Langkah 2: nilai klaim untuk orang itu** dengan pasal 0–8, termasuk pasal 4.6. Kalau as_of sesudah 13 Desember 2026, labelnya tetap NEE walaupun langkah 1 berhasil.
+
+Isian lembar:
+- `bukti_utama`: dokumen yang menentukan label di langkah 2.
+- `bukti_pendukung_1`: dokumen yang menjawab langkah 1. Kalau satu dokumen menjawab keduanya, cukup isi `bukti_utama`.
+- `kutipan_bukti`: kalimat dari bukti utama, seperti biasa.
+- `catatan`: tulis siapa orang hasil langkah 1, mis. "langkah 1: A (TKH-…); pasal 4.2".
+
+**Pasal 9.5 – Klaim yang dibalik.** Ada klaim yang bentuknya "jabatan Y pada tanggal T dipegang oleh orang yang …". Cari dulu siapa pemegang Y pada T, lalu cek apakah orang itu cocok dengan deskripsinya. Kalau tidak cocok, labelnya `REFUTED`. Pasal 9.3 dan 9.4 tetap berlaku.
+
+**Pasal 9.6 – Alur kerja klaim manual.**
+1. Baca bagian 9 ini. Tidak ada kalibrasi baru, karena A dan B sudah berkalibrasi dengan v1.0.
+2. **Anotasi terpisah**, tanpa berdiskusi sampai keduanya selesai. Perkiraan waktu 3–5 menit per klaim, sekitar 2–3 jam per orang.
+3. **Agreement:** `.venv/bin/python src/hitung_kappa.py --a <lembar_A> --b <lembar_B>`. Target κ ≥ 0,70. Simpan lembar yang sudah diisi di `data/anotasi_manual/hasil/`.
+4. **Adjudikasi** seperti pasal 8 langkah 4. Keputusannya dicatat di `data/anotasi_manual/disagreement_log_manual.csv`.
+5. **Hasil** ditulis ke file baru: `data/gold_manual.csv` dan `data/qrels_manual.csv`. `gold_test.csv` dan `qrels.csv` tidak diubah.
+
 ---
 
 ## Lampiran 1 – Klaim kalibrasi (dari split train)
@@ -219,3 +257,4 @@ Labeli dulu tanpa melihat Lampiran 2.
 |---|---|---|
 | v0.1 | 2026-12-15 | Draf awal sebelum kalibrasi |
 | v1.0 | 2026-12-17 | Setelah kalibrasi (A–B sepakat 11/15, κ = 0,57; 4 beda semuanya NEE, disepakati sesuai kunci). Tambah bagian 0 (cek cepat), pasal 7.1 (isian wajib), pasal 7.2 (tag hanya kalau berpengaruh). Pedoman dibekukan. |
+| v1.1 | 2026-12-19 | Tambah bagian 9 (klaim manual: kalimat bebas, beberapa keterangan, multi-hop, klaim dibalik, alur kerja) dan satu kalimat rujukan di bagian 0. Pasal 0–8 tidak diubah, jadi anotasi 199 klaim test dengan v1.0 tetap berlaku. Versi v1.0 ada di git (commit 9902eb0, SHA-256 di `data/manifest_anotasi.json`). |

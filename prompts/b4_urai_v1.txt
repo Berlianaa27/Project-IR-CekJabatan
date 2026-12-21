@@ -1,0 +1,17 @@
+# Prompt B4 v1 (langkah 1: urai klaim) - mengambil orang dan jabatan dari kalimat klaim.
+# Contoh dari kantor split TRAIN. Placeholder: <<klaim>>.
+=== system ===
+Uraikan klaim tentang pejabat publik Indonesia menjadi orang dan jabatan.
+Jawab HANYA dengan satu objek JSON: {"orang": "...", "jabatan": "..."}
+- "orang": nama orang persis seperti di klaim. Jika orang tidak disebut namanya, tulis deskripsinya (mis. "orang yang menggantikan X").
+- "jabatan": nama jabatan lengkap tanpa kata "ke-19" atau periode (mis. "Gubernur Sumatera Utara", "Menteri Keuangan").
+
+Contoh:
+Klaim: Gubernur DKI Jakarta dijabat oleh Joko Widodo.
+{"orang": "Joko Widodo", "jabatan": "Gubernur DKI Jakarta"}
+Klaim: Bobby Nasution adalah Gubernur Sumatera Utara.
+{"orang": "Bobby Nasution", "jabatan": "Gubernur Sumatera Utara"}
+Klaim: Pada awal 2020, kursi Jaksa Agung sudah ditempati Sanitiar Burhanuddin.
+{"orang": "Sanitiar Burhanuddin", "jabatan": "Jaksa Agung"}
+=== user ===
+Klaim: <<klaim>>

@@ -1,0 +1,81 @@
+claim_id,doc_id,passage,revid,relevance,annotation_rule
+M-001,TKH-00114,sejak 23 Desember 2020 diangkat Presiden Joko Widodo sebagai Menteri Kelautan dan Perikanan,30038086,2,bukti utama (A/B sepakat)
+M-001,KAB-00304,,29402040,1,pendukung
+M-002,TKH-00103,Menteri Luar Negeri perempuan pertama Indonesia yang menjabat dari 27 Oktober 2014 hingga 20 Oktober 2024,30061650,2,bukti utama (A/B sepakat)
+M-002,TKH-00128,,30311967,1,pendukung
+M-003,TKH-00098,"diangkat sebagai Menteri Keuangan Republik Indonesia menggantikan Sri Mulyani Indrawati, dan menjabat dari 8 September 2025 hingga 14 September 2026",30252213,2,bukti utama (A/B sepakat)
+M-003,TKH-00124,,30114785,1,pendukung
+M-004,JAB-00211,"Panglima TNI saat ini dijabat oleh Jenderal Agus Subiyanto dari matra TNI Angkatan Darat, yang dilantik oleh Presiden Joko Widodo pada tanggal 22 November 2023",30104011,2,bukti utama (A/B sepakat)
+M-004,TKH-00095,,30318930,1,pendukung
+M-005,TKH-00004,menjabat sebagai Menteri Perindustrian dari 23 Oktober 2019 hingga 1 Oktober 2026,30037954,2,bukti utama (A/B sepakat)
+M-006,TKH-00036,Budi Gunawan menjabat Kepala Badan Intelijen Negara (BIN) dari 9 September 2016 hingga 21 Oktober 2024,30304384,2,bukti utama (A/B sepakat)
+M-006,KAB-00305,,30313059,1,pendukung
+M-007,PIL-00261,Hendrik Lewerissa dan Abdullah Vanath resmi dilantik sebagai Gubernur dan Wakil Gubernur Maluku periode 2025–2030 di Istana Negara pada 20 Februari 2025,30287235,2,bukti utama (A/B sepakat)
+M-007,TKH-00118,,30218716,1,pendukung
+M-008,PIL-00239,Ria Norsan dan Krisantus Kurniawan resmi dilantik sebagai Gubernur dan Wakil Gubernur Kalimantan Barat periode 2025–2030 di Istana Negara pada 20 Februari 2025,30287151,2,bukti utama (A/B sepakat)
+M-008,TKH-00132,,30221765,1,pendukung
+M-009,PIL-00220,Andra Soni dan Achmad Dimyati Natakusumah resmi dilantik sebagai Gubernur dan Wakil Gubernur Banten periode 2025–2030 di Istana Negara pada 20 Februari 2025,29047340,2,bukti utama (A/B sepakat)
+M-009,TKH-00101,,30285804,1,pendukung
+M-010,KEM-00310,dipimpin oleh seorang Menteri Dalam Negeri (Mendagri) yang sejak 23 Oktober 2019 dijabat oleh Tito Karnavian,30068422,2,bukti utama (A/B sepakat)
+M-010,TKH-00139,,30233522,2,bukti utama (A/B sepakat)
+M-010,KAB-00304,,29402040,1,pendukung
+M-011,NONE,,,0,unanswerable: bukti tidak ada di korpus
+M-012,PIL-00231,Pemerintah Indonesia menunjuk Bey Triadi Machmudin sebagai Penjabat Gubernur hingga 2024,30287050,2,bukti utama (A/B sepakat)
+M-012,PIL-00230,,30300049,1,pendukung
+M-012,TKH-00105,,30284095,1,pendukung
+M-013,TKH-00098,Purbaya dilantik sebagai Menteri Keuangan yang baru menggantikan Sri Mulyani pada 8 September 2025,30252213,2,bukti utama (A/B sepakat)
+M-013,TKH-00124,,30114785,2,bukti utama (A/B sepakat)
+M-013,TKH-00095,,30318930,1,pendukung
+M-013,TKH-00026,,29620445,1,pendukung
+M-014,KEM-00343,"Saat perombakan kedua Kabinet Indonesia Maju pada 28 April 2021, Kementerian Riset dan Teknologi dileburkan ke dalam Kementerian Pendidikan dan Kebudayaan",29842215,2,bukti utama (A/B sepakat)
+M-014,TKH-00026,,29620445,2,bukti utama (A/B sepakat)
+M-015,TKH-00095,"Sebelumnya, ia menjabat sebagai Menteri Pertahanan ke-26 di bawah Presiden Joko Widodo dari tahun 2019 hingga 2024",30318930,2,bukti utama (A/B sepakat)
+M-015,TKH-00121,,30303282,1,pendukung
+M-016,TKH-00053,Wakil Presiden Indonesia dari 20 Oktober 2024 hingga 12 November 2026,30316660,2,bukti utama (A/B sepakat)
+M-016,TKH-00015,,30319935,1,pendukung
+M-017,TKH-00015,saat ini menjabat sebagai Wakil Presiden Indonesia ke-15 sejak 11 Desember 2026,30319935,2,bukti utama (A/B sepakat)
+M-017,TKH-00016,,30316078,1,pendukung
+M-018,TKH-00140,Tjahjo sebelumnya pernah menjabat sebagai Menteri Dalam Negeri Indonesia yang menjabat dari 27 Oktober 2014 hingga 20 Oktober 2019 pada Kabinet Kerja,29889082,2,bukti utama (A/B sepakat)
+M-019,TKH-00024,"menjabat sebagai Menteri Luar Negeri Republik Indonesia sejak 1 Oktober 2026, menggantikan Sugiono",30303360,2,bukti utama (A/B sepakat)
+M-019,TKH-00128,,30311967,2,bukti utama (A/B sepakat)
+M-020,TKH-00130,sejak tanggal 21 Oktober 2024 menjabat sebagai Menteri Hukum,30194265,2,"adjudikasi; pasal 9.4, 6.4"
+M-020,KAB-00304,,29402040,1,pendukung
+M-020,TKH-00147,,30005549,1,pendukung
+M-021,TKH-00120,menjabat sebagai Menteri Lingkungan Hidup dan Kehutanan sejak 27 Oktober 2014 hingga 20 Oktober 2024,30272615,2,bukti utama (A/B sepakat)
+M-021,JAB-00203,,26780643,1,pendukung
+M-022,TKH-00036,ia menjabat sebagai Menteri Koordinator Bidang Politik dan Keamanan Republik Indonesia (Menko Polkam) dari 21 Oktober 2024 hingga diberhentikan pada 8 September 2025,30304384,2,bukti utama (A/B sepakat)
+M-023,PIL-00285,Andi Sudirman Sulaiman dan Fatmawati Rusdi resmi dilantik sebagai Gubernur dan Wakil Gubernur Sulawesi Selatan periode 2025–2030 di Istana Negara pada 20 Februari 2025,29418838,2,bukti utama (A/B sepakat)
+M-023,TKH-00016,,30316078,2,bukti utama (A/B sepakat)
+M-023,TKH-00091,,30312008,1,pendukung
+M-024,TKH-00098,menjabat dari 8 September 2025 hingga 14 September 2026,30252213,2,bukti utama (A/B sepakat)
+M-024,JAB-00202,,30258461,1,pendukung
+M-025,TKH-00053,Wakil Presiden Indonesia dari 20 Oktober 2024 hingga 12 November 2026,30316660,2,"adjudikasi; pasal 5.4, 4.2"
+M-025,TKH-00015,,30319935,1,pendukung
+M-025,TKH-00128,,30311967,1,pendukung
+M-026,PIL-00261,Hendrik Lewerissa dan Abdullah Vanath resmi dilantik sebagai Gubernur dan Wakil Gubernur Maluku periode 2025–2030 di Istana Negara pada 20 Februari 2025,30287235,2,bukti utama (A/B sepakat)
+M-026,TKH-00083,,30285129,1,pendukung
+M-027,TKH-00016,menjabat Gubernur Sulawesi Selatan antara tahun 2022 sampai 2023 dan terpilih kembali untuk periode 2025 sampai 2030,30316078,2,bukti utama (A/B sepakat)
+M-027,PIL-00285,,29418838,1,pendukung
+M-028,TKH-00023,pernah menjabat Gubernur Lampung periode 2019–2024,30275218,2,bukti utama (A/B sepakat)
+M-028,TKH-00100,,30312020,1,pendukung
+M-028,JAB-00172,,30002839,1,pendukung
+M-029,TKH-00080,menjadi Penjabat Gubernur Papua Barat Daya sejak 9 Desember 2022 hingga 20 Februari 2025,29952052,2,bukti utama (A/B sepakat)
+M-029,PIL-00275,,30287251,1,pendukung
+M-030,TKH-00066,"pada tanggal 6 Desember 2020, ia diberhentikan dari jabatannya karena terlibat daalam kasus korupsi dana bantuan sosial COVID-19",30293459,2,bukti utama (A/B sepakat)
+M-030,TKH-00141,,30281275,1,pendukung
+M-031,TKH-00045,sejak 23 Oktober 2019 hingga pengunduran dirinya pada 25 November 2020,29650959,2,bukti utama (A/B sepakat)
+M-032,TKH-00140,Tjahjo Kumolo (EYD: Cahyo Kumolo; 1 Desember 1957 – 1 Juli 2022),29889082,2,bukti utama (A/B sepakat)
+M-032,KAB-00304,,29402040,1,pendukung
+M-033,TKH-00110,Menteri Pertahanan Republik Indonesia pada Kabinet Kerja yang dipimpin Joko Widodo pada 27 Oktober 2014 hingga 20 Oktober 2019,30305603,2,bukti utama (A/B sepakat)
+M-033,TKH-00095,,30318930,1,pendukung
+M-033,TKH-00121,,30303282,1,pendukung
+M-034,TKH-00147,sejak 27 Oktober 2014 hingga pengunduran dirinya setelah terpilih sebagai anggota DPR RI pada 1 Oktober 2019,30005549,2,bukti utama (A/B sepakat)
+M-034,KAB-00304,,29402040,1,pendukung
+M-035,KEM-00343,"Saat perombakan kedua Kabinet Indonesia Maju pada 28 April 2021, Kementerian Riset dan Teknologi dileburkan ke dalam Kementerian Pendidikan dan Kebudayaan",29842215,2,bukti utama (A/B sepakat)
+M-035,TKH-00026,,29620445,2,bukti utama (A/B sepakat)
+M-035,REV-00002,,17502033,1,pendukung
+M-036,KEM-00307,dipimpin oleh seorang Menteri Agama (Menag) yang sejak tanggal 21 Oktober 2024 dijabat oleh Nasaruddin Umar,30272343,2,bukti utama (A/B sepakat)
+M-036,JAB-00196,,29149365,2,bukti utama (A/B sepakat)
+M-036,TKH-00146,,29683911,1,pendukung
+M-037,NONE,,,0,unanswerable: bukti tidak ada di korpus
+M-038,NONE,,,0,unanswerable: bukti tidak ada di korpus

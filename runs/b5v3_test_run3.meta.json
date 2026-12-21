@@ -1,0 +1,57 @@
+{
+  "konfigurasi": "b5v3",
+  "himpunan": "test",
+  "run": 3,
+  "seed": 3,
+  "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+  "versi_index": "idx-3d52945a48",
+  "parameter": {
+    "temperature": 0.3,
+    "batch": 16,
+    "n_konteks": 6,
+    "maks_retry": 2,
+    "chunk_retry": 4,
+    "maks_per_dok": 2,
+    "mode_retrieval": "hybrid_rerank per unsur + RRF",
+    "keputusan": "kode (aturan pedoman 4.x/5.x)",
+    "prompt": [
+      "b4_urai_v1",
+      "b4_ekstrak_v1"
+    ],
+    "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+    "adapter": {
+      "folder": "checkpoints/b5_lora_v3",
+      "sha256_safetensors": "fcc75959aab6fc51843ed56483e74a9132f8075baa1a3f427f23c83cb8c44e46"
+    },
+    "statistik_llm": {
+      "panggilan_llm": 1489,
+      "token_masuk": 1441952,
+      "token_keluar": 125271
+    }
+  },
+  "commit_git": "5eab3c4",
+  "revisi_model": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "jumlah_snapshot": 1
+    },
+    "intfloat/multilingual-e5-base": {
+      "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+      "jumlah_snapshot": 1
+    },
+    "BAAI/bge-reranker-v2-m3": {
+      "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "jumlah_snapshot": 1
+    }
+  },
+  "python": "3.11.9",
+  "mulai": "2026-12-20T17:59:39+00:00",
+  "selesai": "2026-12-20T18:40:28+00:00",
+  "jumlah_klaim": 199,
+  "durasi_detik": 2448.4,
+  "status": "selesai"
+}

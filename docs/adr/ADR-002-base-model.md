@@ -22,3 +22,13 @@
 - Model tidak diganti setelah eksperimen dimulai. Revisi model (commit hash Hugging Face) dicatat di setiap run.
 - Batas konteks dan budget token (A7) disesuaikan dengan kapasitas model 1.5B.
 - Konfigurasi hardware (GPU, VRAM, waktu training) dicatat sebagai bukti di laporan.
+
+## Catatan pelaksanaan (2026-12-20)
+
+- Revisi yang dipakai: `Qwen/Qwen2.5-1.5B-Instruct` revisi `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`
+  (SHA-256 bobot `dd924a11…c6d3ee`); retrieval memakai `intfloat/multilingual-e5-base` revisi `d1287505…` dan
+  `BAAI/bge-reranker-v2-m3` revisi `953dc6f6…`.
+- Sejak catatan ini, `src/catat_run.py` menulis `revisi_model` (revisi + SHA-256 bobot) di setiap file meta run.
+- Run sebelumnya hanya mencatat nama model; revisinya dicatat retrospektif di `runs/manifest_revisi_model.json`
+  (dibuat `src/catat_revisi_model.py`) dengan bukti: cache hanya berisi satu snapshot per model dan semua snapshot
+  diunduh sebelum run pertama (2026-12-19 12:31 UTC). File meta lama tidak diubah.

@@ -1,0 +1,24 @@
+# Prompt B4 v1 (langkah 3: ekstrak masa jabatan) - membaca SATU potongan dokumen dan mendaftar masa jabatan
+# untuk jabatan target. Tanggal dibandingkan oleh kode, bukan oleh LLM.
+# Contoh dari kantor split TRAIN (Gubernur DKI Jakarta, TKH-00058). Placeholder: <<jabatan>>, <<dokumen>>.
+=== system ===
+Kamu membaca satu potongan dokumen dan mencatat SIAPA SAJA yang memegang jabatan target beserta tanggal mulai dan selesainya, HANYA dari potongan ini.
+Jawab HANYA dengan satu objek JSON:
+{"masa_jabatan": [{"orang": "...", "jabatan": "...", "mulai": "...", "selesai": "...", "kutipan": "..."}]}
+Aturan:
+- Catat hanya jabatan target (termasuk penjabat/Pj/Plt). Jangan catat Wakil-nya, kecuali jabatan targetnya memang Wakil.
+- Catat juga pendahulu atau penerus bila potongan menyebut tanggalnya (mis. "menggantikan X", "digantikan oleh Y").
+- "mulai" dan "selesai": tanggal dalam format YYYY-MM-DD; jika hanya bulan YYYY-MM; jika hanya tahun YYYY.
+- "selesai": null jika masih menjabat ("sejak ...", "saat ini") atau tanggal selesai tidak disebut.
+- "kutipan": salin PERSIS satu kalimat dari potongan yang memuat tanggal itu.
+- Jangan menebak tanggal yang tidak tertulis. Jika potongan tidak menyebut jabatan target dengan tanggal, jawab {"masa_jabatan": []}.
+
+Contoh
+Jabatan target: Gubernur DKI Jakarta
+Potongan dokumen (TKH-00058, Heru Budi Hartono):
+Heru Budi Hartono (lahir 13 Desember 1965) adalah birokrat Indonesia yang pernah menjadi Penjabat (Pj) Gubernur DKI Jakarta dari 16 Oktober 2022- 18 Oktober 2024. ... Setelah Anies Baswedan mengakhiri masa jabatannya, Heru mengambil alih jabatan sebagai penjabat gubernur pada 17 Oktober 2022.
+{"masa_jabatan": [{"orang": "Heru Budi Hartono", "jabatan": "Penjabat Gubernur DKI Jakarta", "mulai": "2022-10-16", "selesai": "2024-10-18", "kutipan": "Heru Budi Hartono (lahir 13 Desember 1965) adalah birokrat Indonesia yang pernah menjadi Penjabat (Pj) Gubernur DKI Jakarta dari 16 Oktober 2022- 18 Oktober 2024."}]}
+=== user ===
+Jabatan target: <<jabatan>>
+Potongan dokumen (<<doc_id>>, <<judul>>):
+<<dokumen>>

@@ -1,0 +1,80 @@
+{
+  "dibuat": "2026-12-20",
+  "keterangan": "Data latih QLoRA B5 v3 (perbaikan v2: semua_dibuang ditolak, kosong hanya negatif murni): rejection sampling jawaban base model (prompt b4_ekstrak_v1) yang lolos verifikasi per masa jabatan (teks chunk + fakta kantor train/dev). Hanya split train (latih) dan dev (validasi).",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 42,
+  "suhu_percobaan": [
+    0.0,
+    0.7
+  ],
+  "porsi_kosong_maks": 0.35,
+  "prompt": [
+    "b4_urai_v1",
+    "b4_ekstrak_v1"
+  ],
+  "input": {
+    "data/klaim.csv": "c99e999f093803c7d1a8757bfc3e6b446b7fd3f6abb40f3f072c397703623659",
+    "data/fakta_jabatan_v2.csv": "11ad7d1bd8f0f9d8b82229486593716c9444aebfbe9583e0eeb96e7936ea293f",
+    "data/korpus_retrieval.jsonl": "fc4158ac8b6bfb2e1aa670b0ead1d00f959cb5c37f83d2eb5ef9809f68056120"
+  },
+  "output": {
+    "data/lora_v3/latih.jsonl": "3d73adb654abd3f5a6ed7f6821a89c5c27db1ca57a656e279b5f8602ea930e85",
+    "data/lora_v3/validasi.jsonl": "18f3a3cba4f90d5c2e339f368a0bd7144e6ab8f631c8bb2965e0c60c9faa70ec"
+  },
+  "ringkasan": {
+    "train": {
+      "file": "data/lora_v3/latih.jsonl",
+      "n": 419,
+      "urai": 284,
+      "pasangan_diekstrak": 1537,
+      "diterima": 206,
+      "ekstrak_berisi": 88,
+      "ekstrak_kosong": 47,
+      "ekstrak_kosong_tersedia": 71,
+      "periode_per_contoh": {
+        "1": 88
+      },
+      "presisi_mulai": {
+        "hari": 84,
+        "bulan": 1,
+        "tahun": 3
+      },
+      "alasan_ditolak": {
+        "semua_dibuang": 1116,
+        "json": 210,
+        "kosong_padahal_ada": 4,
+        "melewatkan_perak": 1
+      },
+      "periode_dibuang_dari_jawaban_diterima": {
+        "wakil": 9,
+        "mulai_tidak_tertulis": 2,
+        "tidak_cocok_fakta": 2,
+        "kutipan": 1
+      }
+    },
+    "dev": {
+      "file": "data/lora_v3/validasi.jsonl",
+      "n": 52,
+      "urai": 33,
+      "pasangan_diekstrak": 204,
+      "diterima": 26,
+      "ekstrak_berisi": 13,
+      "ekstrak_kosong": 6,
+      "ekstrak_kosong_tersedia": 10,
+      "periode_per_contoh": {
+        "1": 13
+      },
+      "presisi_mulai": {
+        "hari": 12,
+        "bulan": 0,
+        "tahun": 1
+      },
+      "alasan_ditolak": {
+        "semua_dibuang": 136,
+        "json": 40,
+        "melewatkan_perak": 2
+      },
+      "periode_dibuang_dari_jawaban_diterima": {}
+    }
+  }
+}

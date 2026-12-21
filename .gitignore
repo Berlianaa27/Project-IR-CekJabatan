@@ -24,5 +24,8 @@ checkpoints/
 .DS_Store
 .vscode/settings.json
 
+# Indeks retrieval (dibuat ulang dari korpus)
+index/
+
 # Log demo lokal (berisi input pengguna, tidak di-commit)
 runs/demo/

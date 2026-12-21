@@ -1,0 +1,353 @@
+{
+  "dibuat": "2026-12-20T23:51:37+00:00",
+  "keterangan": "Catatan retrospektif revisi model (ADR-002) untuk run yang meta-nya belum memuat revisi_model.",
+  "model": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "jumlah_snapshot": 1,
+      "snapshot_diunduh": "2026-12-19T07:03:52+00:00"
+    },
+    "intfloat/multilingual-e5-base": {
+      "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+      "jumlah_snapshot": 1,
+      "snapshot_diunduh": "2026-12-19T12:17:40+00:00"
+    },
+    "BAAI/bge-reranker-v2-m3": {
+      "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "jumlah_snapshot": 1,
+      "snapshot_diunduh": "2026-12-19T12:18:59+00:00"
+    }
+  },
+  "adapter_lora_sha256": {
+    "checkpoints/b5_lora_v1": "98be6fe18975720ea0e8c6ad8d06d163f38e3da4a50eb0e8ebf5388659441d13",
+    "checkpoints/b5_lora_v2": "0a56b5ce952b7a88783bb8c5e590496dc799c5b39d48107ab8aa642c6817bf35",
+    "checkpoints/b5_lora_v3": "fcc75959aab6fc51843ed56483e74a9132f8075baa1a3f427f23c83cb8c44e46"
+  },
+  "bukti": {
+    "satu_snapshot_per_model": true,
+    "snapshot_terakhir_diunduh": "2026-12-19T12:18:59+00:00",
+    "run_lama_pertama_mulai": "2026-12-19T12:31:31+00:00",
+    "semua_snapshot_sebelum_run_pertama": true,
+    "cara": "from_pretrained tanpa argumen revision memuat refs/main; cache hanya berisi satu snapshot per model; SHA-256 bobot = nama blob LFS (diverifikasi dengan sha256sum)."
+  },
+  "run_tanpa_revisi_model": [
+    {
+      "meta": "runs/b0_dev_run1.meta.json",
+      "mulai": "2026-12-19T12:31:31+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_dev_run2.meta.json",
+      "mulai": "2026-12-19T12:33:16+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_dev_run3.meta.json",
+      "mulai": "2026-12-19T12:33:49+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_manual_run1.meta.json",
+      "mulai": "2026-12-19T17:16:00+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_manual_run2.meta.json",
+      "mulai": "2026-12-19T17:16:38+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_manual_run3.meta.json",
+      "mulai": "2026-12-19T17:17:14+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_test_run1.meta.json",
+      "mulai": "2026-12-19T12:35:26+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_test_run2.meta.json",
+      "mulai": "2026-12-19T12:37:34+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b0_test_run3.meta.json",
+      "mulai": "2026-12-19T12:39:48+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_dev_run1.meta.json",
+      "mulai": "2026-12-19T12:32:12+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_dev_run2.meta.json",
+      "mulai": "2026-12-19T12:34:18+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_dev_run3.meta.json",
+      "mulai": "2026-12-19T12:34:47+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_manual_run1.meta.json",
+      "mulai": "2026-12-19T17:17:52+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_manual_run2.meta.json",
+      "mulai": "2026-12-19T17:18:26+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_manual_run3.meta.json",
+      "mulai": "2026-12-19T17:19:07+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_test_run1.meta.json",
+      "mulai": "2026-12-19T12:41:55+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_test_run2.meta.json",
+      "mulai": "2026-12-19T12:43:57+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b1_test_run3.meta.json",
+      "mulai": "2026-12-19T12:46:02+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_dev_run1.meta.json",
+      "mulai": "2026-12-19T13:20:32+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_dev_run2.meta.json",
+      "mulai": "2026-12-19T13:25:51+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_dev_run3.meta.json",
+      "mulai": "2026-12-19T13:27:48+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_manual_run1.meta.json",
+      "mulai": "2026-12-19T17:20:06+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_manual_run2.meta.json",
+      "mulai": "2026-12-19T17:22:20+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_manual_run3.meta.json",
+      "mulai": "2026-12-19T17:24:31+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_test_run1.meta.json",
+      "mulai": "2026-12-19T13:34:52+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_test_run2.meta.json",
+      "mulai": "2026-12-19T13:43:14+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b2_test_run3.meta.json",
+      "mulai": "2026-12-19T13:52:00+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_dev_run1.meta.json",
+      "mulai": "2026-12-19T13:23:19+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_dev_run2.meta.json",
+      "mulai": "2026-12-19T13:30:42+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_dev_run3.meta.json",
+      "mulai": "2026-12-19T13:32:33+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_manual_run1.meta.json",
+      "mulai": "2026-12-19T17:27:28+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_manual_run2.meta.json",
+      "mulai": "2026-12-19T17:29:39+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_manual_run3.meta.json",
+      "mulai": "2026-12-19T17:31:43+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_test_run1.meta.json",
+      "mulai": "2026-12-19T14:04:18+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_test_run2.meta.json",
+      "mulai": "2026-12-19T14:13:19+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b3_test_run3.meta.json",
+      "mulai": "2026-12-19T14:22:22+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_dev_run1.meta.json",
+      "mulai": "2026-12-19T14:43:43+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_dev_run2.meta.json",
+      "mulai": "2026-12-19T14:50:07+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_dev_run3.meta.json",
+      "mulai": "2026-12-19T14:56:40+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_manual_run1.meta.json",
+      "mulai": "2026-12-19T17:33:59+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_manual_run2.meta.json",
+      "mulai": "2026-12-19T17:42:34+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_manual_run3.meta.json",
+      "mulai": "2026-12-19T17:50:06+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_test_run1.meta.json",
+      "mulai": "2026-12-19T15:02:47+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_test_run2.meta.json",
+      "mulai": "2026-12-19T15:31:42+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b4_test_run3.meta.json",
+      "mulai": "2026-12-19T16:00:18+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "meta": "runs/b5_dev_run1.meta.json",
+      "mulai": "2026-12-20T06:17:42+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v1"
+    },
+    {
+      "meta": "runs/b5_dev_run2.meta.json",
+      "mulai": "2026-12-20T06:24:19+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v1"
+    },
+    {
+      "meta": "runs/b5_dev_run3.meta.json",
+      "mulai": "2026-12-20T06:30:33+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v1"
+    },
+    {
+      "meta": "runs/b5v2_dev_run1.meta.json",
+      "mulai": "2026-12-20T09:15:15+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v2"
+    },
+    {
+      "meta": "runs/b5v2_dev_run2.meta.json",
+      "mulai": "2026-12-20T09:20:34+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v2"
+    },
+    {
+      "meta": "runs/b5v2_dev_run3.meta.json",
+      "mulai": "2026-12-20T09:25:24+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v2"
+    },
+    {
+      "meta": "runs/b5v3_dev_run1.meta.json",
+      "mulai": "2026-12-20T11:03:57+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b5v3_dev_run2.meta.json",
+      "mulai": "2026-12-20T14:31:12+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b5v3_dev_run3.meta.json",
+      "mulai": "2026-12-20T14:41:24+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b5v3_manual_run1.meta.json",
+      "mulai": "2026-12-20T15:24:14+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b5v3_manual_run2.meta.json",
+      "mulai": "2026-12-20T15:34:47+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b5v3_manual_run3.meta.json",
+      "mulai": "2026-12-20T15:45:04+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b6_dev_run1.meta.json",
+      "mulai": "2026-12-20T14:52:01+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b6_dev_run2.meta.json",
+      "mulai": "2026-12-20T15:02:56+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b6_dev_run3.meta.json",
+      "mulai": "2026-12-20T15:12:54+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b6_manual_run1.meta.json",
+      "mulai": "2026-12-20T15:56:43+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b6_manual_run2.meta.json",
+      "mulai": "2026-12-20T16:08:48+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b6_manual_run3.meta.json",
+      "mulai": "2026-12-20T16:20:43+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    }
+  ]
+}

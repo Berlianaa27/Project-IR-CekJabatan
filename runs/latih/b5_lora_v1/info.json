@@ -1,0 +1,45 @@
+{
+  "nama": "b5_lora_v1",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "metode": "QLoRA (4-bit NF4, double quant, compute bf16)",
+  "parameter": {
+    "nama": "b5_lora_v1",
+    "epoch": 3,
+    "lr": 0.0002,
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "batch": 1,
+    "akumulasi": 16,
+    "maks_token": 2048,
+    "seed": 42
+  },
+  "parameter_dilatih": 18464768,
+  "parameter_total": 907081216,
+  "data": {
+    "latih": 511,
+    "validasi": 56,
+    "dipotong_latih": 0,
+    "dipotong_validasi": 0,
+    "sha256_latih": "403fadaeab80c9c5c073d903019653a71c2b23ee67e1a4b27ee65480da25328c",
+    "sha256_validasi": "90c2199b5f56754a008008963b4bdc400f910f18972e6760a4ecd8567e2221bf"
+  },
+  "loss_validasi_awal": 0.0890082580493809,
+  "loss_validasi_terbaik": 0.03843990764177962,
+  "epoch_terbaik": 2,
+  "durasi_detik": 1294.0,
+  "langkah": 93,
+  "gpu": "NVIDIA RTX A4000",
+  "vram_puncak_gb": 5.73,
+  "adapter": {
+    "folder": "checkpoints/b5_lora_v1",
+    "sha256_safetensors": "98be6fe18975720ea0e8c6ad8d06d163f38e3da4a50eb0e8ebf5388659441d13"
+  },
+  "commit_git": "348b581+belum_commit",
+  "versi_paket": {
+    "torch": "2.16.0+cu132",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0"
+  }
+}
