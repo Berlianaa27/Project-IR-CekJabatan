@@ -1,0 +1,44 @@
+{
+  "dibuat": "2026-12-20",
+  "keterangan": "Data latih QLoRA B5 (urai + ekstrak), hanya split train (latih) dan dev (validasi). Target ekstrak perak dari fakta_jabatan_v2.csv, disaring: nama dan tanggal harus tertulis di chunk.",
+  "seed": 42,
+  "jendela_nama_tanggal": 400,
+  "porsi_kosong_maks": 0.35,
+  "prompt": [
+    "b4_urai_v1",
+    "b4_ekstrak_v1"
+  ],
+  "input": {
+    "data/klaim.csv": "c99e999f093803c7d1a8757bfc3e6b446b7fd3f6abb40f3f072c397703623659",
+    "data/fakta_jabatan_v2.csv": "11ad7d1bd8f0f9d8b82229486593716c9444aebfbe9583e0eeb96e7936ea293f",
+    "data/korpus_retrieval.jsonl": "fc4158ac8b6bfb2e1aa670b0ead1d00f959cb5c37f83d2eb5ef9809f68056120"
+  },
+  "output": {
+    "data/lora/latih.jsonl": "403fadaeab80c9c5c073d903019653a71c2b23ee67e1a4b27ee65480da25328c",
+    "data/lora/validasi.jsonl": "90c2199b5f56754a008008963b4bdc400f910f18972e6760a4ecd8567e2221bf"
+  },
+  "ringkasan": {
+    "train": {
+      "file": "data/lora/latih.jsonl",
+      "n": 511,
+      "urai": 284,
+      "ekstrak_berisi": 148,
+      "ekstrak_kosong": 79,
+      "ekstrak_kosong_tersedia": 1389,
+      "chunk_ambigu_dibuang": 11,
+      "ekstrak_berisi_dari_tambahan": 19,
+      "kantor": 46
+    },
+    "dev": {
+      "file": "data/lora/validasi.jsonl",
+      "n": 56,
+      "urai": 33,
+      "ekstrak_berisi": 15,
+      "ekstrak_kosong": 8,
+      "ekstrak_kosong_tersedia": 189,
+      "chunk_ambigu_dibuang": 2,
+      "ekstrak_berisi_dari_tambahan": 0,
+      "kantor": 8
+    }
+  }
+}

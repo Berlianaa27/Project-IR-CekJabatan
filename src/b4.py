@@ -18,6 +18,7 @@ Langkah per klaim:
 
 Menjalankan:
     .venv/bin/python src/b4.py --himpunan dev --run 1 2 3
+    .venv/bin/python src/b4.py --himpunan dev --run 1 2 3 --adapter checkpoints/b5_lora_v1   # = B5 (QLoRA)
 """
 import argparse
 import json
@@ -354,10 +355,13 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.3)
     ap.add_argument("--batas", type=int, help="hanya N klaim pertama (uji cepat; run tidak disimpan)")
     ap.add_argument("--timpa", action="store_true")
+    ap.add_argument("--adapter", help="folder adapter LoRA (B5), mis. checkpoints/b5_lora_v1")
+    ap.add_argument("--konfigurasi", default=None, help="nama konfigurasi di log run (default b4, atau b5 bila --adapter)")
     args = ap.parse_args()
+    konfigurasi = args.konfigurasi or ("b5" if args.adapter else "b4")
 
     klaim = muat_input(args.himpunan)
-    retr, llm = Retriever(), LLM()
+    retr, llm = Retriever(), LLM(adapter=args.adapter)
     if args.batas:
         b4 = B4(llm, retr, args.temperature, args.batch)
         for k, h in zip(klaim.head(args.batas).itertuples(), b4.jalankan(klaim.head(args.batas), seed=1)):
@@ -370,7 +374,13 @@ def main():
                  "chunk_retry": N_RETRY_CHUNK, "maks_per_dok": MAKS_PER_DOK, "mode_retrieval": "hybrid_rerank per unsur + RRF",
                  "keputusan": "kode (aturan pedoman 4.x/5.x)", "prompt": ["b4_urai_v1", "b4_ekstrak_v1"],
                  "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)"}
-        with PencatatRun("b4", args.himpunan, run, seed=run, versi_prompt="b4_urai_v1+b4_ekstrak_v1", model=llm.nama,
+        if args.adapter:
+            import hashlib
+            from pathlib import Path
+            folder = Path(args.adapter)
+            param["adapter"] = {"folder": str(folder), "sha256_safetensors": hashlib.sha256(
+                (folder / "adapter_model.safetensors").read_bytes()).hexdigest()}
+        with PencatatRun(konfigurasi, args.himpunan, run, seed=run, versi_prompt="b4_urai_v1+b4_ekstrak_v1", model=llm.nama,
                          versi_index=retr.versi_index, parameter=param, timpa=args.timpa) as log:
             import time
             t0 = time.time()
