@@ -1,0 +1,40 @@
+{
+  "konfigurasi": "b5v3",
+  "himpunan": "dev",
+  "run": 1,
+  "seed": 1,
+  "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+  "versi_index": "idx-3d52945a48",
+  "parameter": {
+    "temperature": 0.3,
+    "batch": 16,
+    "n_konteks": 6,
+    "maks_retry": 2,
+    "chunk_retry": 4,
+    "maks_per_dok": 2,
+    "mode_retrieval": "hybrid_rerank per unsur + RRF",
+    "keputusan": "kode (aturan pedoman 4.x/5.x)",
+    "prompt": [
+      "b4_urai_v1",
+      "b4_ekstrak_v1"
+    ],
+    "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+    "adapter": {
+      "folder": "checkpoints/b5_lora_v3",
+      "sha256_safetensors": "fcc75959aab6fc51843ed56483e74a9132f8075baa1a3f427f23c83cb8c44e46"
+    },
+    "statistik_llm": {
+      "panggilan_llm": 345,
+      "token_masuk": 337185,
+      "token_keluar": 28940
+    }
+  },
+  "commit_git": "bf53d43",
+  "python": "3.11.9",
+  "mulai": "2026-12-20T11:03:57+00:00",
+  "selesai": "2026-12-20T11:14:30+00:00",
+  "jumlah_klaim": 43,
+  "durasi_detik": 633.0,
+  "status": "selesai"
+}
