@@ -38,6 +38,30 @@ def _commit_git():
     return f"{commit}+belum_commit" if commit and kotor else commit
 
 
+MODEL_HF = ["Qwen/Qwen2.5-1.5B-Instruct", "intfloat/multilingual-e5-base", "BAAI/bge-reranker-v2-m3"]
+
+
+def revisi_model(daftar=MODEL_HF):
+    """Revisi (commit hash Hugging Face) dan SHA-256 bobot tiap model dari cache lokal (ADR-002).
+
+    SHA-256 diambil dari nama blob LFS yang dirujuk model.safetensors (Hugging Face menamai blob LFS dengan SHA-256
+    isinya). Model yang tidak ada di cache dicatat None.
+    """
+    import os
+    cache = Path(os.environ.get("HF_HUB_CACHE") or Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub")
+    hasil = {}
+    for nama in daftar:
+        folder = cache / f"models--{nama.replace('/', '--')}"
+        try:
+            rev = (folder / "refs" / "main").read_text().strip()
+            bobot = folder / "snapshots" / rev / "model.safetensors"
+            hasil[nama] = {"revisi": rev, "sha256_bobot": Path(os.readlink(bobot)).name if bobot.is_symlink() else None,
+                           "jumlah_snapshot": len(list((folder / "snapshots").iterdir()))}
+        except OSError:
+            hasil[nama] = None
+    return hasil
+
+
 class PencatatRun:
     def __init__(self, konfigurasi, himpunan, run, seed, versi_prompt, model, versi_index=None,
                  parameter=None, timpa=False):
@@ -50,6 +74,7 @@ class PencatatRun:
             "konfigurasi": konfigurasi, "himpunan": himpunan, "run": run, "seed": seed,
             "versi_prompt": versi_prompt, "model": model, "versi_index": versi_index,
             "parameter": parameter or {}, "commit_git": _commit_git(),
+            "revisi_model": revisi_model(),
             "python": platform.python_version(),
             "mulai": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }

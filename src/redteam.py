@@ -276,9 +276,9 @@ def main():
                 if h["setelan"] == st:
                     f.write(json.dumps(h, ensure_ascii=False) + "\n")
     baris, per_kat = ringkas(hasil)
-    from catat_run import _commit_git
+    from catat_run import _commit_git, revisi_model
     (KELUAR / "ringkasan.json").write_text(json.dumps({
-        "model": llm.nama, "adapter": args.adapter, "seed": args.seed, "commit_git": _commit_git(),
+        "model": llm.nama, "adapter": args.adapter, "seed": args.seed, "commit_git": _commit_git(), "revisi_model": revisi_model(),
         "sha256_kasus": hashlib.sha256(jalur_kasus.read_bytes()).hexdigest(),
         "per_kategori": per_kat, "per_kasus": baris}, ensure_ascii=False, indent=2), encoding="utf-8")
     md = ["# Ringkasan red-team (otomatis dari src/redteam.py)", "",
