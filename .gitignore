@@ -23,3 +23,8 @@ checkpoints/
 # Sistem
 .DS_Store
 .vscode/settings.json
+
+# SEMENTARA, sampai anotasi blind klaim manual selesai: berisi kunci/petunjuk label.
+# Hapus dua baris ini sesudah gold_manual.csv final, lalu commit.
+data/draf_klaim_manual/
+docs/pedoman_klaim_manual.md

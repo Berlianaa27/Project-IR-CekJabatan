@@ -1,7 +1,18 @@
-# Tahap data (sel [1]–[7]). Library tahap retrieval/LLM ditambahkan nanti.
+# Tahap data (sel [1]–[7]).
 requests==2.34.2
 pandas==3.1.2
 tqdm==4.70.1
 python-dotenv==1.2.4
 ipykernel==7.4.0
 openpyxl==3.1.5
+
+# Tahap 4–6: retrieval, LLM (Qwen2.5-1.5B), QLoRA, demo. Python 3.11.9, CUDA 13.2 (RTX A4000)
+accelerate==1.16.0
+bitsandbytes==0.51.0
+faiss-cpu==1.16.1
+gradio==6.34.0
+peft==0.22.0
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+torch==2.16.0
+transformers==5.27.1

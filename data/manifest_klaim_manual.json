@@ -1,0 +1,22 @@
+{
+  "dibuat": "2026-12-19",
+  "keterangan": "Klaim manual Tahap 3 (tanpa label).",
+  "pedoman": {
+    "docs/pedoman_anotasi.md": "4105f638091ecb1a31344f61ef07fa2e504d7c0355cd8740acdd9d848510314f",
+    "docs/pedoman_klaim_manual.md": "d2334428b3a0386cc3a1c0e9d739b0a67028e916bddbe9e5f01de1713829fa34"
+  },
+  "klaim": {
+    "data/klaim_manual.csv": "20346286196d443f0c5af3f9fbd024bd4c217639310c8a14408fda6b45336329"
+  },
+  "lembar_anotasi": {
+    "data/anotasi_manual/anotasi_manual_A.xlsx": "71ed883438157d62b8913d25339bcb4e2696a5cf3edcb3f9f9588e980649de0d",
+    "data/anotasi_manual/anotasi_manual_B.xlsx": "71ed883438157d62b8913d25339bcb4e2696a5cf3edcb3f9f9588e980649de0d"
+  },
+  "urutan_acak_seed": 42,
+  "jumlah_klaim": 38,
+  "jumlah_per_tipe": {
+    "manual_bebas": 13,
+    "manual_konflik": 12,
+    "manual_multihop": 13
+  }
+}
