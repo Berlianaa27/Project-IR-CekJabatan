@@ -7,7 +7,8 @@
   bobot adapter disimpan di checkpoints/<nama>/ (tidak di-commit, SHA-256 dicatat di log).
 
 Menjalankan:
-    .venv/bin/python src/latih_lora.py --nama b5_lora_v1
+    .venv/bin/python src/latih_lora.py --nama b5_lora_v1 --epoch 3 --batch 1 --akumulasi 16
+    .venv/bin/python src/latih_lora.py --nama b5_lora_v2 --data data/lora_v2 --epoch 3 --batch 1 --akumulasi 16
 """
 import argparse
 import hashlib
@@ -98,6 +99,7 @@ def main():
     ap.add_argument("--akumulasi", type=int, default=4)
     ap.add_argument("--maks_token", type=int, default=2048)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--data", default="data/lora", help="folder berisi latih.jsonl dan validasi.jsonl")
     args = ap.parse_args()
 
     random.seed(args.seed)
@@ -109,8 +111,8 @@ def main():
     folder_log.mkdir(parents=True)
 
     tok = AutoTokenizer.from_pretrained(BASE_MODEL)
-    latih, potong_l = muat(ROOT / "data/lora/latih.jsonl", tok, args.maks_token)
-    validasi, potong_v = muat(ROOT / "data/lora/validasi.jsonl", tok, args.maks_token)
+    latih, potong_l = muat(ROOT / args.data / "latih.jsonl", tok, args.maks_token)
+    validasi, potong_v = muat(ROOT / args.data / "validasi.jsonl", tok, args.maks_token)
     print(f"Data latih {len(latih)} (dipotong {potong_l}), validasi {len(validasi)} (dipotong {potong_v})")
 
     kuant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
@@ -173,14 +175,14 @@ def main():
     log.close()
 
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    kotor = subprocess.run(["git", "status", "--porcelain", "src", "prompts", "data/lora"], cwd=ROOT,
+    kotor = subprocess.run(["git", "status", "--porcelain", "src", "prompts", args.data], cwd=ROOT,
                            capture_output=True, text=True).stdout.strip()
     info = {
         "nama": args.nama, "base_model": BASE_MODEL, "metode": "QLoRA (4-bit NF4, double quant, compute bf16)",
         "parameter": vars(args), "parameter_dilatih": n_latih, "parameter_total": n_total,
         "data": {"latih": len(latih), "validasi": len(validasi), "dipotong_latih": potong_l, "dipotong_validasi": potong_v,
-                 "sha256_latih": sha256(ROOT / "data/lora/latih.jsonl"),
-                 "sha256_validasi": sha256(ROOT / "data/lora/validasi.jsonl")},
+                 "folder": args.data, "sha256_latih": sha256(ROOT / args.data / "latih.jsonl"),
+                 "sha256_validasi": sha256(ROOT / args.data / "validasi.jsonl")},
         "loss_validasi_awal": v0, "loss_validasi_terbaik": terbaik,
         "epoch_terbaik": int((folder_ckpt / "epoch_terbaik.txt").read_text()),
         "durasi_detik": round(time.time() - t0, 1), "langkah": langkah,

@@ -1,0 +1,88 @@
+{
+  "dibuat": "2026-12-20",
+  "keterangan": "Data latih QLoRA B5 v2: rejection sampling jawaban base model (prompt b4_ekstrak_v1) yang lolos verifikasi per masa jabatan (teks chunk + fakta kantor train/dev). Hanya split train (latih) dan dev (validasi).",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 42,
+  "suhu_percobaan": [
+    0.0,
+    0.7
+  ],
+  "porsi_kosong_maks": 0.35,
+  "prompt": [
+    "b4_urai_v1",
+    "b4_ekstrak_v1"
+  ],
+  "input": {
+    "data/klaim.csv": "c99e999f093803c7d1a8757bfc3e6b446b7fd3f6abb40f3f072c397703623659",
+    "data/fakta_jabatan_v2.csv": "11ad7d1bd8f0f9d8b82229486593716c9444aebfbe9583e0eeb96e7936ea293f",
+    "data/korpus_retrieval.jsonl": "fc4158ac8b6bfb2e1aa670b0ead1d00f959cb5c37f83d2eb5ef9809f68056120"
+  },
+  "output": {
+    "data/lora_v2/latih.jsonl": "30604d29b124866a97458a9ae97f6a2a2d55136c9c60332a3fcbadabd5c76fd6",
+    "data/lora_v2/validasi.jsonl": "f45676bf65837e78741455f3903dad55e55c3e639c14cc74afd0744712880871"
+  },
+  "ringkasan": {
+    "train": {
+      "file": "data/lora_v2/latih.jsonl",
+      "n": 411,
+      "urai": 284,
+      "pasangan_diekstrak": 1537,
+      "diterima": 1369,
+      "ekstrak_berisi": 83,
+      "ekstrak_kosong": 44,
+      "ekstrak_kosong_tersedia": 1286,
+      "periode_per_contoh": {
+        "1": 83
+      },
+      "presisi_mulai": {
+        "hari": 78,
+        "bulan": 2,
+        "tahun": 3
+      },
+      "alasan_ditolak": {
+        "json": 84,
+        "melewatkan_perak": 78,
+        "kosong_padahal_ada": 6
+      },
+      "periode_dibuang_dari_jawaban_diterima": {
+        "mulai_tidak_tertulis": 492,
+        "tidak_cocok_fakta": 482,
+        "kutipan": 179,
+        "wakil": 164,
+        "selesai_tidak_tertulis": 103,
+        "isian": 42,
+        "selesai_beda_fakta": 1
+      }
+    },
+    "dev": {
+      "file": "data/lora_v2/validasi.jsonl",
+      "n": 51,
+      "urai": 33,
+      "pasangan_diekstrak": 204,
+      "diterima": 184,
+      "ekstrak_berisi": 12,
+      "ekstrak_kosong": 6,
+      "ekstrak_kosong_tersedia": 172,
+      "periode_per_contoh": {
+        "1": 12
+      },
+      "presisi_mulai": {
+        "hari": 11,
+        "bulan": 0,
+        "tahun": 1
+      },
+      "alasan_ditolak": {
+        "json": 15,
+        "melewatkan_perak": 5
+      },
+      "periode_dibuang_dari_jawaban_diterima": {
+        "tidak_cocok_fakta": 64,
+        "mulai_tidak_tertulis": 56,
+        "wakil": 30,
+        "kutipan": 27,
+        "selesai_tidak_tertulis": 12,
+        "isian": 8
+      }
+    }
+  }
+}
