@@ -1,0 +1,39 @@
+claim_id,klaim,as_of,as_of_teks,tipe,jabatan,catatan_edit
+M-001,"Pada pertengahan 2021, kursi Menteri Kelautan dan Perikanan sudah diduduki Sakti Wahyu Trenggono.",2021-07-15,15 Juli 2021,manual_bebas,Menteri Kelautan dan Perikanan,
+M-002,Retno Marsudi masih memimpin Kementerian Luar Negeri pada hari Kabinet Merah Putih dilantik.,2024-10-21,21 Oktober 2024,manual_bebas,Menteri Luar Negeri,
+M-003,"Di akhir tahun 2025, posisi bendahara negara sudah tidak dipegang Sri Mulyani, melainkan oleh Purbaya Yudhi Sadewa.",2025-12-31,31 Desember 2025,manual_bebas,Menteri Keuangan,
+M-004,Jenderal Agus Subiyanto sudah memimpin TNI ketika upacara Hari Kemerdekaan 17 Agustus 2024 digelar.,2024-08-17,17 Agustus 2024,manual_bebas,Panglima Tentara Nasional Indonesia,
+M-005,"Pada September 2026, Kementerian Perindustrian masih dipimpin Agus Gumiwang Kartasasmita.",2026-09-20,20 September 2026,manual_bebas,Menteri Perindustrian,
+M-006,Budi Gunawan masih menjabat Kepala BIN pada hari Prabowo Subianto dilantik sebagai presiden.,2024-10-20,20 Oktober 2024,manual_bebas,Kepala Badan Intelijen Negara,keterangan tambahan 'Mantan Wakapolri' dihapus karena perlu dicek ulang keterkaitannya secara langsung di dokumen utama; fokus klaim diperjelas
+M-007,"Awal Maret 2025, Provinsi Maluku sudah dipimpin gubernur hasil Pilkada 2024, Hendrik Lewerissa.",2025-03-01,1 Maret 2025,manual_bebas,Gubernur Maluku,
+M-008,"Ria Norsan, yang dulu menjadi wakil Sutarmidji, kini memimpin Kalimantan Barat sebagai gubernur.",2025-06-01,1 Juni 2025,manual_bebas,Gubernur Kalimantan Barat,
+M-009,"Saat pemungutan suara Pilkada 27 November 2024, Banten sudah dipimpin Gubernur Andra Soni.",2024-11-27,27 November 2024,manual_bebas,Gubernur Banten,
+M-010,"Tito Karnavian, mantan Kapolri, sudah memimpin Kementerian Dalam Negeri sejak awal Kabinet Indonesia Maju dan masih menjabat pada Juni 2026.",2026-06-01,1 Juni 2026,manual_bebas,Menteri Dalam Negeri,
+M-011,"Pada Maret 2027, Hendrik Lewerissa tetap menjabat Gubernur Maluku.",2027-03-01,1 Maret 2027,manual_bebas,Gubernur Maluku,
+M-012,"Pada Desember 2023, Jawa Barat dipimpin Penjabat Gubernur Bey Machmudin, pengganti Ridwan Kamil.",2023-12-01,1 Desember 2023,manual_bebas,Gubernur Jawa Barat,ditulis ulang dengan nama orang supaya sesuai tipe manual_bebas
+M-013,Orang yang menggantikan Bambang Brodjonegoro sebagai Menteri Keuangan pada 2016 masih menjabat Menteri Keuangan pada Januari 2025.,2025-01-15,15 Januari 2025,manual_multihop,Menteri Keuangan,
+M-014,Menteri yang memimpin Kemenristek/BRIN pada 2020 masih menjabat Menteri Riset dan Teknologi pada Juni 2021.,2021-06-01,1 Juni 2021,manual_multihop,Menteri Riset dan Teknologi,
+M-015,Menteri Pertahanan pada Juli 2022 adalah calon presiden yang berpasangan dengan Gibran Rakabuming Raka pada Pilpres 2024.,2022-07-01,1 Juli 2022,manual_multihop,Menteri Pertahanan,
+M-016,Wakil Presiden yang menjabat pada 1 Desember 2026 adalah putra sulung Joko Widodo.,2026-12-01,1 Desember 2026,manual_multihop,Wakil Presiden Indonesia,
+M-017,Kakak dari Gubernur Sulawesi Selatan periode 2022–2023 menjabat Wakil Presiden pada 12 Desember 2026.,2026-12-12,12 Desember 2026,manual_multihop,Wakil Presiden Indonesia,
+M-018,Menteri PANRB pada awal 2022 sebelumnya pernah menjabat Menteri Dalam Negeri di Kabinet Kerja.,2022-02-01,1 Februari 2022,manual_multihop,Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi,
+M-019,Menteri Luar Negeri pertama di Kabinet Merah Putih masih memimpin Kementerian Luar Negeri pada November 2026.,2026-11-15,15 November 2026,manual_multihop,Menteri Luar Negeri,
+M-020,Menteri Hukum dan HAM terakhir di Kabinet Indonesia Maju tetap memimpin bidang hukum sebagai Menteri Hukum pada pertengahan 2025.,2025-06-01,1 Juni 2025,manual_multihop,Menteri Hukum dan Hak Asasi Manusia,
+M-021,Siti Nurbaya Bakar masih menjadi menteri yang membidangi kehutanan pada Januari 2025.,2025-01-05,5 Januari 2025,manual_bebas,Menteri Lingkungan Hidup dan Kehutanan,tipe diubah ke manual_bebas karena nama orang disebut
+M-022,Kepala BIN pada tahun 2023 menjabat Menteri Koordinator Bidang Politik dan Keamanan pada Agustus 2025.,2025-08-01,1 Agustus 2025,manual_multihop,Kepala Badan Intelijen Negara,
+M-023,Pejabat yang ditunjuk memimpin Sulawesi Selatan setelah Nurdin Abdullah ditangkap KPK pada 2021 kembali menjadi gubernur provinsi itu pada 2026.,2026-03-01,1 Maret 2026,manual_multihop,Gubernur Sulawesi Selatan,
+M-024,Menteri Keuangan yang menggantikan Sri Mulyani masih menjabat pada 1 Oktober 2026.,2026-10-01,1 Oktober 2026,manual_multihop,Menteri Keuangan,
+M-025,Gibran Rakabuming Raka masih menjabat Wakil Presiden pada 11 November 2026.,2026-11-11,11 November 2026,manual_konflik,Wakil Presiden Indonesia,
+M-026,"Pada 1 Agustus 2025, Murad Ismail masih tercatat sebagai Gubernur Maluku.",2025-08-01,1 Agustus 2025,manual_konflik,Gubernur Maluku,kalimat diperjelas dari format template ('X adalah Y') dan diselaraskan dengan kata waktu sesuai as_of (1 Agustus 2025)
+M-027,Andi Sudirman Sulaiman menjabat Gubernur Sulawesi Selatan pada Juni 2024.,2024-06-01,1 Juni 2024,manual_konflik,Gubernur Sulawesi Selatan,
+M-028,Arinal Djunaidi masih menjabat Gubernur Lampung pada September 2024.,2024-09-01,1 September 2024,manual_konflik,Gubernur Lampung,
+M-029,"Pada 1 April 2025, kursi Gubernur Papua Barat Daya masih dijabat oleh Muhammad Musa'ad.",2025-04-01,1 April 2025,manual_konflik,Gubernur Papua Barat Daya,kalimat diperjelas dari format template ('Y dijabat oleh X') dan diselaraskan dengan kata waktu sesuai as_of (1 April 2025)
+M-030,"Pada pertengahan Desember 2020 (15 Desember 2020), kursi Menteri Sosial masih dipegang Juliari Batubara.",2020-12-15,15 Desember 2020,manual_konflik,Menteri Sosial,kalimat diperjelas agar tidak terlalu mirip template dan tetap konsisten dengan as_of (15 Desember 2020)
+M-031,Edhy Prabowo menjabat Menteri Kelautan dan Perikanan pada 1 Desember 2020.,2020-12-01,1 Desember 2020,manual_konflik,Menteri Kelautan dan Perikanan,
+M-032,Tjahjo Kumolo menjabat Menteri PANRB pada 2 Juli 2022.,2022-07-02,2 Juli 2022,manual_konflik,Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi,
+M-033,Ryamizard Ryacudu menjabat Menteri Pertahanan pada 22 Oktober 2019.,2019-10-22,22 Oktober 2019,manual_konflik,Menteri Pertahanan,
+M-034,Yasonna Laoly menjabat Menteri Hukum dan HAM pada 10 Oktober 2019.,2019-10-10,10 Oktober 2019,manual_konflik,Menteri Hukum dan Hak Asasi Manusia,
+M-035,Bambang Brodjonegoro menjabat Menteri Riset dan Teknologi pada 15 Mei 2021.,2021-05-15,15 Mei 2021,manual_konflik,Menteri Riset dan Teknologi,
+M-036,Yaqut Cholil Qoumas menjabat Menteri Agama pada 21 Oktober 2024.,2024-10-21,21 Oktober 2024,manual_konflik,Menteri Agama,
+M-037,Menteri Luar Negeri yang menggantikan Sugiono masih memimpin Kementerian Luar Negeri pada Januari 2027.,2027-01-15,15 Januari 2027,manual_multihop,Menteri Luar Negeri,
+M-038,Gubernur Nusa Tenggara Timur yang terpilih dalam Pilgub NTT 2018 masih menjabat pada Juli 2022.,2022-07-01,1 Juli 2022,manual_multihop,Gubernur Nusa Tenggara Timur,dipertahankan (pedoman klaim manual pasal 2.2)

@@ -1,0 +1,27 @@
+{
+  "dibuat": "2026-12-19",
+  "pedoman": {
+    "file": "docs/pedoman_anotasi.md",
+    "versi": "1.1",
+    "sha256": "4105f638091ecb1a31344f61ef07fa2e504d7c0355cd8740acdd9d848510314f"
+  },
+  "input": {
+    "data/anotasi_manual/hasil/anotasi_manual_A_selesai.xlsx": "692ef871558a59f2a2987d71f09cb5669a59fafb74ed07e8a2d1ee8e5f661bfe",
+    "data/anotasi_manual/hasil/anotasi_manual_B_selesai.xlsx": "41e85a80d7c16a60331d98f17093ff0ac28dcb894fa61d38e8cb67069f2c2f49",
+    "data/klaim_manual.csv": "20346286196d443f0c5af3f9fbd024bd4c217639310c8a14408fda6b45336329",
+    "data/draf_klaim_manual/kunci_usulan_JANGAN_DIBUKA.csv": "956c54a78fe215ff5b1be922aecad987e70595c828debda10987e543864e5738"
+  },
+  "output": {
+    "data/anotasi_manual/disagreement_log_manual.csv": "15ac9feb64042a63fb5372b48d54fa4266c5927c94d284ad06b3d872a7a4b9fc",
+    "data/gold_manual.csv": "009670cbb7a1d20e16f24ab8cf6d74b1463705051665d2c0c7e680ae9551c2f5",
+    "data/qrels_manual.csv": "d908e3ab42fdbeafd453e1d108d46e69663da8e1a0e5df6fa7daaf69132b78e0",
+    "data/anotasi_manual/banding_gold_kunci.csv": "adb59c8e1e6ccb0d8e828f595492a0a25bd9d6270d5b303132bc040d6ea338f7"
+  },
+  "jumlah_klaim": 38,
+  "label_gold": {
+    "SUPPORTED": 15,
+    "REFUTED": 17,
+    "NOT_ENOUGH_EVIDENCE": 6
+  },
+  "adjudikasi": 2
+}
