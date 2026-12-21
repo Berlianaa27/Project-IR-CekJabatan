@@ -297,17 +297,24 @@ class B4:
                     "rev_waktu": date.fromisoformat(c["rev_waktu"][:10])})
         return keluar
 
-    def jalankan(self, klaim, seed):
-        """klaim = DataFrame input. Mengembalikan list dict per klaim: {output, diambil, jejak}."""
+    def jalankan(self, klaim, seed, urai_tetap=None):
+        """klaim = DataFrame input. Mengembalikan list dict per klaim: {output, diambil, jejak}.
+
+        urai_tetap: list {orang, jabatan} per klaim untuk melewati langkah 1 (dipakai B6 setelah agen menemukan
+        orang/jabatan yang dimaksud); None = urai dengan LLM seperti biasa.
+        """
         n = len(klaim)
         as_of = [date.fromisoformat(a) for a in klaim.as_of]
         # 1. urai klaim
-        hasil = self._llm([isi_placeholder(self.p_urai[1], klaim=k) for k in klaim.klaim], self.p_urai, seed, 80)
-        urai = []
-        for k, h in zip(klaim.klaim, hasil):
-            obj = ambil_json(h["teks"])
-            urai.append(obj if isinstance(obj, dict) and obj.get("orang") and obj.get("jabatan")
-                        else {**urai_klaim_cadangan(k), "cadangan": True})
+        if urai_tetap is not None:
+            urai = [dict(u) for u in urai_tetap]
+        else:
+            hasil = self._llm([isi_placeholder(self.p_urai[1], klaim=k) for k in klaim.klaim], self.p_urai, seed, 80)
+            urai = []
+            for k, h in zip(klaim.klaim, hasil):
+                obj = ambil_json(h["teks"])
+                urai.append(obj if isinstance(obj, dict) and obj.get("orang") and obj.get("jabatan")
+                            else {**urai_klaim_cadangan(k), "cadangan": True})
         # 2. retrieval per unsur
         kueri = [[k, f"{u['orang']} {u['jabatan']}", u["jabatan"]] for k, u in zip(klaim.klaim, urai)]
         konteks = [self._gabung(q, set(), N_KONTEKS) for q in kueri]
