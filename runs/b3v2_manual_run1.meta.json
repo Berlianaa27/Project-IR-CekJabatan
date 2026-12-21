@@ -1,0 +1,46 @@
+{
+  "konfigurasi": "b3v2",
+  "himpunan": "manual",
+  "run": 1,
+  "seed": 1,
+  "versi_prompt": "b2_v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "versi_index": "idx-3d52945a48",
+  "parameter": {
+    "versi_prompt": "b2_v1",
+    "mode": "hybrid_rerank",
+    "top_k": 5,
+    "maks_per_dok": 2,
+    "saring_metadata": true,
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "max_new_tokens": 512,
+    "batch": 8,
+    "kueri": "teks klaim",
+    "catatan_latensi": "latensi = waktu batch / ukuran batch (tanpa retrieval)"
+  },
+  "commit_git": "060244d",
+  "revisi_model": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "jumlah_snapshot": 1
+    },
+    "intfloat/multilingual-e5-base": {
+      "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+      "jumlah_snapshot": 1
+    },
+    "BAAI/bge-reranker-v2-m3": {
+      "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "jumlah_snapshot": 1
+    }
+  },
+  "python": "3.11.9",
+  "mulai": "2026-12-21T18:43:11+00:00",
+  "selesai": "2026-12-21T18:45:24+00:00",
+  "jumlah_klaim": 38,
+  "durasi_detik": 132.6,
+  "status": "selesai"
+}
