@@ -1,5 +1,5 @@
 {
-  "dibuat": "2026-12-20T16:32:14+00:00",
+  "dibuat": "2026-12-20T23:51:37+00:00",
   "keterangan": "Catatan retrospektif revisi model (ADR-002) untuk run yang meta-nya belum memuat revisi_model.",
   "model": {
     "Qwen/Qwen2.5-1.5B-Instruct": {
@@ -342,6 +342,11 @@
     {
       "meta": "runs/b6_manual_run2.meta.json",
       "mulai": "2026-12-20T16:08:48+00:00",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
+    },
+    {
+      "meta": "runs/b6_manual_run3.meta.json",
+      "mulai": "2026-12-20T16:20:43+00:00",
       "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3"
     }
   ]
