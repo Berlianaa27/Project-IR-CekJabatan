@@ -872,6 +872,20 @@
           0.018
         ]
       },
+      "b3v2": {
+        "rationale_support": [
+          0.568,
+          0.02
+        ],
+        "verdict_tanpa_dukungan": [
+          0.289,
+          0.012
+        ],
+        "false_refusal": [
+          0.136,
+          0.02
+        ]
+      },
       "b4": {
         "rationale_support": [
           0.762,
@@ -970,6 +984,20 @@
         "false_refusal": [
           0.031,
           0.054
+        ]
+      },
+      "b3v2": {
+        "rationale_support": [
+          0.546,
+          0.063
+        ],
+        "verdict_tanpa_dukungan": [
+          0.249,
+          0.066
+        ],
+        "false_refusal": [
+          0.052,
+          0.036
         ]
       },
       "b4": {
