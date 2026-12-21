@@ -148,8 +148,8 @@ def main():
     audit = pd.DataFrame(baris_audit)
     audit.to_csv(hasil / f"audit_halusinasi_{args.himpunan}.csv", index=False)
     sampel_df = pd.DataFrame(sampel)
-    pilih = sampel_df.groupby("konfigurasi", group_keys=False).apply(
-        lambda d: d.sample(n=min(20, len(d)), random_state=42))
+    # pd.concat per kelompok (bukan groupby.apply): di pandas 3 apply membuang kolom "konfigurasi".
+    pilih = pd.concat([d.sample(n=min(20, len(d)), random_state=42) for _, d in sampel_df.groupby("konfigurasi")])
     pilih.to_csv(hasil / f"audit_sampel_manual_{args.himpunan}.csv", index=False)
     print(fair.pivot_table(index=["dimensi", "slice", "n_klaim"], columns="konfigurasi", values="akurasi").to_string())
     print()

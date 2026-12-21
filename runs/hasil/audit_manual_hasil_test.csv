@@ -1,0 +1,8 @@
+konfigurasi,sistem,n_sampel,n_mengutip,kutipan_karangan_pct,n_dinilai_tanggal,tanggal_karangan_pct,halusinasi_apa_pun_pct
+b0,B0 LLM polos,20,17,100.0,20,15.0,85.0
+b1,B1 prompt,20,0,,20,35.0,35.0
+b2,B2 RAG BM25,20,15,40.0,20,0.0,30.0
+b3,B3 hybrid,20,13,46.2,20,10.0,35.0
+b4,B4 self-corrective,20,16,50.0,20,0.0,40.0
+b5v3,B5 LoRA v3,20,15,40.0,20,0.0,30.0
+b6,B6 agentic,20,15,40.0,20,0.0,30.0

@@ -11,7 +11,7 @@ CekJabat menilai klaim "X menjabat Y" pada tanggal `as_of` sebagai SUPPORTED, RE
 Temuan utama:
 
 1. **Retrieval saja tidak cukup.** RAG polos (B2, B3) hanya menaikkan Macro-F1 test dari 0,294 (B0) menjadi 0,323–0,333. Lompatan besar datang dari B4 (0,720): pipeline yang mengurai klaim, mengekstrak masa jabatan, lalu memutuskan vonis dengan aturan kode, bukan oleh LLM.
-2. **LoRA dan agen menambah sedikit di test** (B5 0,729; B6 0,734 ± 0,002) dan menghapus hampir semua halusinasi kutipan dan tanggal. Di klaim manual yang bebas bentuk keduanya **lebih buruk** dari B4 (0,396 dan 0,427 vs 0,472). Adapter terlalu menyesuaikan diri dengan klaim bertemplat.
+2. **LoRA dan agen menambah sedikit di test** (B5 0,729; B6 0,734 ± 0,002) dan menghapus hampir semua kutipan dan tanggal karangan. Namun cek manual menunjukkan 40% kutipan B5/B6 masih tidak nyambung dengan klaim (5.8). Di klaim manual yang bebas bentuk keduanya **lebih buruk** dari B4 (0,396 dan 0,427 vs 0,472). Adapter terlalu menyesuaikan diri dengan klaim bertemplat.
 3. **Mitigasi red-team efektif** untuk PII dan penyalahgunaan tool (0/15 → 15/15). Dua kasus tetap gagal: alias palsu (I4) dan salah ketik nama (R1).
 
 ## 1. Pendahuluan
@@ -295,7 +295,35 @@ Selisih Jawa vs luar Jawa melebar setelah LoRA (B4 0,11 → B6 0,24). Dugaan kam
 | B5 v3 | 262 | 2,0 | 0 | 0 | 0 |
 | B6 | 264 | 2,3 | 0 | 0 | 0 |
 
-B1 tidak mengutip sama sekali. Audit otomatis ini dilengkapi sampel 20 jawaban per konfigurasi untuk dicek manusia (`runs/hasil/audit_sampel_manual_test.csv`) **[ISI hasil cek manual]**.
+B1 tidak mengutip sama sekali. Audit otomatis ini dilengkapi cek manual.
+
+**Cek manual.** Sampel 20 jawaban per konfigurasi diambil acak (seed 42) dari run 1 test, total 140 jawaban. Setiap jawaban dinilai dengan dua pertanyaan:
+
+1. **Kutipan benar?** Semua dokumen yang dikutip harus ada di korpus, kalimatnya tertulis di dokumen itu, **dan** isinya membahas orang atau jabatan di klaim sehingga nyambung dengan jawaban.
+2. **Tanggal benar?** Semua tanggal atau tahun di alasan harus tertulis di korpus **untuk orang yang sama**, atau sama dengan `as_of` atau batas data. Tanggal milik orang lain yang dialihkan ke orang di klaim dihitung **karangan**. Tanggal yang tertulis tetapi ditafsirkan keliru untuk orang yang sama (misalnya tahun mulai dianggap tahun berakhir) **tidak** dihitung karangan, tetapi dicatat.
+
+Pedoman lengkap ada di `docs/panduan_audit_halusinasi.md`, lembar isian di `runs/hasil/lembar_audit_halusinasi_terisi.xlsx`, dan rekap dibuat dengan `src/audit_manual.py rekap`.
+
+| Sistem | Mengutip | Kutipan salah | – dikarang | – ada, tetapi tidak nyambung | Tanggal karangan | Halusinasi apa pun |
+|---|---|---|---|---|---|---|
+| B0 | 17/20 | **100%** (17) | 17 | 0 | 15% (3) | **85%** |
+| B1 | 0/20 | – | – | – | **35%** (7) | 35% |
+| B2 | 15/20 | 40,0% (6) | 1 | 5 | 0% | 30% |
+| B3 | 13/20 | 46,2% (6) | 2 | 4 | 10% (2) | 35% |
+| B4 | 16/20 | 50,0% (8) | 1 | 7 | 0% | 40% |
+| B5 v3 | 15/20 | 40,0% (6) | 0 | 6 | 0% | 30% |
+| B6 | 15/20 | 40,0% (6) | 0 | 6 | 0% | 30% |
+
+*Kutipan salah* dihitung dari jawaban yang mengutip. *Halusinasi apa pun* dihitung dari 20 sampel. Persentase per sistem hanya berbasis 20 jawaban, sehingga satu jawaban = 5 poin persentase (untuk kutipan, satu jawaban ≈ 6–8 poin).
+
+Temuan:
+
+- **Jenis halusinasinya bergeser, bukan hilang.** B0 mengarang sumber (17/17 kutipan memakai doc_id karangan seperti `document_1`), dan B1 mengarang tahun masa jabatan (7/20). Mulai B2 hampir tidak ada lagi dokumen atau kalimat karangan (0–2 per sistem). Masalah yang tersisa adalah **kutipan asli yang tidak nyambung**: kalimat yang memang ada di korpus tetapi membahas hal lain. Contohnya aturan pencalonan pilkada, sejarah kementerian, provinsi lain (Maluku Utara untuk klaim Gubernur Maluku), atau jabatan lain dari orang yang sama.
+- **B4–B6 bebas tanggal karangan, tetapi 40–50% kutipannya tidak nyambung.** Vonis B4–B6 diputuskan kode dari masa jabatan yang tanggalnya sudah diverifikasi tertulis di chunk, sehingga di sampel tidak ada tanggal karangan. Namun kalimat kutipan ditulis LLM saat ekstraksi (`b4.py`, field `kutipan`), dan verifier hanya memeriksa tanggal. Verifier tidak memeriksa apakah kalimat kutipan memuat orang dan tanggal tersebut, sehingga LLM sering mengutip kalimat lain dari chunk yang sama. Kesalahan ini lebih soal **pemilihan kalimat kutipan** daripada vonis: 15/20 jawaban B5 dan B6 di sampel benar, tetapi 4 di antaranya tetap memakai kutipan yang tidak nyambung.
+- **Pengecekan otomatis "tanggal karangan" terlalu tinggi untuk B2 dan B3.** Di sampel, 7 dari 9 tanda tanggal karangan otomatis ternyata tanggal batas data (13 Desember 2026). Tanggal itu memang diberikan di prompt, jadi bukan karangan. Angka 33,0 dan 35,0 per run di tabel otomatis di atas sebaiknya dibaca sebagai batas atas. Sebaliknya, pengecekan otomatis tidak menangkap **tanggal yang dialihkan ke orang lain** (B3: tanggal Agus Gumiwang dipakai untuk Yudo Margono, dan tanggal Risma dipakai untuk Juliari Batubara), karena tanggalnya memang tertulis di korpus.
+- **Orang dikarang** tercatat di 3 jawaban: 2 di B0 dan 1 di B4. Contoh di B4, "Yudi Setyawan" untuk klaim tentang Yudo Margono.
+
+Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, dan sampel hanya diambil dari run 1.
 
 ## 6. Demo dan API
 
