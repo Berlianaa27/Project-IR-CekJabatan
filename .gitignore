@@ -28,3 +28,4 @@ checkpoints/
 # Hapus dua baris ini sesudah gold_manual.csv final, lalu commit.
 data/draf_klaim_manual/
 docs/pedoman_klaim_manual.md
+index/
