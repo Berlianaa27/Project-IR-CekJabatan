@@ -7,10 +7,18 @@ B3: hybrid RRF -> rerank bge-reranker-v2-m3 (30 kandidat) -> filter metadata:
     (a) paling banyak MAKS_PER_DOK chunk dari satu dokumen, supaya artikel jabatan/kabinet/penerus ikut masuk;
     (b) setiap chunk diberi label jenis dan tanggal versi artikel (rev_waktu); chunk revisi lama ditandai
         "REVISI LAMA" (pedoman pasal 5.2).
+B3v2 (penyelarasan dengan dokumen tugas TBP: "BM25 + dense + fusion + reranker + metadata filter"): B3 + saringan
+    metadata sebelum memilih konteks, dari teks klaim dan as_of saja (tanpa label):
+    (c) jenis dokumen sesuai jenis jabatan di klaim: gubernur -> tokoh/jabatan/pilkada/revisi_lama;
+        menteri/kementerian -> tokoh/jabatan/kementerian/kabinet/revisi_lama; jabatan lain -> semua jenis;
+    (d) waktu versi: chunk revisi lama yang rev_waktu-nya SEBELUM as_of dibuang (revisi lama hanya berlaku sampai
+        rev_waktu-nya, pedoman pasal 5.2).
+    Bila saringan menyisakan < top_k chunk, sisa diisi dari hasil tanpa saringan (urutan semula).
 Retrieval deterministik, jadi dihitung sekali per himpunan lalu dipakai ulang untuk 3 run.
 Kolom `diambil` di run = urutan dokumen dari 50 chunk teratas (untuk recall@k / nDCG@10).
 """
 import argparse
+import re
 
 from catat_run import PencatatRun
 from data_klaim import muat_input
@@ -20,7 +28,26 @@ from retrieval import Retriever, doc_berurutan
 KONFIG = {
     "b2": {"versi_prompt": "b2_v1", "mode": "dense", "top_k": 5, "maks_per_dok": None},
     "b3": {"versi_prompt": "b2_v1", "mode": "hybrid_rerank", "top_k": 5, "maks_per_dok": 2},
+    "b3v2": {"versi_prompt": "b2_v1", "mode": "hybrid_rerank", "top_k": 5, "maks_per_dok": 2, "saring_metadata": True},
 }
+JENIS_GUBERNUR = {"tokoh", "jabatan", "pilkada", "revisi_lama"}
+JENIS_MENTERI = {"tokoh", "jabatan", "kementerian", "kabinet", "revisi_lama"}
+
+
+def saring_metadata(hasil, klaim, as_of, top_k):
+    """Saringan metadata B3v2: jenis dokumen sesuai jenis jabatan + buang revisi lama yang sudah kedaluwarsa."""
+    teks = klaim.lower()
+    if re.search(r"\bgubernur\b", teks):
+        boleh = JENIS_GUBERNUR
+    elif re.search(r"\b(menteri|kementerian|menko)\b", teks):
+        boleh = JENIS_MENTERI
+    else:
+        boleh = None
+    lolos = [c for c in hasil if (boleh is None or c["jenis"] in boleh)
+             and not (c["jenis"] == "revisi_lama" and c["rev_waktu"][:10] < as_of)]
+    if len(lolos) < top_k:
+        lolos += [c for c in hasil if c not in lolos]
+    return lolos
 N_PERINGKAT = 50
 
 
@@ -66,6 +93,8 @@ def main():
         data = []
         for k in klaim.itertuples():
             hasil = retr.cari(k.klaim, k_["mode"], N_PERINGKAT)
+            if k_.get("saring_metadata"):
+                hasil = saring_metadata(hasil, k.klaim, k.as_of, k_["top_k"])
             konteks = pilih_konteks(hasil, k_["top_k"], k_["maks_per_dok"])
             chat = llm.teks_chat(system, isi_placeholder(user, klaim=k.klaim, as_of=k.as_of,
                                                          dokumen=format_dokumen(konteks)))

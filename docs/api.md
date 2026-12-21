@@ -44,6 +44,7 @@ Setelah tunnel aktif, `http://localhost:8000` di laptop mengarah ke API di serve
 | `POST` | `/periksa` | Memeriksa satu klaim. Endpoint utama. |
 | `GET` | `/kesehatan` | Status server: model sudah dimuat atau belum, sedang memproses atau tidak. |
 | `GET` | `/contoh` | Daftar contoh klaim untuk tombol "coba contoh" di UI. |
+| `GET` | `/log/{id_permintaan}` | Trace lengkap satu permintaan (untuk panel debug/observability). |
 | `GET` | `/docs` | Swagger UI. |
 
 ### Waktu proses
@@ -80,6 +81,7 @@ Contoh nyata (daftar `periode` dipotong):
 
 ```json
 {
+  "id_permintaan": "3f9c2a71b0de",
   "verdict": "SUPPORTED",
   "alasan": "2019-07-23 berada dalam masa jabatan Tjahjo Kumolo 2014-10-27–sekarang (TKH-00140).",
   "confidence": 0.9,
@@ -120,6 +122,7 @@ Contoh nyata (daftar `periode` dipotong):
 
 | Field | Arti dan saran tampilan |
 |---|---|
+| `id_permintaan` | Id unik permintaan (12 karakter heksadesimal), juga dikirim di header `X-Request-ID`. Tampilkan kecil di UI (mis. "ID: 3f9c2a71b0de") supaya laporan masalah bisa dilacak lewat `GET /log/{id}`. |
 | `verdict` | `SUPPORTED` (klaim benar pada `as_of`), `REFUTED` (klaim salah), atau `NOT_ENOUGH_EVIDENCE` (bukti di korpus tidak cukup). Warna yang disarankan: hijau, merah, abu-abu. **NEE bukan galat.** Artinya sistem memilih tidak menebak. |
 | `alasan` | Penjelasan singkat dalam bahasa Indonesia. Tampilkan di bawah verdict. Bisa memuat kode dokumen seperti `(TKH-00140)` dan rujukan pasal aturan, misalnya `(pasal 2.1)`. |
 | `confidence` | Angka 0–1, kasar. Tampilkan kecil saja, atau tidak usah ditampilkan. |
@@ -142,6 +145,19 @@ Contoh nyata (daftar `periode` dipotong):
 | `500` | Galat tak terduga di server. | `{"detail": "Galat server: <NamaGalat>"}`. Tampilkan "Server bermasalah, coba lagi". |
 
 Galat model biasa, misalnya GPU penuh, **tidak** menghasilkan 500. Galat seperti itu ditangani lewat `fallback` dan tetap mengembalikan 200.
+
+### Log dan trace
+
+Setiap `POST /periksa` dicatat server sebagai satu baris JSON di `runs/api_log/<tanggal UTC>.jsonl`. Isinya:
+
+- id permintaan dan waktu;
+- klaim (NIK, nomor telepon, dan email disamarkan) dan `as_of`;
+- konfigurasi yang diminta dan yang dipakai, beserta catatan fallback;
+- verdict, confidence, dan latensi;
+- versi: commit git, revisi model Hugging Face, adapter, dan index;
+- jejak lengkap sistem: urai klaim, chunk tiap putaran retrieval, periode yang diekstrak, dan langkah agen.
+
+`GET /log/{id_permintaan}` mengembalikan baris itu. Folder log tidak di-commit karena berisi input pengguna.
 
 ## 4. Klaim di luar cakupan
 
@@ -195,6 +211,7 @@ export interface LangkahAgen {
 }
 
 export interface HasilPeriksa {
+  id_permintaan: string;
   verdict: Verdict;
   alasan: string;
   confidence: number;

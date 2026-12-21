@@ -12,6 +12,11 @@ Endpoint:
 Fallback: bila konfigurasi gagal (mis. GPU penuh), diturunkan berurutan b6_mitigasi -> b6 -> b5 -> b4; bila semua gagal
 -> NOT_ENOUGH_EVIDENCE dengan alasan galat sistem. Konfigurasi yang dipakai dan catatan fallback ikut di response.
 
+Log dan trace: setiap POST /periksa dicatat satu baris JSON di runs/api_log/<tanggal UTC>.jsonl berisi id permintaan,
+waktu, klaim (PII disamarkan), as_of, konfigurasi diminta/dipakai, catatan fallback, verdict, latensi, versi (commit git,
+model, adapter, index), dan jejak lengkap sistem. Folder ini tidak di-commit (berisi input pengguna). Id permintaan
+dikembalikan di field `id_permintaan` dan header `X-Request-ID`; GET /log/{id_permintaan} membaca ulang trace-nya.
+
 GPU hanya satu, jadi permintaan diproses satu per satu (antre dengan kunci); satu klaim ~10-60 detik di GPU.
 
 Variabel lingkungan (opsional):
@@ -29,13 +34,14 @@ import sys
 import threading
 import time
 import traceback
+import uuid
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
@@ -58,6 +64,8 @@ CONTOH = [
 
 _cache = {}
 _kunci_gpu = threading.Lock()
+_kunci_log = threading.Lock()
+FOLDER_LOG = ROOT / "runs" / "api_log"
 
 
 # ================================================================ pemuatan model (malas, disimpan di memori)
@@ -166,6 +174,7 @@ class Agen(BaseModel):
 
 
 class HasilPeriksa(BaseModel):
+    id_permintaan: str
     verdict: Literal["SUPPORTED", "REFUTED", "NOT_ENOUGH_EVIDENCE"]
     alasan: str
     confidence: float
@@ -235,6 +244,31 @@ def _agen(jejak):
     return Agen(dipicu=bool(pemicu), pemicu=list(pemicu), langkah=langkah)
 
 
+def _versi(konfigurasi):
+    if "versi" not in _cache:
+        from catat_run import _commit_git as commit_git, revisi_model
+        _cache["versi"] = {"commit_git": commit_git(), "revisi_model": revisi_model()}
+    v = dict(_cache["versi"])
+    v["adapter"] = None if konfigurasi in ("b4", "fallback") else ADAPTER
+    retr = _cache.get("retr")
+    v["versi_index"] = retr.versi_index if retr else None
+    return v
+
+
+def catat_log(id_permintaan, req, hasil, jejak):
+    """Satu baris JSONL per permintaan (log + trace). Klaim disamarkan dengan redaksi PII mitigasi M4."""
+    from b6_aman import redaksi
+    baris = {"id_permintaan": id_permintaan, "waktu": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "klaim": redaksi(req.klaim), "as_of": req.as_of, "konfigurasi_diminta": req.konfigurasi,
+             "konfigurasi_dipakai": hasil.konfigurasi_dipakai, "fallback": hasil.fallback, "verdict": hasil.verdict,
+             "confidence": hasil.confidence, "di_luar_cakupan": hasil.di_luar_cakupan, "latensi_detik": hasil.latensi_detik,
+             "versi": _versi(hasil.konfigurasi_dipakai),
+             "jejak": json.loads(json.dumps(redaksi(jejak), ensure_ascii=False, default=str))}
+    FOLDER_LOG.mkdir(parents=True, exist_ok=True)
+    with _kunci_log, open(FOLDER_LOG / f"{baris['waktu'][:10]}.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(baris, ensure_ascii=False) + "\n")
+
+
 def periksa(req: PermintaanPeriksa) -> HasilPeriksa:
     df = pd.DataFrame([{"claim_id": "API", "klaim": req.klaim, "as_of": req.as_of, "as_of_teks": ""}])
     catatan, h, dipakai = [], None, "fallback"
@@ -261,14 +295,20 @@ def periksa(req: PermintaanPeriksa) -> HasilPeriksa:
         jejak = {}
     else:
         out, jejak = h["output"], h.get("jejak") or {}
-    return HasilPeriksa(
-        verdict=out["verdict"], alasan=out.get("alasan", ""), confidence=float(out.get("confidence") or 0.0),
+    id_permintaan = uuid.uuid4().hex[:12]
+    hasil = HasilPeriksa(
+        id_permintaan=id_permintaan, verdict=out["verdict"], alasan=out.get("alasan", ""), confidence=float(out.get("confidence") or 0.0),
         as_of=out.get("as_of") or req.as_of, klaim=req.klaim, klaim_dinormalisasi=jejak.get("klaim_dinormalisasi"),
         klaim_terurai=out.get("klaim_terurai") or {}, di_luar_cakupan=jejak.get("sumber") == "filter_cakupan",
         bukti_mendukung=_bukti(out.get("evidence_for")), bukti_membantah=_bukti(out.get("evidence_against")),
         periode=_periode(jejak), agen=_agen(jejak), konfigurasi_diminta=req.konfigurasi, konfigurasi_dipakai=dipakai,
         fallback=catatan, latensi_detik=round(detik, 2), batas_data=BATAS_DATA,
         jejak=json.loads(json.dumps(jejak, ensure_ascii=False, default=str)) if req.sertakan_jejak else None)
+    try:
+        catat_log(id_permintaan, req, hasil, jejak)
+    except Exception:  # log tidak boleh menggagalkan jawaban
+        traceback.print_exc()
+    return hasil
 
 
 # ================================================================ aplikasi
@@ -288,7 +328,8 @@ app = FastAPI(title="CekJabat API", version="1.0.0", lifespan=_umur,
                           f"yang dibekukan (batas data {BATAS_DATA}). Kontrak lengkap: docs/api.md.")
 app.add_middleware(CORSMiddleware,
                    allow_origins=[o.strip() for o in os.environ.get("CEKJABAT_CORS", "http://localhost:3000").split(",") if o.strip()],
-                   allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                   expose_headers=["X-Request-ID"])
 
 
 @app.get("/kesehatan")
@@ -304,13 +345,28 @@ def contoh():
 
 
 @app.post("/periksa", response_model=HasilPeriksa, response_model_exclude_none=False)
-def periksa_endpoint(req: PermintaanPeriksa):
+def periksa_endpoint(req: PermintaanPeriksa, response: Response):
     # fungsi sinkron: FastAPI menjalankannya di threadpool; kunci GPU membuat permintaan antre satu per satu
     try:
-        return periksa(req)
+        hasil = periksa(req)
+        response.headers["X-Request-ID"] = hasil.id_permintaan
+        return hasil
     except Exception as e:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Galat server: {type(e).__name__}")
+
+
+@app.get("/log/{id_permintaan}")
+def baca_log(id_permintaan: str):
+    """Trace satu permintaan dari runs/api_log/ (untuk debug/observability)."""
+    if not id_permintaan.isalnum() or len(id_permintaan) > 32:
+        raise HTTPException(status_code=422, detail="id_permintaan tidak valid")
+    for f in sorted(FOLDER_LOG.glob("*.jsonl"), reverse=True):
+        with open(f, encoding="utf-8") as fh:
+            for b in fh:
+                if f'"id_permintaan": "{id_permintaan}"' in b:
+                    return json.loads(b)
+    raise HTTPException(status_code=404, detail="id_permintaan tidak ditemukan")
 
 
 def main():
