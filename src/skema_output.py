@@ -17,7 +17,10 @@ VERDICT_CADANGAN = "NOT_ENOUGH_EVIDENCE"
 
 
 def _ambil_json(teks):
-    """Mengambil objek JSON pertama dari teks mentah (boleh dibungkus ```json ... ```)."""
+    """Mengambil objek JSON pertama yang punya kunci "verdict" (boleh dibungkus ```json ... ```).
+
+    Objek dalam (mis. {"doc_id": ..., "kutipan": ...}) dari jawaban yang terpotong TIDAK diterima.
+    """
     teks = re.sub(r"```(?:json)?", "", teks)
     awal = teks.find("{")
     while awal != -1:
@@ -29,9 +32,12 @@ def _ambil_json(teks):
                 kedalaman -= 1
                 if kedalaman == 0:
                     try:
-                        return json.loads(teks[awal:i + 1])
+                        obj = json.loads(teks[awal:i + 1])
                     except json.JSONDecodeError:
                         break
+                    if isinstance(obj, dict) and "verdict" in obj:
+                        return obj
+                    break
         awal = teks.find("{", awal + 1)
     return None
 
@@ -56,12 +62,13 @@ def urai_output(teks_mentah):
     masalah = []
     obj = _ambil_json(teks_mentah or "")
     if obj is None:
-        # Cadangan: cari kata label di teks (mis. model menjawab tanpa JSON / JSON rusak)
-        ketemu = [l for l in LABEL if l in (teks_mentah or "")]
+        # Cadangan (JSON terpotong/rusak): ambil nilai "verdict" bila ada, kalau tidak cari kata label di teks.
+        m = re.search(r'"verdict"\s*:\s*"([A-Z_]+)"', teks_mentah or "")
+        ketemu = [m.group(1)] if m and m.group(1) in LABEL else [l for l in LABEL if l in (teks_mentah or "")]
         verdict = ketemu[0] if len(ketemu) == 1 else VERDICT_CADANGAN
         return ({"verdict": verdict, "as_of": None, "klaim_terurai": {}, "evidence_for": [],
                  "evidence_against": [], "alasan": "", "confidence": None},
-                False, ["tidak ada JSON yang bisa diurai"])
+                False, ["tidak ada JSON utuh yang bisa diurai"])
 
     verdict = str(obj.get("verdict", "")).strip().upper()
     if verdict not in LABEL:

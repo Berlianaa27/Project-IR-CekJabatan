@@ -1,0 +1,28 @@
+{
+  "konfigurasi": "b3",
+  "himpunan": "test",
+  "run": 2,
+  "seed": 2,
+  "versi_prompt": "b2_v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "versi_index": "idx-3d52945a48",
+  "parameter": {
+    "versi_prompt": "b2_v1",
+    "mode": "hybrid_rerank",
+    "top_k": 5,
+    "maks_per_dok": 2,
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "max_new_tokens": 512,
+    "batch": 8,
+    "kueri": "teks klaim",
+    "catatan_latensi": "latensi = waktu batch / ukuran batch (tanpa retrieval)"
+  },
+  "commit_git": "ccdc00e+belum_commit",
+  "python": "3.11.9",
+  "mulai": "2026-12-19T14:13:19+00:00",
+  "selesai": "2026-12-19T14:22:22+00:00",
+  "jumlah_klaim": 199,
+  "durasi_detik": 543.5,
+  "status": "selesai"
+}

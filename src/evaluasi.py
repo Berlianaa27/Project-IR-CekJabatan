@@ -27,6 +27,7 @@ from collections import Counter
 from pathlib import Path
 
 from data_klaim import LABEL, ROOT, muat_gold, muat_korpus, muat_qrels
+from skema_output import urai_output
 
 AMBANG_YAKIN = 0.8
 
@@ -103,6 +104,9 @@ def baca_run(jalur):
 
 
 def nilai_run(baris, gold, qrels, korpus):
+    # Selalu urai ulang raw_output dengan pengurai terbaru, supaya semua run dinilai dengan aturan yang sama.
+    for b in baris:
+        b["output"], b["format_valid"], b["masalah_format"] = urai_output(b["raw_output"])
     acuan = dict(zip(gold.claim_id, gold.label))
     tipe = dict(zip(gold.claim_id, gold.tipe))
     jawab = {b["claim_id"]: b for b in baris}
