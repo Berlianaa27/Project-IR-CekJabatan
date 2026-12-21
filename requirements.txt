@@ -11,6 +11,8 @@ accelerate==1.16.0
 bitsandbytes==0.51.0
 faiss-cpu==1.16.1
 gradio==6.34.0
+fastapi==0.168.3
+uvicorn==0.58.0
 peft==0.22.0
 rank-bm25==0.2.2
 sentence-transformers==6.3.0
