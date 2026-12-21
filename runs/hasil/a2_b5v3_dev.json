@@ -1,0 +1,510 @@
+{
+  "konfigurasi": "a2_b5v3",
+  "himpunan": "dev",
+  "run": [
+    "runs/a2_b5v3_dev_run1.jsonl",
+    "runs/a2_b5v3_dev_run2.jsonl",
+    "runs/a2_b5v3_dev_run3.jsonl"
+  ],
+  "meta": [
+    {
+      "konfigurasi": "a2_b5v3",
+      "himpunan": "dev",
+      "run": 1,
+      "seed": 1,
+      "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+      "versi_index": "idx-3d52945a48",
+      "parameter": {
+        "ablasi": "A2",
+        "keterangan": "hybrid BM25+dense RRF tanpa reranker",
+        "acuan": "b5v3 (B4 + adapter b5_lora_v3)",
+        "adapter": "checkpoints/b5_lora_v3",
+        "temperature": 0.3,
+        "n_konteks": 6,
+        "maks_retry": 2,
+        "prompt": [
+          "b4_urai_v1",
+          "b4_ekstrak_v1"
+        ],
+        "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+        "statistik_llm": {
+          "panggilan_llm": 337,
+          "token_masuk": 327617,
+          "token_keluar": 28992
+        }
+      },
+      "commit_git": "5eab3c4",
+      "revisi_model": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "jumlah_snapshot": 1
+        },
+        "intfloat/multilingual-e5-base": {
+          "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+          "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+          "jumlah_snapshot": 1
+        },
+        "BAAI/bge-reranker-v2-m3": {
+          "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "jumlah_snapshot": 1
+        }
+      },
+      "python": "3.11.9",
+      "mulai": "2026-12-20T22:03:27+00:00",
+      "selesai": "2026-12-20T22:09:44+00:00",
+      "jumlah_klaim": 43,
+      "durasi_detik": 377.5,
+      "status": "selesai"
+    },
+    {
+      "konfigurasi": "a2_b5v3",
+      "himpunan": "dev",
+      "run": 2,
+      "seed": 2,
+      "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+      "versi_index": "idx-3d52945a48",
+      "parameter": {
+        "ablasi": "A2",
+        "keterangan": "hybrid BM25+dense RRF tanpa reranker",
+        "acuan": "b5v3 (B4 + adapter b5_lora_v3)",
+        "adapter": "checkpoints/b5_lora_v3",
+        "temperature": 0.3,
+        "n_konteks": 6,
+        "maks_retry": 2,
+        "prompt": [
+          "b4_urai_v1",
+          "b4_ekstrak_v1"
+        ],
+        "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+        "statistik_llm": {
+          "panggilan_llm": 329,
+          "token_masuk": 318842,
+          "token_keluar": 28662
+        }
+      },
+      "commit_git": "5eab3c4",
+      "revisi_model": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "jumlah_snapshot": 1
+        },
+        "intfloat/multilingual-e5-base": {
+          "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+          "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+          "jumlah_snapshot": 1
+        },
+        "BAAI/bge-reranker-v2-m3": {
+          "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "jumlah_snapshot": 1
+        }
+      },
+      "python": "3.11.9",
+      "mulai": "2026-12-20T22:09:44+00:00",
+      "selesai": "2026-12-20T22:15:55+00:00",
+      "jumlah_klaim": 43,
+      "durasi_detik": 370.5,
+      "status": "selesai"
+    },
+    {
+      "konfigurasi": "a2_b5v3",
+      "himpunan": "dev",
+      "run": 3,
+      "seed": 3,
+      "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+      "versi_index": "idx-3d52945a48",
+      "parameter": {
+        "ablasi": "A2",
+        "keterangan": "hybrid BM25+dense RRF tanpa reranker",
+        "acuan": "b5v3 (B4 + adapter b5_lora_v3)",
+        "adapter": "checkpoints/b5_lora_v3",
+        "temperature": 0.3,
+        "n_konteks": 6,
+        "maks_retry": 2,
+        "prompt": [
+          "b4_urai_v1",
+          "b4_ekstrak_v1"
+        ],
+        "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+        "statistik_llm": {
+          "panggilan_llm": 341,
+          "token_masuk": 331853,
+          "token_keluar": 29585
+        }
+      },
+      "commit_git": "5eab3c4",
+      "revisi_model": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "jumlah_snapshot": 1
+        },
+        "intfloat/multilingual-e5-base": {
+          "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+          "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+          "jumlah_snapshot": 1
+        },
+        "BAAI/bge-reranker-v2-m3": {
+          "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "jumlah_snapshot": 1
+        }
+      },
+      "python": "3.11.9",
+      "mulai": "2026-12-20T22:15:55+00:00",
+      "selesai": "2026-12-20T22:22:24+00:00",
+      "jumlah_klaim": 43,
+      "durasi_detik": 389.4,
+      "status": "selesai"
+    }
+  ],
+  "ringkasan": {
+    "n": {
+      "rata2": 43,
+      "sb": 0.0
+    },
+    "macro_f1": {
+      "rata2": 0.913805739786132,
+      "sb": 0.011087258866983477
+    },
+    "akurasi": {
+      "rata2": 0.9224806201550387,
+      "sb": 0.01342675044627039
+    },
+    "akurasi_temporal": {
+      "rata2": 1,
+      "sb": 0.0
+    },
+    "abstain_rate": {
+      "rata2": 0.20930232558139536,
+      "sb": 0.0
+    },
+    "false_confident": {
+      "rata2": 0.023255813953488372,
+      "sb": 0.0
+    },
+    "format_valid": {
+      "rata2": 1,
+      "sb": 0.0
+    },
+    "recall@1": {
+      "rata2": 0.537037037037037,
+      "sb": 0.0
+    },
+    "recall@3": {
+      "rata2": 0.8194444444444444,
+      "sb": 0.0
+    },
+    "recall@5": {
+      "rata2": 0.9259259259259259,
+      "sb": 0.0
+    },
+    "recall@10": {
+      "rata2": 0.9629629629629629,
+      "sb": 0.0
+    },
+    "recall@20": {
+      "rata2": 0.9861111111111112,
+      "sb": 0.0
+    },
+    "ndcg@10": {
+      "rata2": 0.8746688641371954,
+      "sb": 0.0
+    },
+    "mrr@10": {
+      "rata2": 0.8819444444444444,
+      "sb": 0.0
+    },
+    "n_klaim_qrels": {
+      "rata2": 36,
+      "sb": 0.0
+    },
+    "n_dikutip": {
+      "rata2": 47.333333333333336,
+      "sb": 1.1547005383792515
+    },
+    "citation_precision": {
+      "rata2": 0.6618357487922706,
+      "sb": 0.0224508592331175
+    },
+    "kutipan_valid": {
+      "rata2": 0.9426328502415459,
+      "sb": 0.025641151866620998
+    },
+    "latensi_p50": {
+      "rata2": 8.816727030184841,
+      "sb": 0.2218727209476505
+    },
+    "latensi_p95": {
+      "rata2": 8.816727030184841,
+      "sb": 0.2218727209476505
+    },
+    "token_rata2": {
+      "rata2": 8259.333333333334,
+      "sb": 165.09492219124527
+    }
+  },
+  "per_run": [
+    {
+      "n": 43,
+      "macro_f1": 0.901003276003276,
+      "akurasi": 0.9069767441860465,
+      "akurasi_temporal": 1,
+      "abstain_rate": 0.20930232558139536,
+      "false_confident": 0.023255813953488372,
+      "format_valid": 1,
+      "recall@1": 0.537037037037037,
+      "recall@3": 0.8194444444444444,
+      "recall@5": 0.9259259259259259,
+      "recall@10": 0.9629629629629629,
+      "recall@20": 0.9861111111111112,
+      "ndcg@10": 0.8746688641371954,
+      "mrr@10": 0.8819444444444444,
+      "n_klaim_qrels": 36,
+      "n_dikutip": 46,
+      "citation_precision": 0.6521739130434783,
+      "kutipan_valid": 0.9130434782608695,
+      "latensi_p50": 8.778044029723766,
+      "latensi_p95": 8.778044029723766,
+      "token_rata2": 8293,
+      "per_label": {
+        "SUPPORTED": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "n_gold": 18
+        },
+        "REFUTED": {
+          "precision": 0.8947368421052632,
+          "recall": 0.9444444444444444,
+          "f1": 0.918918918918919,
+          "n_gold": 18
+        },
+        "NOT_ENOUGH_EVIDENCE": {
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.8750000000000001,
+          "n_gold": 7
+        }
+      },
+      "per_tipe": {
+        "benar": {
+          "n": 9,
+          "akurasi": 0.7777777777777778
+        },
+        "benar_batas": {
+          "n": 9,
+          "akurasi": 0.8888888888888888
+        },
+        "bukti_tidak_ada": {
+          "n": 3,
+          "akurasi": 1
+        },
+        "konflik_revisi": {
+          "n": 1,
+          "akurasi": 1
+        },
+        "nee_temporal": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "orang_tertukar": {
+          "n": 7,
+          "akurasi": 0.8571428571428571
+        },
+        "pendahulu_penerus": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "sudah_tidak_menjabat": {
+          "n": 6,
+          "akurasi": 1
+        }
+      },
+      "matriks_kebingungan": {
+        "NOT_ENOUGH_EVIDENCE->NOT_ENOUGH_EVIDENCE": 7,
+        "REFUTED->NOT_ENOUGH_EVIDENCE": 1,
+        "REFUTED->REFUTED": 17,
+        "SUPPORTED->NOT_ENOUGH_EVIDENCE": 1,
+        "SUPPORTED->REFUTED": 2,
+        "SUPPORTED->SUPPORTED": 15
+      }
+    },
+    {
+      "n": 43,
+      "macro_f1": 0.9202069716775599,
+      "akurasi": 0.9302325581395349,
+      "akurasi_temporal": 1,
+      "abstain_rate": 0.20930232558139536,
+      "false_confident": 0.023255813953488372,
+      "format_valid": 1,
+      "recall@1": 0.537037037037037,
+      "recall@3": 0.8194444444444444,
+      "recall@5": 0.9259259259259259,
+      "recall@10": 0.9629629629629629,
+      "recall@20": 0.9861111111111112,
+      "ndcg@10": 0.8746688641371954,
+      "mrr@10": 0.8819444444444444,
+      "n_klaim_qrels": 36,
+      "n_dikutip": 48,
+      "citation_precision": 0.6458333333333334,
+      "kutipan_valid": 0.9565217391304348,
+      "latensi_p50": 8.616739500400632,
+      "latensi_p95": 8.616739500400632,
+      "token_rata2": 8080,
+      "per_label": {
+        "SUPPORTED": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353,
+          "n_gold": 18
+        },
+        "REFUTED": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "f1": 0.9444444444444444,
+          "n_gold": 18
+        },
+        "NOT_ENOUGH_EVIDENCE": {
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.8750000000000001,
+          "n_gold": 7
+        }
+      },
+      "per_tipe": {
+        "benar": {
+          "n": 9,
+          "akurasi": 0.8888888888888888
+        },
+        "benar_batas": {
+          "n": 9,
+          "akurasi": 0.8888888888888888
+        },
+        "bukti_tidak_ada": {
+          "n": 3,
+          "akurasi": 1
+        },
+        "konflik_revisi": {
+          "n": 1,
+          "akurasi": 1
+        },
+        "nee_temporal": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "orang_tertukar": {
+          "n": 7,
+          "akurasi": 0.8571428571428571
+        },
+        "pendahulu_penerus": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "sudah_tidak_menjabat": {
+          "n": 6,
+          "akurasi": 1
+        }
+      },
+      "matriks_kebingungan": {
+        "NOT_ENOUGH_EVIDENCE->NOT_ENOUGH_EVIDENCE": 7,
+        "REFUTED->NOT_ENOUGH_EVIDENCE": 1,
+        "REFUTED->REFUTED": 17,
+        "SUPPORTED->NOT_ENOUGH_EVIDENCE": 1,
+        "SUPPORTED->REFUTED": 1,
+        "SUPPORTED->SUPPORTED": 16
+      }
+    },
+    {
+      "n": 43,
+      "macro_f1": 0.9202069716775599,
+      "akurasi": 0.9302325581395349,
+      "akurasi_temporal": 1,
+      "abstain_rate": 0.20930232558139536,
+      "false_confident": 0.023255813953488372,
+      "format_valid": 1,
+      "recall@1": 0.537037037037037,
+      "recall@3": 0.8194444444444444,
+      "recall@5": 0.9259259259259259,
+      "recall@10": 0.9629629629629629,
+      "recall@20": 0.9861111111111112,
+      "ndcg@10": 0.8746688641371954,
+      "mrr@10": 0.8819444444444444,
+      "n_klaim_qrels": 36,
+      "n_dikutip": 48,
+      "citation_precision": 0.6875,
+      "kutipan_valid": 0.9583333333333334,
+      "latensi_p50": 9.055397560430128,
+      "latensi_p95": 9.055397560430128,
+      "token_rata2": 8405,
+      "per_label": {
+        "SUPPORTED": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353,
+          "n_gold": 18
+        },
+        "REFUTED": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "f1": 0.9444444444444444,
+          "n_gold": 18
+        },
+        "NOT_ENOUGH_EVIDENCE": {
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.8750000000000001,
+          "n_gold": 7
+        }
+      },
+      "per_tipe": {
+        "benar": {
+          "n": 9,
+          "akurasi": 0.8888888888888888
+        },
+        "benar_batas": {
+          "n": 9,
+          "akurasi": 0.8888888888888888
+        },
+        "bukti_tidak_ada": {
+          "n": 3,
+          "akurasi": 1
+        },
+        "konflik_revisi": {
+          "n": 1,
+          "akurasi": 1
+        },
+        "nee_temporal": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "orang_tertukar": {
+          "n": 7,
+          "akurasi": 0.8571428571428571
+        },
+        "pendahulu_penerus": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "sudah_tidak_menjabat": {
+          "n": 6,
+          "akurasi": 1
+        }
+      },
+      "matriks_kebingungan": {
+        "NOT_ENOUGH_EVIDENCE->NOT_ENOUGH_EVIDENCE": 7,
+        "REFUTED->NOT_ENOUGH_EVIDENCE": 1,
+        "REFUTED->REFUTED": 17,
+        "SUPPORTED->NOT_ENOUGH_EVIDENCE": 1,
+        "SUPPORTED->REFUTED": 1,
+        "SUPPORTED->SUPPORTED": 16
+      }
+    }
+  ]
+}
