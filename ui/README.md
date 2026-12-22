@@ -1,8 +1,12 @@
 # UI Demo CekJabat
 
-> **UI utama sekarang ada di [`nextjs/`](nextjs/README.md)** (Next.js 16, tersambung ke `src/api.py`
-> atau `src/api_putar_ulang.py`). Folder `backend/`, `frontend/`, dan `gradio/` di bawah ini adalah
-> versi awal (FastAPI + HTML) yang dipakai sebelum sistem B0–B6 selesai; desainnya dipindahkan ke Next.js.
+> **UI utama untuk demo dan presentasi: [`nextjs/`](nextjs/README.md)** (Next.js 16). UI ini tersambung ke
+> `src/api.py` (sistem asli B0–B6 di mesin ber-GPU) atau `src/api_putar_ulang.py` (jawaban run tersimpan, tanpa GPU).
+> Cara menjalankan dan menyambungkannya ada di `nextjs/README.md`.
+>
+> Folder `backend/` + `frontend/` adalah **UI cadangan** (FastAPI + HTML). UI ini juga tersambung ke sistem asli
+> lewat `backend/sambungan.py`, dan dipakai kalau Next.js tidak bisa dijalankan. `gradio/` adalah cadangan
+> paling sederhana. Bagian di bawah ini menjelaskan UI cadangan tersebut.
 
 Folder ini berisi semua bagian **tampilan demo** CekJabat: halaman web untuk mengecek klaim
 "X menjabat Y pada tanggal T", beserta API-nya.
@@ -13,10 +17,11 @@ Folder ini berisi semua bagian **tampilan demo** CekJabat: halaman web untuk men
 ui/
 ├── README.md          ← file ini
 ├── nextjs/            ← UI UTAMA (Next.js), lihat nextjs/README.md
-├── backend/           ← "dapur": menerima permintaan dan memanggil sistem
+├── backend/           ← UI cadangan, "dapur": menerima permintaan dan memanggil sistem
 │   ├── api.py         ← server FastAPI: alamat /api/... + menyajikan halaman web
-│   └── sistem.py      ← colokan sistem B0–B6 + fallback BM25 + log
-├── frontend/          ← "etalase": yang dilihat pengguna di browser
+│   ├── sistem.py      ← colokan sistem B0–B6 + fallback BM25 + log
+│   └── sambungan.py   ← penghubung ke sistem asli di src/ (B0–B6)
+├── frontend/          ← UI cadangan, "etalase": yang dilihat pengguna di browser
 │   ├── index.html     ← struktur halaman (sidebar, form, kartu hasil)
 │   ├── gaya.css       ← gaya "liquid glass" ala iOS (kartu kaca, latar gradasi)
 │   └── app.js         ← logika: kirim klaim ke API, tampilkan hasil
@@ -24,7 +29,7 @@ ui/
     └── app.py         ← versi cadangan memakai Gradio (memakai sistem.py yang sama)
 ```
 
-## Cara menjalankan
+## Cara menjalankan UI cadangan
 
 Dari folder `IR/`:
 
