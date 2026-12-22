@@ -28,7 +28,7 @@ function BarisDuel({ judul, a, b, teksA, teksB, lebihBaik }: {
   }, []);
   const maks = Math.max(a, b, 1e-9);
   const menang: Sisi | null = lebihBaik && a !== b ? (a > b ? "a" : "b") : null;
-  const piala = (s: Sisi) => (menang === s ? <span className="piala">🏆</span> : null);
+  const piala = (s: Sisi) => (menang === s ? <span className="piala">unggul</span> : null);
   return (
     <div className="duel-baris">
       <div className="duel-sisi a">
@@ -155,9 +155,9 @@ export function HalamanBandingkan() {
             const pod = (
               <div className={`pod pod-${sisi}`} key={sisi}>
                 <span className="pod-label">Sistem {sisi.toUpperCase()}</span>
-                <div className="pod-kode loncat" key={kode}>{labelPendek(kode)}</div>
+                <div className="pod-kode" key={kode}>{labelPendek(kode)}</div>
                 <div className="pod-nama">{nama(kode)}</div>
-                <div className="pemilih gelombang" data-sumbu="x">
+                <div className="pemilih">
                   {tersedia.map((k) => (
                     <button type="button" key={k} title={nama(k)} className={k === kode ? "aktif" : ""}
                       onClick={() => setPilihan({ a, b, [sisi]: k })}>{labelPendek(k)}</button>
@@ -178,7 +178,7 @@ export function HalamanBandingkan() {
         </div>
 
         <div className="baris-tombol">
-          <div className="contoh gelombang" data-sumbu="x">
+          <div className="contoh">
             {presetTersedia.map(([x, y]) => (
               <button type="button" key={`${x}-${y}`} onClick={() => setPilihan({ a: x, b: y })}>
                 {labelPendek(x)} vs {labelPendek(y)}
@@ -201,7 +201,7 @@ export function HalamanBandingkan() {
         <div className="hasil-banding" key={putaran}>
           {sama !== null && ha && hb && (
             <div className={`kesepakatan ${sama ? "sama" : "beda"}`}>
-              <span className="kesepakatan-ikon">{sama ? "✓" : "⚡"}</span>
+              <span className="kesepakatan-ikon">{sama ? "✓" : "≠"}</span>
               <div>
                 <b>{sama ? "Sepakat" : "Berbeda pendapat"}</b>
                 <small>{sama ? `Kedua sistem memberi vonis ${ha.verdict.replaceAll("_", " ")}.`
@@ -220,7 +220,7 @@ export function HalamanBandingkan() {
           {ha && hb && (
             <>
               <div className="kaca kartu muncul-hasil" style={{ "--tunda": "0.15s", marginBottom: 18 } as React.CSSProperties}>
-                <div className="kepala-kartu"><h3>Adu metrik</h3><span className="kecil">🏆 = lebih unggul</span></div>
+                <div className="kepala-kartu"><h3>Adu metrik</h3><span className="kecil">“unggul” = nilai lebih baik</span></div>
                 <div className="duel">
                   <BarisDuel judul="Confidence" a={persen(ha.confidence)} b={persen(hb.confidence)}
                     teksA={`${persen(ha.confidence)}%`} teksB={`${persen(hb.confidence)}%`} lebihBaik="besar" />

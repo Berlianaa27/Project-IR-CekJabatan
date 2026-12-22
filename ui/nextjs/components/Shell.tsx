@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { EfekInteraktif, resetGelombang } from "@/components/EfekInteraktif";
+import { EfekInteraktif } from "@/components/EfekInteraktif";
 import { usePenyedia } from "@/components/Penyedia";
 import { tanggalIndo } from "@/lib/format";
 import { alihSembunyiSidebar, aturSidebar, munculkanSidebar, useAtributHtml } from "@/lib/klien";
@@ -110,9 +110,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => document.removeEventListener("keydown", tombol);
   }, []);
 
-  // ganti keadaan sidebar -> gelombang di menu direset
-  useEffect(() => { resetGelombang(document.getElementById("nav-utama")); }, [sidebar]);
-
   const bukaMenu = () => { if (sidebar === "ringkas") aturSidebar("lebar"); };
 
   return (
@@ -128,7 +125,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="teks-nav"><b>CekJabat</b><small>Cek fakta temporal</small></div>
         </div>
 
-        <nav className="gelombang" data-sumbu="y" id="nav-utama">
+        <nav id="nav-utama">
           <p className="nav-judul">Utama</p>
           {MENU.map((m) => (
             <Link key={m.href} href={m.href} title={m.judul} onClick={bukaMenu}

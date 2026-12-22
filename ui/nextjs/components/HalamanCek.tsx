@@ -61,7 +61,7 @@ export function HalamanCek() {
             </div>
             <div className="isi-sisa">
               <label className="label">Sistem</label>
-              <div className="segmen gelombang" data-sumbu="x">
+              <div className="segmen">
                 {daftarKonfig.map((k) => (
                   <button type="button" key={k} title={info?.konfigurasi[k]}
                     className={isian.konfigurasi === k ? "aktif" : ""} onClick={() => setIsian({ konfigurasi: k })}>
@@ -74,7 +74,7 @@ export function HalamanCek() {
           <p className="kecil">{info?.konfigurasi[isian.konfigurasi] ?? ""}</p>
 
           <div className="baris-tombol">
-            <div className="contoh gelombang" data-sumbu="x">
+            <div className="contoh">
               {contoh.slice(0, 4).map((c, i) => (
                 <button type="button" key={i} title={`${c.klaim} (per ${tanggalIndo(c.as_of)})`}
                   onClick={() => setIsian({ klaim: c.klaim, as_of: c.as_of })}>

@@ -12,6 +12,24 @@ import {
 } from "@/lib/format";
 import { useDetikBerjalan, useHitungNaik } from "@/lib/klien";
 
+// Ikon garis sederhana (stroke mengikuti warna teks) – pengganti emoji agar tampilan lebih tenang.
+const PATH_IKON: Record<string, React.ReactNode> = {
+  cek: <path d="M20 6 9 17l-5-5" />,
+  silang: <path d="M18 6 6 18M6 6l12 12" />,
+  jam: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  langkah: <path d="M4 6h10M4 12h16M4 18h7" />,
+  mundur: <><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></>,
+  peringatan: <><path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17h.01" /></>,
+  kompas: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>,
+};
+
+function Ikon({ nama }: { nama: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{PATH_IKON[nama]}</svg>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Kartu vonis + cincin confidence
 // ---------------------------------------------------------------------------
@@ -20,7 +38,7 @@ export function Cincin({ nilai }: { nilai: number | null }) {
   const teks = useHitungNaik(nilai);
   return (
     <div className="cincin" style={{ "--nilai": nilai ?? 0 } as React.CSSProperties}>
-      <div><b key={String(nilai)} className="loncat">{nilai === null ? "–" : `${teks}%`}</b><small>confidence</small></div>
+      <div><b key={String(nilai)}>{nilai === null ? "–" : `${teks}%`}</b><small>confidence</small></div>
     </div>
   );
 }
@@ -95,7 +113,7 @@ export function KartuVonis({ hasil, memuat, galat, label, kelasTambahan = "", tu
   }
   const [judul, ket] = TEKS_VONIS[hasil.verdict] ?? TEKS_VONIS.NOT_ENOUGH_EVIDENCE;
   return (
-    <div className={`kaca kartu vonis ${hasil.verdict} muncul-hasil kilat ${kelasTambahan}`} style={gaya}>
+    <div className={`kaca kartu vonis ${hasil.verdict} muncul-hasil ${kelasTambahan}`} style={gaya}>
       <div className="vonis-teks">
         <span className="pil kecil">
           {label ? `${label} · ` : ""}{labelPendek(hasil.konfigurasi_dipakai)}
@@ -120,7 +138,7 @@ export function PitaPeringatan({ hasil, onPilihSaran }: { hasil: HasilPeriksa; o
     const saran = hasil.saran ?? [];
     return (
       <div className="pita biru muncul-hasil">
-        <span className="pita-ikon">⏪</span>
+        <span className="pita-ikon"><Ikon nama="mundur" /></span>
         <div>
           <b>Mode putar ulang hanya punya jawaban untuk klaim yang pernah dijalankan</b> (klaim dev, test, dan manual,
           dengan kalimat dan tanggal yang sama). Klaim ini tidak ada di sana, jadi sistem tidak memberi vonis.
@@ -144,7 +162,7 @@ export function PitaPeringatan({ hasil, onPilihSaran }: { hasil: HasilPeriksa; o
     <>
       {(s === "fallback" || hasil.fallback.length > 0) && (
         <div className="pita oranye muncul-hasil">
-          <span className="pita-ikon">⚠️</span>
+          <span className="pita-ikon"><Ikon nama="peringatan" /></span>
           <div>
             <b>{s === "fallback" ? "Mode fallback: sistem tidak dipakai." : `Diminta ${labelPendek(hasil.konfigurasi_diminta)}, dijawab ${labelPendek(hasil.konfigurasi_dipakai)}.`}</b>
             <ul>{hasil.fallback.map((f, i) => <li key={i}>{f}</li>)}</ul>
@@ -153,14 +171,14 @@ export function PitaPeringatan({ hasil, onPilihSaran }: { hasil: HasilPeriksa; o
       )}
       {hasil.di_luar_cakupan && (
         <div className="pita biru muncul-hasil">
-          <span className="pita-ikon">🧭</span>
+          <span className="pita-ikon"><Ikon nama="kompas" /></span>
           <div><b>Di luar cakupan.</b> Klaim ini tidak berbentuk &quot;X menjabat Y&quot; atau di luar jabatan publik Indonesia sejak 2014,
             jadi sistem tidak memeriksanya ke korpus.</div>
         </div>
       )}
       {s === "putar_ulang" && (
         <div className="pita biru muncul-hasil">
-          <span className="pita-ikon">⏪</span>
+          <span className="pita-ikon"><Ikon nama="mundur" /></span>
           <div><b>Putar ulang.</b> Jawaban ini diambil dari run eksperimen yang tersimpan
             ({hasil.sumber_run ?? "runs/"}), bukan dihitung ulang. Hanya klaim dev/test/manual yang punya jawaban.</div>
         </div>
@@ -177,7 +195,7 @@ function Ubin({ ikon, warna, nilai, desimal = 0, teks, tunda }: { ikon: string; 
   const angka = useHitungNaik(nilai, desimal);
   return (
     <div className="kaca ubin muncul-hasil" style={{ "--tunda": `${tunda}s` } as React.CSSProperties}>
-      <span className={`ubin-ikon ${warna}`}>{ikon}</span><b>{angka}</b><small>{teks}</small>
+      <span className={`ubin-ikon ${warna}`}><Ikon nama={ikon} /></span><b>{angka}</b><small>{teks}</small>
     </div>
   );
 }
@@ -185,10 +203,10 @@ function Ubin({ ikon, warna, nilai, desimal = 0, teks, tunda }: { ikon: string; 
 export function UbinBaris({ hasil }: { hasil: HasilPeriksa | null }) {
   return (
     <div className="ubin-baris">
-      <Ubin ikon="👍" warna="hijau" nilai={hasil ? hasil.bukti_mendukung.length : null} teks="Bukti mendukung" tunda={0.06} />
-      <Ubin ikon="👎" warna="merah" nilai={hasil ? hasil.bukti_membantah.length : null} teks="Bukti membantah" tunda={0.12} />
-      <Ubin ikon="⏱" warna="biru" nilai={hasil ? hasil.latensi_detik : null} desimal={1} teks="Latensi (detik)" tunda={0.18} />
-      <Ubin ikon="🧩" warna="ungu" nilai={hasil ? hasil.agen.langkah.length : null} teks="Langkah agen" tunda={0.24} />
+      <Ubin ikon="cek" warna="hijau" nilai={hasil ? hasil.bukti_mendukung.length : null} teks="Bukti mendukung" tunda={0.06} />
+      <Ubin ikon="silang" warna="merah" nilai={hasil ? hasil.bukti_membantah.length : null} teks="Bukti membantah" tunda={0.12} />
+      <Ubin ikon="jam" warna="biru" nilai={hasil ? hasil.latensi_detik : null} desimal={1} teks="Latensi (detik)" tunda={0.18} />
+      <Ubin ikon="langkah" warna="ungu" nilai={hasil ? hasil.agen.langkah.length : null} teks="Langkah agen" tunda={0.24} />
     </div>
   );
 }
@@ -251,7 +269,7 @@ export function KartuBukti({ hasil }: { hasil: HasilPeriksa | null }) {
     <div className="kaca kartu muncul-hasil" style={{ "--tunda": "0.36s" } as React.CSSProperties}>
       <div className="kepala-kartu">
         <h3>Bukti</h3>
-        <div className="tab-kecil gelombang" data-sumbu="x">
+        <div className="tab-kecil">
           <button type="button" className={tab === "mendukung" ? "aktif" : ""} onClick={() => setPilihan("mendukung")}>
             Mendukung ({hasil?.bukti_mendukung.length ?? 0})
           </button>

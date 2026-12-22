@@ -12,9 +12,9 @@ export default function Tentang() {
       </div>
 
       <div className="grid tiga">
-        <div className="kaca kartu label-kartu hijau-tipis"><h3>✅ SUPPORTED</h3><p>Korpus menunjukkan orang itu menjabat pada tanggal tersebut.</p></div>
-        <div className="kaca kartu label-kartu merah-tipis"><h3>❌ REFUTED</h3><p>Korpus menunjukkan orang itu tidak menjabat pada tanggal tersebut (mis. orang lain yang menjabat, atau masa jabatannya sudah/belum mulai).</p></div>
-        <div className="kaca kartu label-kartu abu-tipis"><h3>❔ NOT ENOUGH EVIDENCE</h3><p>Korpus tidak cukup untuk memutuskan, jadi sistem abstain daripada menebak.</p></div>
+        <div className="kaca kartu label-kartu hijau-tipis"><h3>SUPPORTED</h3><p>Korpus menunjukkan orang itu menjabat pada tanggal tersebut.</p></div>
+        <div className="kaca kartu label-kartu merah-tipis"><h3>REFUTED</h3><p>Korpus menunjukkan orang itu tidak menjabat pada tanggal tersebut (mis. orang lain yang menjabat, atau masa jabatannya sudah/belum mulai).</p></div>
+        <div className="kaca kartu label-kartu abu-tipis"><h3>NOT ENOUGH EVIDENCE</h3><p>Korpus tidak cukup untuk memutuskan, jadi sistem abstain daripada menebak.</p></div>
       </div>
 
       <div className="kaca kartu teks-tentang">
