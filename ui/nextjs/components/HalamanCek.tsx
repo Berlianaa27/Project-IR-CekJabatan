@@ -41,9 +41,7 @@ export function HalamanCek() {
   return (
     <section className="halaman">
       <div className="sapaan">
-        <span className="pil kaca-tipis"><span className="titik-oranye" />Wikipedia bahasa Indonesia · revisi terkunci</span>
         <h1>Cek fakta jabatan,<br /><em>kapan pun waktunya.</em></h1>
-        <p className="sub">Tulis klaim &quot;X menjabat Y&quot;, pilih tanggal, dan lihat apakah korpus mendukung, membantah, atau belum cukup bukti.</p>
       </div>
 
       <div className="grid">

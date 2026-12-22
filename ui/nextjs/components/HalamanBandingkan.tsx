@@ -132,7 +132,6 @@ export function HalamanBandingkan() {
       <div className="sapaan">
         <span className="pil kaca-tipis"><span className="titik-oranye" />Klaim sama · dua sistem · hasil berdampingan</span>
         <h1>Adu dua sistem,<br /><em>siapa paling tepat?</em></h1>
-        <p className="sub">Pilih dua konfigurasi, misalnya B0 (LLM polos) vs B6 (agentic). Keduanya diperiksa bergantian (A dulu, lalu B).</p>
       </div>
 
       <form className="kaca kartu form-banding" onSubmit={kirim}>

@@ -121,7 +121,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <aside className="sidebar kaca" id="sidebar">
         <div className="logo">
-          <div className="logo-ikon"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v2h18V6l-9-4ZM5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 21h18M4 19h16" /></svg></div>
+          <div className="logo-ikon" aria-hidden="true">CJ</div>
           <div className="teks-nav"><b>CekJabat</b><small>Cek fakta temporal</small></div>
         </div>
 
@@ -166,9 +166,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <main id="isi">
         <header className="topbar">
           <div className="topbar-kiri">
-            <button className="tombol-ikon kaca-tipis" title="Tampilkan / sembunyikan sidebar (⌘B)" aria-label="Tampilkan atau sembunyikan sidebar" onClick={alihSembunyiSidebar}>
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>
-            </button>
             <div className="remah kaca-tipis">
               <span>CekJabat</span><span className="panah">›</span><b>{judulHalaman(path)}</b>
               <span className="titik-hijau" /><Jam />

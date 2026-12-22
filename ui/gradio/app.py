@@ -222,4 +222,6 @@ def buat_demo():
 
 
 if __name__ == "__main__":
-    buat_demo().launch(css=CSS)
+    # Font seluruh UI: Plus Jakarta Sans (sama dengan UI Next.js).
+    tema = gr.themes.Default(font=[gr.themes.GoogleFont("Plus Jakarta Sans"), "ui-sans-serif", "system-ui", "sans-serif"])
+    buat_demo().launch(css=CSS, theme=tema)

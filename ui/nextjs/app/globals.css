@@ -96,7 +96,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--teks);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -147,9 +147,11 @@ a { color: var(--aksen); }
   transition: width .55s var(--halus), transform .8s var(--pegas), opacity .5s ease, padding .55s var(--halus);
 }
 .logo { display: flex; align-items: center; gap: 12px; padding: 4px 6px 12px; min-height: 56px; }
-.logo-ikon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: #fff; flex-shrink: 0;
-             background: linear-gradient(180deg, #4b83f0 0%, #2563eb 100%);
-             box-shadow: 0 4px 10px rgba(37, 99, 235, .25), inset 0 1px 0 rgba(255, 255, 255, .35); }
+/* Logo: monogram "CJ" di kotak berona aksen tipis – polos, tanpa gradasi/glow. */
+.logo-ikon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
+             font-size: 15px; font-weight: 800; letter-spacing: -.04em; color: var(--aksen);
+             background: color-mix(in srgb, var(--aksen) 12%, transparent);
+             border: 1px solid color-mix(in srgb, var(--aksen) 18%, transparent); }
 .logo b { display: block; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; }
 .logo small { color: var(--teks-redup); font-size: 12px; white-space: nowrap; }
 
@@ -258,7 +260,7 @@ main > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
 .pil { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 12px; color: var(--teks-redup); }
 .pil.kecil { padding: 4px 10px; border-radius: 999px; background: var(--permukaan); font-size: 11px; }
 h1 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; letter-spacing: -.025em; margin: 12px 0 8px; font-weight: 700; }
-h1 em { font-family: "New York", "Iowan Old Style", Georgia, serif; font-style: italic; font-weight: 400;
+h1 em { font-family: inherit; font-style: italic; font-weight: 500;
         letter-spacing: -.02em; color: var(--serif); }
 .sub { color: var(--teks-redup); max-width: 620px; margin: 0; font-size: 15px; line-height: 1.5; }
 h3 { font-size: 15px; margin: 0 0 12px; letter-spacing: -.01em; }
@@ -316,20 +318,28 @@ textarea:focus, input:focus, select:focus { background: var(--isian-fokus); bord
 .vonis { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .vonis h2 { font-size: 30px; letter-spacing: -.03em; margin: 10px 0 6px; }
 .vonis p { margin: 2px 0; }
-.vonis.SUPPORTED { background: var(--kilap), linear-gradient(145deg, rgba(52, 199, 89, .16), rgba(52, 199, 89, .04)), var(--kaca);
-                   box-shadow: inset 4px 0 0 var(--hijau), var(--bayangan), var(--kilau); }
-.vonis.REFUTED { background: var(--kilap), linear-gradient(145deg, rgba(255, 69, 58, .14), rgba(255, 69, 58, .03)), var(--kaca);
-                 box-shadow: inset 4px 0 0 var(--merah), var(--bayangan), var(--kilau); }
-.vonis.NOT_ENOUGH_EVIDENCE { background: var(--kilap), linear-gradient(145deg, rgba(142, 142, 147, .14), rgba(142, 142, 147, .03)), var(--kaca);
-                             box-shadow: inset 4px 0 0 #8e8e93, var(--bayangan), var(--kilau); }
+/* Warna vonis dibuat tipis: rona lembut + garis tepi 1px, tanpa batang tebal di kiri. */
+.vonis.SUPPORTED { background: var(--kilap), linear-gradient(145deg, rgba(52, 199, 89, .07), rgba(52, 199, 89, 0) 60%), var(--kaca);
+                   border-color: rgba(52, 199, 89, .22); }
+.vonis.REFUTED { background: var(--kilap), linear-gradient(145deg, rgba(255, 69, 58, .06), rgba(255, 69, 58, 0) 60%), var(--kaca);
+                 border-color: rgba(255, 69, 58, .2); }
+.vonis.NOT_ENOUGH_EVIDENCE { background: var(--kilap), linear-gradient(145deg, rgba(142, 142, 147, .07), rgba(142, 142, 147, 0) 60%), var(--kaca);
+                             border-color: rgba(142, 142, 147, .22); }
 .vonis.SUPPORTED h2 { color: var(--hijau); }
 .vonis.REFUTED h2 { color: var(--merah); }
 .vonis.NOT_ENOUGH_EVIDENCE h2 { color: var(--abu-judul); }
 .vonis.memuat h2 { color: var(--teks-redup); }
+/* Ikon vonis: lencana bulat kecil berisi warna solid + tanda putih, seperti ikon status bawaan sistem. */
+.vonis-judul { display: flex; align-items: center; gap: 10px; }
+.vonis-ikon { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+              background: #8e8e93; color: #fff; }
+.vonis-ikon svg { width: 15px; height: 15px; stroke-width: 3; }
+.vonis.SUPPORTED .vonis-ikon { background: var(--hijau); }
+.vonis.REFUTED .vonis-ikon { background: var(--merah); }
 
 .cincin { --nilai: 0; width: 118px; height: 118px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
           background: conic-gradient(var(--cincin-warna) calc(var(--nilai) * 1%), var(--cincin-jejak) 0);
-          box-shadow: 0 1px 4px rgba(15, 23, 42, .08); transition: --nilai .9s var(--halus); }
+          transition: --nilai .9s var(--halus); }
 .cincin > div { width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center;
                 background: var(--kilap), var(--cincin-isi); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .cincin b { font-size: 24px; letter-spacing: -.03em; }

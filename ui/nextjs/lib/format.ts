@@ -24,9 +24,9 @@ export function labelPendek(kode: string): string {
 }
 
 export const TEKS_VONIS: Record<string, [string, string]> = {
-  SUPPORTED: ["✅ Supported", "Klaim didukung bukti di korpus."],
-  REFUTED: ["❌ Refuted", "Klaim dibantah bukti di korpus."],
-  NOT_ENOUGH_EVIDENCE: ["❔ Not enough evidence", "Bukti di korpus tidak cukup, sistem memilih tidak menebak."],
+  SUPPORTED: ["Supported", "Klaim didukung bukti di korpus."],
+  REFUTED: ["Refuted", "Klaim dibantah bukti di korpus."],
+  NOT_ENOUGH_EVIDENCE: ["Not enough evidence", "Bukti di korpus tidak cukup, sistem memilih tidak menebak."],
 };
 
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",

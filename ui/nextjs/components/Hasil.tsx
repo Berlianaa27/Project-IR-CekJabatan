@@ -21,7 +21,11 @@ const PATH_IKON: Record<string, React.ReactNode> = {
   mundur: <><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></>,
   peringatan: <><path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17h.01" /></>,
   kompas: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>,
+  tanya: <><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 3.8M12 17h.01" /></>,
 };
+
+// Ikon di depan judul vonis.
+const IKON_VONIS: Record<string, string> = { SUPPORTED: "cek", REFUTED: "silang", NOT_ENOUGH_EVIDENCE: "tanya" };
 
 function Ikon({ nama }: { nama: string }) {
   return (
@@ -119,7 +123,10 @@ export function KartuVonis({ hasil, memuat, galat, label, kelasTambahan = "", tu
           {label ? `${label} · ` : ""}{labelPendek(hasil.konfigurasi_dipakai)}
           <LencanaSumber hasil={hasil} />
         </span>
-        <h2>{judul}</h2>
+        <h2 className="vonis-judul">
+          <span className="vonis-ikon"><Ikon nama={IKON_VONIS[hasil.verdict] ?? "tanya"} /></span>
+          {judul}
+        </h2>
         <p>{ket}</p>
         <p className="kecil">Berlaku per {tanggalIndo(hasil.as_of)} · data per {tanggalIndo(hasil.batas_data)}</p>
       </div>
