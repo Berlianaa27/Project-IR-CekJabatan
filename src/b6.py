@@ -14,7 +14,9 @@ Alur per himpunan klaim:
       jawab(orang, jabatan)          -> selesai
  4. Orang/jabatan akhir: orang hanya boleh diganti agen bila orang hasil urai tidak tertulis di klaim (pemicu a) atau
     berupa deskripsi, bukan nama diri; nama yang tertulis eksplisit di klaim dikunci (tokoh tersembunyi -> tetap NEE,
-    pasal 2.1, jangan diganti pemegang jabatan lain). Jabatan boleh diganti (sebutan tidak langsung). Bila pasangan (orang, jabatan) berubah, retrieval + ekstraksi B4 dijalankan ulang
+    pasal 2.1, jangan diganti pemegang jabatan lain). Jabatan boleh diganti (sebutan tidak langsung), kecuali
+    bila provinsinya berubah (mis. "Gubernur Jawa Barat" -> "Gubernur Jawa Tengah"): itu mengubah klaim, jadi jabatan
+    hasil urai dipertahankan (jabatan_boleh_diganti). Bila pasangan (orang, jabatan) berubah, retrieval + ekstraksi B4 dijalankan ulang
     untuk pasangan baru (urai_tetap). Masa jabatan dari tool masa_jabatan ikut digabung.
  5. Keputusan label tetap oleh kode (putuskan B4). Agen gagal (JSON rusak / tidak menjawab) -> jawaban parent.
 
@@ -54,6 +56,41 @@ def jabatan_sama(a, b):
     """Jabatan dianggap sama bila setelah awalan penjabat/Plt dibuang salah satu memuat yang lain."""
     a, b = (re.sub(AWALAN_JABATAN, "", _norm(x).strip()) for x in (a, b))
     return bool(a) and bool(b) and (a in b or b in a)
+
+
+# Provinsi (nama baku + singkatan umum), dicocokkan dari yang terpanjang supaya "Papua Barat" tidak terbaca "Papua".
+PROVINSI = {
+    "aceh": "aceh", "sumatera utara": "sumut", "sumut": "sumut", "sumatera barat": "sumbar", "sumbar": "sumbar",
+    "kepulauan riau": "kepri", "kepri": "kepri", "riau": "riau", "jambi": "jambi",
+    "sumatera selatan": "sumsel", "sumsel": "sumsel", "kepulauan bangka belitung": "babel",
+    "bangka belitung": "babel", "babel": "babel", "bengkulu": "bengkulu", "lampung": "lampung",
+    "dki jakarta": "dki", "jakarta": "dki", "jawa barat": "jabar", "jabar": "jabar", "banten": "banten",
+    "jawa tengah": "jateng", "jateng": "jateng", "daerah istimewa yogyakarta": "diy", "yogyakarta": "diy",
+    "diy": "diy", "jawa timur": "jatim", "jatim": "jatim", "bali": "bali",
+    "nusa tenggara barat": "ntb", "ntb": "ntb", "nusa tenggara timur": "ntt", "ntt": "ntt",
+    "kalimantan barat": "kalbar", "kalbar": "kalbar", "kalimantan tengah": "kalteng", "kalteng": "kalteng",
+    "kalimantan selatan": "kalsel", "kalsel": "kalsel", "kalimantan timur": "kaltim", "kaltim": "kaltim",
+    "kalimantan utara": "kaltara", "kaltara": "kaltara", "sulawesi utara": "sulut", "sulut": "sulut",
+    "gorontalo": "gorontalo", "sulawesi tengah": "sulteng", "sulteng": "sulteng",
+    "sulawesi barat": "sulbar", "sulbar": "sulbar", "sulawesi selatan": "sulsel", "sulsel": "sulsel",
+    "sulawesi tenggara": "sultra", "sultra": "sultra", "maluku utara": "malut", "malut": "malut",
+    "maluku": "maluku", "papua barat daya": "pbd", "papua barat": "pabar", "papua selatan": "pasel",
+    "papua tengah": "pateng", "papua pegunungan": "papeg", "papua": "papua",
+}
+_POLA_PROVINSI = re.compile(r"\b(" + "|".join(sorted(map(re.escape, PROVINSI), key=len, reverse=True)) + r")\b")
+
+
+def provinsi_jabatan(jabatan):
+    """Kode provinsi yang disebut di nama jabatan, atau None bila tidak ada."""
+    m = _POLA_PROVINSI.search(_norm(jabatan))
+    return PROVINSI[m.group(1)] if m else None
+
+
+def jabatan_boleh_diganti(lama, baru):
+    """Agen boleh mengganti sebutan jabatan (mis. "Menkeu" -> "Menteri Keuangan"), tetapi tidak boleh memindahkan
+    jabatan ke provinsi lain: "Gubernur Jawa Barat" -> "Gubernur Jawa Tengah" mengubah klaim, bukan sebutannya."""
+    p_lama, p_baru = provinsi_jabatan(lama), provinsi_jabatan(baru)
+    return not (p_lama and p_baru and p_lama != p_baru)
 
 
 def orang_di_klaim(orang, klaim):
@@ -221,8 +258,9 @@ class B6:
                 continue
             boleh_ganti_orang = "orang_tidak_di_klaim" in pemicu[i] or deskripsi_orang(u["orang"])
             orang = j["orang"] if boleh_ganti_orang else u["orang"]
-            akhir[i] = {"orang": orang, "jabatan": j["jabatan"],
-                        "berubah": not (nama_cocok(orang, u["orang"]) and jabatan_sama(j["jabatan"], u["jabatan"]))}
+            jabatan = j["jabatan"] if jabatan_boleh_diganti(u["jabatan"], j["jabatan"]) else u["jabatan"]
+            akhir[i] = {"orang": orang, "jabatan": jabatan,
+                        "berubah": not (nama_cocok(orang, u["orang"]) and jabatan_sama(jabatan, u["jabatan"]))}
         ulang = [i for i in akhir if akhir[i]["berubah"]]
         hasil_ulang = {}
         if ulang:
