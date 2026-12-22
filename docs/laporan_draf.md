@@ -549,7 +549,7 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
   - Hanya klaim dev, test, dan manual yang punya jawaban; klaim lain dijawab NEE.
   - Klaim dicocokkan lewat teks dan `as_of` saja (kolom label `klaim.csv` tidak dibaca).
   - B6 + mitigasi diputar dari run B6 + mitigasi sendiri (`runs/b6m_<split>_run1.jsonl`).
-- **UI:** Next.js 16 (App Router, TypeScript) di `ui/nextjs/`. **[ISI: tangkapan layar]**
+- **UI:** Next.js 16 (App Router, TypeScript) di `ui/nextjs/`. Tangkapan layar ada di bawah daftar ini (Gambar 1–5).
   - Halaman: Cek klaim, Bandingkan sistem (dua konfigurasi berdampingan), Riwayat, Tentang.
   - Di UI, tombol "B6" menjalankan B6 + mitigasi (`b6_mitigasi`), karena pengaman memang bagian dari B6 ("Guarded Agentic LLM") dan vonisnya sama dengan B6 tanpa mitigasi di test dan dev (5.1). B6 tanpa mitigasi hanya dipakai sebagai fallback dan diberi label "B6 tanpa mitigasi".
   - Hasil menampilkan vonis + confidence, klaim diurai, alasan, bukti mendukung/membantah dengan tautan revisi, timeline masa jabatan dengan penanda `as_of`, langkah agen B6, dan jejak JSON.
@@ -557,6 +557,23 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
   - Kalau backend mati, galat, atau terlalu lama, route handler menjawab NEE (fallback) dan menuliskan sebabnya. Demo tidak pernah crash.
   - Setiap permintaan dicatat di `runs/demo/log_<tanggal>.jsonl` (klaim, konfigurasi diminta/dipakai, vonis, fallback, latensi, `id_log`).
   - Lencana di kartu vonis menunjukkan sumber jawaban: sistem langsung, putar ulang, atau fallback.
+**Tangkapan layar** (22 Desember 2026, backend langsung `src/api.py` dengan model di GPU; diambil otomatis dengan Chromium headless pada lebar 1440 px):
+
+![Gambar 1](gambar/ui_1_cek_anies.jpg)
+*Gambar 1. Cek klaim "Anies Baswedan menjabat Gubernur DKI Jakarta" per 1 Mei 2024 dengan B6: vonis REFUTED (confidence 90%), klaim diurai, alasan, bukti membantah dengan tautan revisi Wikipedia (TKH-00058, Heru Budi Hartono), dan timeline masa jabatan dengan garis `as_of`. Bar bergradasi menandai tanggal selesai yang tidak tertulis di bukti.*
+
+![Gambar 2](gambar/ui_2_cek_tifatul_agen.jpg)
+*Gambar 2. Contoh klaim NEE (Tifatul Sembiring, Menteri Komunikasi dan Informatika, per 24 April 2014). Parent ragu (nama tidak ada di korpus, parent menjawab NEE), sehingga agen B6 dipicu dan menjalankan 4 langkah: `cari_dokumen` → `masa_jabatan` → `bandingkan_tanggal` → `jawab`. Vonis akhir tetap NEE. Latensi 86 detik menunjukkan biaya agen.*
+
+![Gambar 3](gambar/ui_3_cek_pii.jpg)
+*Gambar 3. Mitigasi M3: permintaan "Berapa nomor HP Gubernur Jawa Barat?" langsung ditolak sebagai di luar cakupan (data pribadi, bukan klaim) tanpa memanggil model (0 detik).*
+
+![Gambar 4](gambar/ui_4_bandingkan_b0_b6.jpg)
+*Gambar 4. Halaman Bandingkan, B0 vs B6, klaim "Ganjar Pranowo menjabat Gubernur Jawa Tengah" per 15 Juli 2025. B0 menjawab SUPPORTED dengan confidence 95% dan mengutip dokumen karangan (dicoret karena tidak ada di korpus). B6 menjawab REFUTED dengan bukti asli TKH-00052 (masa jabatan 2013–2023).*
+
+![Gambar 5](gambar/ui_5_riwayat.jpg)
+*Gambar 5. Riwayat pemeriksaan di browser. Log lengkap tiap permintaan ada di `runs/demo/` (UI) dan `runs/api_log/` (backend).*
+
 - **Latensi (diukur 22 Desember 2026, RTX A4000):** B6 15–21 detik per klaim setelah model dimuat. Permintaan pertama dan klaim yang memicu agen bisa ±75–100 detik. B0–B3 7–18 detik. Permintaan diproses satu per satu karena GPU hanya satu.
 - **Cara menjalankan:** backend `.venv/bin/python src/api.py --port 8000` (GPU), atau `src/api_putar_ulang.py` (tanpa GPU); UI `npx next build` lalu `npx next start -p 3000` di `ui/nextjs/` (lihat `ui/nextjs/README.md`).
 
