@@ -927,6 +927,20 @@
           0.093,
           0.003
         ]
+      },
+      "b6m": {
+        "rationale_support": [
+          0.839,
+          0.009
+        ],
+        "verdict_tanpa_dukungan": [
+          0.016,
+          0.003
+        ],
+        "false_refusal": [
+          0.093,
+          0.003
+        ]
       }
     },
     "manual": {
@@ -1040,6 +1054,20 @@
         "false_refusal": [
           0.083,
           0.048
+        ]
+      },
+      "b6m": {
+        "rationale_support": [
+          0.748,
+          0.028
+        ],
+        "verdict_tanpa_dukungan": [
+          0.0,
+          0.0
+        ],
+        "false_refusal": [
+          0.104,
+          0.018
         ]
       }
     }

@@ -299,7 +299,7 @@ def a7():
 def rasional(gold_cache, qrels_cache, korpus):
     hasil = {}
     for h in ("test", "manual"):
-        for konf in ("b0", "b1", "b2", "b3", "b3v2", "b4", "b5v3", "b6"):
+        for konf in ("b0", "b1", "b2", "b3", "b3v2", "b4", "b5v3", "b6", "b6m"):
             m = rata_metrik(konf, h, lambda b, h=h: metrik_dukungan(b, gold_cache[h], qrels_cache[h], korpus))
             if m:
                 hasil.setdefault(h, {})[konf] = {k: m[k] for k in ("rationale_support", "verdict_tanpa_dukungan", "false_refusal")}
