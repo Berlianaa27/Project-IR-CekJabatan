@@ -551,7 +551,7 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
   - Run sebelum 20 Desember 2026 belum mencatat revisi model di meta-nya. Bukti di manifest menunjukkan hanya ada satu snapshot per model, diunduh sebelum run pertama.
 - **Index:** `idx-3d52945a48`.
 - **Perintah run:** `src/jalankan_b0_b1.py`, `src/jalankan_b2_b3.py`, `src/b4.py`, `src/b6.py` (`--himpunan`, `--run`, `--adapter`), lalu `src/evaluasi.py`, `src/evaluasi_retrieval.py`, `src/ablasi.py`, `src/ablasi_chunking.py`, `src/ablasi_tbp.py`, `src/redteam.py`, `src/fairness_audit.py`, dan `src/analisis_error.py`.
-- **Adapter LoRA** (82 MB) tidak ada di git. **[ISI: tautan GitHub Release]**
+- **Adapter LoRA dan index** tidak ada di git. Keduanya dibagikan lewat GitHub Release `model-v3` (https://github.com/Berlianaa27/Project-IR-CekJabatan/releases/tag/model-v3): `cekjabat_b5_lora_v3.zip` (SHA-256 safetensors `fcc75959…6e46`, sama dengan metadata run `b5v3_*`) dan `cekjabat_index_idx-3d52945a48.zip`. Cara ekstrak ada di `docs/api.md`.
 
 ## 11. Kontribusi anggota **[ISI]**
 

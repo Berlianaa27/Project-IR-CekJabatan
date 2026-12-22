@@ -16,6 +16,28 @@ Jalankan dari root proyek, di mesin yang punya GPU, adapter `checkpoints/b5_lora
 .venv/bin/python src/api.py                 # http://127.0.0.1:8000
 ```
 
+### Mengunduh adapter dan index (tidak ada di git)
+
+Adapter LoRA dan index terlalu besar untuk git. Keduanya dibagikan lewat GitHub Release `model-v3`: https://github.com/Berlianaa27/Project-IR-CekJabatan/releases/tag/model-v3
+
+| File | Isi | Ukuran |
+|---|---|---|
+| `cekjabat_b5_lora_v3.zip` | `checkpoints/b5_lora_v3/` (adapter QLoRA B5 v3 + model card) | 70 MB |
+| `cekjabat_index_idx-3d52945a48.zip` | `index/idx-3d52945a48/` (chunk + embedding e5, 1.844 chunk) | 6 MB |
+| `SHA256SUMS.txt` | Hash kedua zip | – |
+
+Ekstrak keduanya di root proyek:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+unzip cekjabat_b5_lora_v3.zip
+unzip cekjabat_index_idx-3d52945a48.zip
+sha256sum checkpoints/b5_lora_v3/adapter_model.safetensors
+# harus: fcc75959aab6fc51843ed56483e74a9132f8075baa1a3f427f23c83cb8c44e46
+```
+
+Base model `Qwen/Qwen2.5-1.5B-Instruct`, embedding e5, dan reranker otomatis diunduh dari Hugging Face saat pertama kali dijalankan.
+
 - Pemuatan model butuh ±1 menit. Server siap setelah log menampilkan `Model siap` dan `Application startup complete`.
 - Dokumentasi interaktif tersedia di `http://127.0.0.1:8000/docs` (Swagger UI). Di sana tiap endpoint bisa dicoba langsung.
 - Kebutuhan GPU: VRAM ±6 GB.
