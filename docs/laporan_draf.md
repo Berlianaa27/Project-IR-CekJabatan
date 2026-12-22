@@ -535,7 +535,7 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
 
 ## 6. Demo dan API
 
-- **Backend:** `src/api.py` (FastAPI) menjalankan konfigurasi B6 + mitigasi.
+- **Backend:** `src/api.py` (FastAPI) menjalankan konfigurasi B6 + mitigasi. B0–B3 juga bisa dipilih untuk perbandingan (`src/sistem_prompt.py`, prompt dan seed sama dengan run evaluasi), tanpa fallback dan tanpa mitigasi.
   - **Log dan trace:** setiap permintaan dicatat sebagai satu baris JSONL di `runs/api_log/`. Isinya id permintaan, waktu, klaim dengan PII disamarkan, konfigurasi dan fallback, verdict, latensi, versi (commit, revisi model, adapter, index), dan jejak lengkap (urai, chunk per putaran, periode, langkah agen). Trace bisa dibaca ulang lewat `GET /log/{id_permintaan}`; id-nya juga dikirim di header `X-Request-ID`.
   - `POST /periksa` menghasilkan vonis, alasan, bukti dengan tautan revisi Wikipedia yang tepat (`oldid`), daftar masa jabatan untuk timeline, dan langkah agen.
   - Fallback berurutan: b6_mitigasi → b6 → b5 → b4 → NEE dengan alasan galat.

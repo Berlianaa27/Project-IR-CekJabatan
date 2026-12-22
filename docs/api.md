@@ -94,7 +94,7 @@ Akibatnya untuk UI:
 |---|---|---|---|
 | `klaim` | string, 3–500 karakter | ya | Kalimat klaim jabatan dalam bahasa Indonesia. |
 | `as_of` | string `YYYY-MM-DD` | ya | Tanggal acuan: "apakah klaim ini benar **pada tanggal ini**?" |
-| `konfigurasi` | `"b6_mitigasi"` \| `"b6"` \| `"b5"` \| `"b4"` | tidak | Default `b6_mitigasi`. Untuk UI publik, jangan diubah. Pilihan lain hanya untuk perbandingan atau debug. |
+| `konfigurasi` | `"b6_mitigasi"` \| `"b6"` \| `"b5"` \| `"b4"` \| `"b3"` \| `"b2"` \| `"b1"` \| `"b0"` | tidak | Default `b6_mitigasi`. Untuk UI publik, jangan diubah. Pilihan lain hanya untuk perbandingan atau debug. `b0`–`b3` (baseline, `src/sistem_prompt.py`) tidak punya fallback dan tidak memakai mitigasi red-team. |
 | `sertakan_jejak` | boolean | tidak | Default `false`. Nilai `true` menyertakan jejak mentah lengkap. Ukurannya besar, jadi hanya untuk panel debug. |
 
 ### Response 200
