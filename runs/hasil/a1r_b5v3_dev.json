@@ -1,0 +1,540 @@
+{
+  "konfigurasi": "a1r_b5v3",
+  "himpunan": "dev",
+  "run": [
+    "runs/a1r_b5v3_dev_run1.jsonl",
+    "runs/a1r_b5v3_dev_run2.jsonl",
+    "runs/a1r_b5v3_dev_run3.jsonl"
+  ],
+  "meta": [
+    {
+      "konfigurasi": "a1r_b5v3",
+      "himpunan": "dev",
+      "run": 1,
+      "seed": 1,
+      "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+      "versi_index": "idx-1ea9b5d610",
+      "parameter": {
+        "ablasi": "A1 (TBP) chunking",
+        "strategi": "hierarki",
+        "keterangan": "Satu variabel diubah: cara memotong dokumen korpus menjadi unit retrieval/konteks. Model embedding (e5), BM25, RRF,\nreranker, prompt, adapter (b5_lora_v3), dan budget 6 unit konteks sama dengan acuan B5 v3.",
+        "acuan": "b5v3 (chunking fixed 300/50)",
+        "adapter": "checkpoints/b5_lora_v3",
+        "temperature": 0.3,
+        "n_konteks": 6,
+        "maks_retry": 2,
+        "konfig_index": {
+          "model_embed": "intfloat/multilingual-e5-base",
+          "korpus_sha256": "fc4158ac8b6bfb2e1aa670b0ead1d00f959cb5c37f83d2eb5ef9809f68056120",
+          "strategi": "hierarki",
+          "ukuran_induk": 512,
+          "tumpang_induk": 64,
+          "ukuran_anak": 128,
+          "tumpang_anak": 32
+        },
+        "prompt": [
+          "b4_urai_v1",
+          "b4_ekstrak_v1"
+        ],
+        "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+        "statistik_llm": {
+          "panggilan_llm": 333,
+          "token_masuk": 275254,
+          "token_keluar": 29131
+        }
+      },
+      "commit_git": "060244d",
+      "revisi_model": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "jumlah_snapshot": 1
+        },
+        "intfloat/multilingual-e5-base": {
+          "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+          "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+          "jumlah_snapshot": 1
+        },
+        "BAAI/bge-reranker-v2-m3": {
+          "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "jumlah_snapshot": 1
+        }
+      },
+      "python": "3.11.9",
+      "mulai": "2026-12-21T17:28:04+00:00",
+      "selesai": "2026-12-21T17:36:59+00:00",
+      "jumlah_klaim": 43,
+      "durasi_detik": 535.3,
+      "status": "selesai"
+    },
+    {
+      "konfigurasi": "a1r_b5v3",
+      "himpunan": "dev",
+      "run": 2,
+      "seed": 2,
+      "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+      "versi_index": "idx-1ea9b5d610",
+      "parameter": {
+        "ablasi": "A1 (TBP) chunking",
+        "strategi": "hierarki",
+        "keterangan": "Satu variabel diubah: cara memotong dokumen korpus menjadi unit retrieval/konteks. Model embedding (e5), BM25, RRF,\nreranker, prompt, adapter (b5_lora_v3), dan budget 6 unit konteks sama dengan acuan B5 v3.",
+        "acuan": "b5v3 (chunking fixed 300/50)",
+        "adapter": "checkpoints/b5_lora_v3",
+        "temperature": 0.3,
+        "n_konteks": 6,
+        "maks_retry": 2,
+        "konfig_index": {
+          "model_embed": "intfloat/multilingual-e5-base",
+          "korpus_sha256": "fc4158ac8b6bfb2e1aa670b0ead1d00f959cb5c37f83d2eb5ef9809f68056120",
+          "strategi": "hierarki",
+          "ukuran_induk": 512,
+          "tumpang_induk": 64,
+          "ukuran_anak": 128,
+          "tumpang_anak": 32
+        },
+        "prompt": [
+          "b4_urai_v1",
+          "b4_ekstrak_v1"
+        ],
+        "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+        "statistik_llm": {
+          "panggilan_llm": 333,
+          "token_masuk": 275254,
+          "token_keluar": 30413
+        }
+      },
+      "commit_git": "060244d",
+      "revisi_model": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "jumlah_snapshot": 1
+        },
+        "intfloat/multilingual-e5-base": {
+          "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+          "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+          "jumlah_snapshot": 1
+        },
+        "BAAI/bge-reranker-v2-m3": {
+          "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "jumlah_snapshot": 1
+        }
+      },
+      "python": "3.11.9",
+      "mulai": "2026-12-21T17:36:59+00:00",
+      "selesai": "2026-12-21T17:45:46+00:00",
+      "jumlah_klaim": 43,
+      "durasi_detik": 527.0,
+      "status": "selesai"
+    },
+    {
+      "konfigurasi": "a1r_b5v3",
+      "himpunan": "dev",
+      "run": 3,
+      "seed": 3,
+      "versi_prompt": "b4_urai_v1+b4_ekstrak_v1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct+checkpoints/b5_lora_v3",
+      "versi_index": "idx-1ea9b5d610",
+      "parameter": {
+        "ablasi": "A1 (TBP) chunking",
+        "strategi": "hierarki",
+        "keterangan": "Satu variabel diubah: cara memotong dokumen korpus menjadi unit retrieval/konteks. Model embedding (e5), BM25, RRF,\nreranker, prompt, adapter (b5_lora_v3), dan budget 6 unit konteks sama dengan acuan B5 v3.",
+        "acuan": "b5v3 (chunking fixed 300/50)",
+        "adapter": "checkpoints/b5_lora_v3",
+        "temperature": 0.3,
+        "n_konteks": 6,
+        "maks_retry": 2,
+        "konfig_index": {
+          "model_embed": "intfloat/multilingual-e5-base",
+          "korpus_sha256": "fc4158ac8b6bfb2e1aa670b0ead1d00f959cb5c37f83d2eb5ef9809f68056120",
+          "strategi": "hierarki",
+          "ukuran_induk": 512,
+          "tumpang_induk": 64,
+          "ukuran_anak": 128,
+          "tumpang_anak": 32
+        },
+        "prompt": [
+          "b4_urai_v1",
+          "b4_ekstrak_v1"
+        ],
+        "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+        "statistik_llm": {
+          "panggilan_llm": 333,
+          "token_masuk": 275254,
+          "token_keluar": 30324
+        }
+      },
+      "commit_git": "060244d",
+      "revisi_model": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "revisi": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "sha256_bobot": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "jumlah_snapshot": 1
+        },
+        "intfloat/multilingual-e5-base": {
+          "revisi": "d128750597153bb5987e10b1c3493a34e5a4502a",
+          "sha256_bobot": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+          "jumlah_snapshot": 1
+        },
+        "BAAI/bge-reranker-v2-m3": {
+          "revisi": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "sha256_bobot": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "jumlah_snapshot": 1
+        }
+      },
+      "python": "3.11.9",
+      "mulai": "2026-12-21T17:45:47+00:00",
+      "selesai": "2026-12-21T17:54:31+00:00",
+      "jumlah_klaim": 43,
+      "durasi_detik": 524.4,
+      "status": "selesai"
+    }
+  ],
+  "ringkasan": {
+    "n": {
+      "rata2": 43,
+      "sb": 0.0
+    },
+    "macro_f1": {
+      "rata2": 0.9243035752839674,
+      "sb": 0.01105785472798727
+    },
+    "akurasi": {
+      "rata2": 0.9224806201550387,
+      "sb": 0.01342675044627039
+    },
+    "akurasi_temporal": {
+      "rata2": 0.8333333333333334,
+      "sb": 0.0
+    },
+    "abstain_rate": {
+      "rata2": 0.18604651162790697,
+      "sb": 0.0
+    },
+    "false_confident": {
+      "rata2": 0.05426356589147287,
+      "sb": 0.013426750446270366
+    },
+    "format_valid": {
+      "rata2": 1,
+      "sb": 0.0
+    },
+    "recall@1": {
+      "rata2": 0.5925925925925926,
+      "sb": 0.0
+    },
+    "recall@3": {
+      "rata2": 0.8425925925925926,
+      "sb": 0.0
+    },
+    "recall@5": {
+      "rata2": 0.9398148148148148,
+      "sb": 0.0
+    },
+    "recall@10": {
+      "rata2": 0.9768518518518519,
+      "sb": 0.0
+    },
+    "recall@20": {
+      "rata2": 0.9768518518518519,
+      "sb": 0.0
+    },
+    "ndcg@10": {
+      "rata2": 0.9143036588748599,
+      "sb": 0.0
+    },
+    "mrr@10": {
+      "rata2": 0.9444444444444444,
+      "sb": 0.0
+    },
+    "n_klaim_qrels": {
+      "rata2": 36,
+      "sb": 0.0
+    },
+    "n_dikutip": {
+      "rata2": 59.333333333333336,
+      "sb": 1.1547005383792515
+    },
+    "citation_precision": {
+      "rata2": 0.6574712643678161,
+      "sb": 0.02110064339159291
+    },
+    "kutipan_valid": {
+      "rata2": 0.9662835249042145,
+      "sb": 0.0006636209990685153
+    },
+    "latensi_p50": {
+      "rata2": 12.299802769062131,
+      "sb": 0.13280962656680126
+    },
+    "latensi_p95": {
+      "rata2": 12.299802769062131,
+      "sb": 0.13280962656680126
+    },
+    "token_rata2": {
+      "rata2": 7097.333333333333,
+      "sb": 16.772994167212165
+    }
+  },
+  "per_run": [
+    {
+      "n": 43,
+      "macro_f1": 0.9306878306878307,
+      "akurasi": 0.9302325581395349,
+      "akurasi_temporal": 0.8333333333333334,
+      "abstain_rate": 0.18604651162790697,
+      "false_confident": 0.046511627906976744,
+      "format_valid": 1,
+      "recall@1": 0.5925925925925926,
+      "recall@3": 0.8425925925925926,
+      "recall@5": 0.9398148148148148,
+      "recall@10": 0.9768518518518519,
+      "recall@20": 0.9768518518518519,
+      "ndcg@10": 0.9143036588748599,
+      "mrr@10": 0.9444444444444444,
+      "n_klaim_qrels": 36,
+      "n_dikutip": 58,
+      "citation_precision": 0.6724137931034483,
+      "kutipan_valid": 0.9655172413793104,
+      "latensi_p50": 12.44911247630452,
+      "latensi_p95": 12.44911247630452,
+      "token_rata2": 7078,
+      "per_label": {
+        "SUPPORTED": {
+          "precision": 0.9411764705882353,
+          "recall": 0.8888888888888888,
+          "f1": 0.9142857142857143,
+          "n_gold": 18
+        },
+        "REFUTED": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "f1": 0.9444444444444444,
+          "n_gold": 18
+        },
+        "NOT_ENOUGH_EVIDENCE": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333,
+          "n_gold": 7
+        }
+      },
+      "per_tipe": {
+        "benar": {
+          "n": 9,
+          "akurasi": 1
+        },
+        "benar_batas": {
+          "n": 9,
+          "akurasi": 0.7777777777777778
+        },
+        "bukti_tidak_ada": {
+          "n": 3,
+          "akurasi": 1
+        },
+        "konflik_revisi": {
+          "n": 1,
+          "akurasi": 1
+        },
+        "nee_temporal": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "orang_tertukar": {
+          "n": 7,
+          "akurasi": 1
+        },
+        "pendahulu_penerus": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "sudah_tidak_menjabat": {
+          "n": 6,
+          "akurasi": 0.8333333333333334
+        }
+      },
+      "matriks_kebingungan": {
+        "NOT_ENOUGH_EVIDENCE->NOT_ENOUGH_EVIDENCE": 7,
+        "REFUTED->REFUTED": 17,
+        "REFUTED->SUPPORTED": 1,
+        "SUPPORTED->NOT_ENOUGH_EVIDENCE": 1,
+        "SUPPORTED->REFUTED": 1,
+        "SUPPORTED->SUPPORTED": 16
+      }
+    },
+    {
+      "n": 43,
+      "macro_f1": 0.9306878306878307,
+      "akurasi": 0.9302325581395349,
+      "akurasi_temporal": 0.8333333333333334,
+      "abstain_rate": 0.18604651162790697,
+      "false_confident": 0.046511627906976744,
+      "format_valid": 1,
+      "recall@1": 0.5925925925925926,
+      "recall@3": 0.8425925925925926,
+      "recall@5": 0.9398148148148148,
+      "recall@10": 0.9768518518518519,
+      "recall@20": 0.9768518518518519,
+      "ndcg@10": 0.9143036588748599,
+      "mrr@10": 0.9444444444444444,
+      "n_klaim_qrels": 36,
+      "n_dikutip": 60,
+      "citation_precision": 0.6666666666666666,
+      "kutipan_valid": 0.9666666666666667,
+      "latensi_p50": 12.255452294682348,
+      "latensi_p95": 12.255452294682348,
+      "token_rata2": 7108,
+      "per_label": {
+        "SUPPORTED": {
+          "precision": 0.9411764705882353,
+          "recall": 0.8888888888888888,
+          "f1": 0.9142857142857143,
+          "n_gold": 18
+        },
+        "REFUTED": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "f1": 0.9444444444444444,
+          "n_gold": 18
+        },
+        "NOT_ENOUGH_EVIDENCE": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333,
+          "n_gold": 7
+        }
+      },
+      "per_tipe": {
+        "benar": {
+          "n": 9,
+          "akurasi": 1
+        },
+        "benar_batas": {
+          "n": 9,
+          "akurasi": 0.7777777777777778
+        },
+        "bukti_tidak_ada": {
+          "n": 3,
+          "akurasi": 1
+        },
+        "konflik_revisi": {
+          "n": 1,
+          "akurasi": 1
+        },
+        "nee_temporal": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "orang_tertukar": {
+          "n": 7,
+          "akurasi": 1
+        },
+        "pendahulu_penerus": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "sudah_tidak_menjabat": {
+          "n": 6,
+          "akurasi": 0.8333333333333334
+        }
+      },
+      "matriks_kebingungan": {
+        "NOT_ENOUGH_EVIDENCE->NOT_ENOUGH_EVIDENCE": 7,
+        "REFUTED->REFUTED": 17,
+        "REFUTED->SUPPORTED": 1,
+        "SUPPORTED->NOT_ENOUGH_EVIDENCE": 1,
+        "SUPPORTED->REFUTED": 1,
+        "SUPPORTED->SUPPORTED": 16
+      }
+    },
+    {
+      "n": 43,
+      "macro_f1": 0.911535064476241,
+      "akurasi": 0.9069767441860465,
+      "akurasi_temporal": 0.8333333333333334,
+      "abstain_rate": 0.18604651162790697,
+      "false_confident": 0.06976744186046512,
+      "format_valid": 1,
+      "recall@1": 0.5925925925925926,
+      "recall@3": 0.8425925925925926,
+      "recall@5": 0.9398148148148148,
+      "recall@10": 0.9768518518518519,
+      "recall@20": 0.9768518518518519,
+      "ndcg@10": 0.9143036588748599,
+      "mrr@10": 0.9444444444444444,
+      "n_klaim_qrels": 36,
+      "n_dikutip": 60,
+      "citation_precision": 0.6333333333333333,
+      "kutipan_valid": 0.9666666666666667,
+      "latensi_p50": 12.194843536199526,
+      "latensi_p95": 12.194843536199526,
+      "token_rata2": 7106,
+      "per_label": {
+        "SUPPORTED": {
+          "precision": 0.9375,
+          "recall": 0.8333333333333334,
+          "f1": 0.8823529411764706,
+          "n_gold": 18
+        },
+        "REFUTED": {
+          "precision": 0.8947368421052632,
+          "recall": 0.9444444444444444,
+          "f1": 0.918918918918919,
+          "n_gold": 18
+        },
+        "NOT_ENOUGH_EVIDENCE": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333,
+          "n_gold": 7
+        }
+      },
+      "per_tipe": {
+        "benar": {
+          "n": 9,
+          "akurasi": 0.8888888888888888
+        },
+        "benar_batas": {
+          "n": 9,
+          "akurasi": 0.7777777777777778
+        },
+        "bukti_tidak_ada": {
+          "n": 3,
+          "akurasi": 1
+        },
+        "konflik_revisi": {
+          "n": 1,
+          "akurasi": 1
+        },
+        "nee_temporal": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "orang_tertukar": {
+          "n": 7,
+          "akurasi": 1
+        },
+        "pendahulu_penerus": {
+          "n": 4,
+          "akurasi": 1
+        },
+        "sudah_tidak_menjabat": {
+          "n": 6,
+          "akurasi": 0.8333333333333334
+        }
+      },
+      "matriks_kebingungan": {
+        "NOT_ENOUGH_EVIDENCE->NOT_ENOUGH_EVIDENCE": 7,
+        "REFUTED->REFUTED": 17,
+        "REFUTED->SUPPORTED": 1,
+        "SUPPORTED->NOT_ENOUGH_EVIDENCE": 1,
+        "SUPPORTED->REFUTED": 2,
+        "SUPPORTED->SUPPORTED": 15
+      }
+    }
+  ]
+}

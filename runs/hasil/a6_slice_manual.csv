@@ -1,4 +1,7 @@
 konfigurasi,slice,n_run,n_klaim,akurasi,macro_f1
+a6t_b5v3,manual_bebas,3,13,0.769,0.767
+a6t_b5v3,manual_konflik,3,12,0.167,0.154
+a6t_b5v3,manual_multihop,3,13,0.231,0.212
 b0,manual_bebas,3,13,0.256,0.152
 b0,manual_konflik,3,12,0.833,0.455
 b0,manual_multihop,3,13,0.308,0.157
@@ -11,6 +14,9 @@ b2,manual_multihop,3,13,0.333,0.283
 b3,manual_bebas,3,13,0.256,0.173
 b3,manual_konflik,3,12,0.528,0.458
 b3,manual_multihop,3,13,0.256,0.176
+b3v2,manual_bebas,3,13,0.282,0.194
+b3v2,manual_konflik,3,12,0.5,0.445
+b3v2,manual_multihop,3,13,0.256,0.181
 b4,manual_bebas,3,13,0.513,0.509
 b4,manual_konflik,3,12,0.5,0.555
 b4,manual_multihop,3,13,0.436,0.434

@@ -1,0 +1,104 @@
+{
+  "fixed": {
+    "versi_index": "idx-3d52945a48",
+    "n_chunk": 1844,
+    "n_unit_konteks": 1844,
+    "token_rata2_chunk": 275.9,
+    "embedding_mb": 5.4,
+    "recall@5": 0.874,
+    "recall@10": 0.945,
+    "ndcg@10": 0.859,
+    "mrr@10": 0.916,
+    "passage_recall@5": 0.821,
+    "passage_recall@10": 0.853,
+    "ms_per_kueri": 1206.8,
+    "macro_f1_dev": [
+      0.943,
+      0.011
+    ],
+    "token_konteks": [
+      8335,
+      164
+    ],
+    "latensi_p95": 14.01,
+    "rationale_support_dev": [
+      0.79,
+      0.033
+    ],
+    "dev_retrieval": {
+      "recall@5": 0.94,
+      "recall@10": 0.977,
+      "ndcg@10": 0.921,
+      "mrr@10": 0.958,
+      "ms_per_kueri": 1678.8
+    }
+  },
+  "heading": {
+    "versi_index": "idx-a8ea6bacde",
+    "n_chunk": 2697,
+    "n_unit_konteks": 2697,
+    "token_rata2_chunk": 164.4,
+    "embedding_mb": 7.9,
+    "recall@5": 0.889,
+    "recall@10": 0.945,
+    "ndcg@10": 0.875,
+    "mrr@10": 0.934,
+    "passage_recall@5": 0.826,
+    "passage_recall@10": 0.842,
+    "ms_per_kueri": 935.3,
+    "macro_f1_dev": [
+      0.92,
+      0.0
+    ],
+    "token_konteks": [
+      6582,
+      63
+    ],
+    "latensi_p95": 13.33,
+    "rationale_support_dev": [
+      0.863,
+      0.017
+    ],
+    "dev_retrieval": {
+      "recall@5": 0.968,
+      "recall@10": 0.986,
+      "ndcg@10": 0.92,
+      "mrr@10": 0.944,
+      "ms_per_kueri": 994.7
+    }
+  },
+  "hierarki": {
+    "versi_index": "idx-1ea9b5d610",
+    "n_chunk": 5221,
+    "n_unit_konteks": 2671,
+    "token_rata2_chunk": 158.3,
+    "embedding_mb": 15.3,
+    "recall@5": 0.871,
+    "recall@10": 0.944,
+    "ndcg@10": 0.874,
+    "mrr@10": 0.94,
+    "passage_recall@5": 0.826,
+    "passage_recall@10": 0.847,
+    "ms_per_kueri": 527.0,
+    "macro_f1_dev": [
+      0.924,
+      0.011
+    ],
+    "token_konteks": [
+      7097,
+      17
+    ],
+    "latensi_p95": 12.3,
+    "rationale_support_dev": [
+      0.876,
+      0.016
+    ],
+    "dev_retrieval": {
+      "recall@5": 0.94,
+      "recall@10": 0.977,
+      "ndcg@10": 0.914,
+      "mrr@10": 0.944,
+      "ms_per_kueri": 614.5
+    }
+  }
+}

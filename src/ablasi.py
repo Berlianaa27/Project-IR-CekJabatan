@@ -10,11 +10,25 @@ disentuh). Acuan = B5 v3 (pipeline B4 + adapter b5_lora_v3), konfigurasi terbaik
   A6 analisis per slice klaim manual      (bebas / multi-hop / konflik) untuk B0-B6 - tanpa run baru
   A7 budget konteks: konteks awal 3 chunk (acuan: 6 chunk; ADR-002: batas konteks/budget token untuk model 1.5B)
 
+Penyelarasan dengan dokumen tugas TBP (bagian 4.1), dibuat sesudah run A1-A7 di atas:
+  TBP A1 chunking fixed vs heading-aware vs hierarchical -> A1H (heading-aware), A1R (hierarchical) di ablasi_chunking.py
+  TBP A2 dense vs BM25 vs hybrid vs hybrid+rerank        -> evaluasi_retrieval.py (qrels identik) + run A1 (dense) dan
+                                                            A2 (hybrid tanpa reranker) di atas sebagai dampak end-to-end
+  TBP A3 tanpa vs dengan verifier                        -> A3 di atas (+ metrik unsupported claims / false refusal)
+  TBP A4 tanpa vs dengan adapter pada parent B4          -> perbandingan run B4 vs B5 v3 (tanpa run baru)
+  TBP A5 B6 tanpa vs dengan tool calling                 -> perbandingan run B5 v3 vs B6 (tanpa run baru)
+  TBP A6 retrieval tetap vs adaptif per slice            -> A6T (tetap = tanpa retry, sama dengan A4 lama) di dev,
+                                                            test, dan manual; acuan = B5 v3 (adaptif, retry <= 2x)
+  TBP A7 dua level budget konteks                        -> A7 di atas
+  A5 lama (tanpa pemotongan penerus) dilaporkan sebagai ablation tambahan.
+  Rekap sesuai TBP: ablasi_tbp.py.
+
 Variabel diubah lewat subkelas/penggantian fungsi modul b4 di proses ablation saja; src/b4.py tidak diedit.
 
 Menjalankan:
     .venv/bin/python src/ablasi.py --ablasi A1 A2 A3 A4 A5 A7 --run 1 2 3
     .venv/bin/python src/ablasi.py --ablasi A6
+    .venv/bin/python src/ablasi.py --ablasi A6T --himpunan test --run 1 2 3
 """
 import argparse
 import json
@@ -35,6 +49,7 @@ KETERANGAN = {
     "A4": "tanpa retry (MAKS_RETRY=0)",
     "A5": "tanpa pemotongan masa jabatan oleh penerus (pasal 5.1 dimatikan)",
     "A7": "budget konteks: konteks awal 3 chunk (N_KONTEKS=3)",
+    "A6T": "kebijakan retrieval tetap (tanpa retry, MAKS_RETRY=0) vs adaptif (acuan, retry <= 2x)",
 }
 
 
@@ -61,7 +76,7 @@ def buat_sistem(ablasi, llm, retr):
         return B4Ablasi(llm, retr)
     if ablasi == "A3":
         modul_b4.tanggal_tertulis = lambda iso, teks_chunk: iso if urai_tanggal(iso) else None
-    elif ablasi == "A4":
+    elif ablasi in ("A4", "A6T"):
         modul_b4.MAKS_RETRY = 0
     elif ablasi == "A5":
         modul_b4.rentang = rentang_tanpa_penerus
@@ -108,7 +123,7 @@ def a6():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--ablasi", nargs="+", required=True, choices=["A1", "A2", "A3", "A4", "A5", "A6", "A7"])
+    ap.add_argument("--ablasi", nargs="+", required=True, choices=["A1", "A2", "A3", "A4", "A5", "A6", "A6T", "A7"])
     ap.add_argument("--run", nargs="+", type=int, default=[1, 2, 3])
     ap.add_argument("--himpunan", default="dev")
     ap.add_argument("--adapter", default=ADAPTER)

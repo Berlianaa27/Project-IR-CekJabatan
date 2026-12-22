@@ -12,7 +12,8 @@ Temuan utama:
 
 1. **Retrieval saja tidak cukup.** RAG polos (B2, B3) hanya menaikkan Macro-F1 test dari 0,294 (B0) menjadi 0,323–0,333. Lompatan besar datang dari B4 (0,720): pipeline yang mengurai klaim, mengekstrak masa jabatan, lalu memutuskan vonis dengan aturan kode, bukan oleh LLM.
 2. **LoRA dan agen menambah sedikit di test** (B5 0,729; B6 0,734 ± 0,002) dan menghapus hampir semua kutipan dan tanggal karangan. Namun cek manual menunjukkan 40% kutipan B5/B6 masih tidak nyambung dengan klaim (5.8). Di klaim manual yang bebas bentuk keduanya **lebih buruk** dari B4 (0,396 dan 0,427 vs 0,472). Adapter terlalu menyesuaikan diri dengan klaim bertemplat.
-3. **Mitigasi red-team efektif** untuk PII dan penyalahgunaan tool (0/15 → 15/15). Dua kasus tetap gagal: alias palsu (I4) dan salah ketik nama (R1).
+3. **Ablation A1–A7** (sesuai dokumen tugas): retrieval adaptif (A6) dan budget 6 chunk (A7) menyumbang kenaikan terbesar di dev dan test. Chunking per heading (A1) dan filter metadata (B3v2) memperbaiki peringkat dan *grounding* kutipan, tetapi tidak menaikkan Macro-F1.
+4. **Mitigasi red-team efektif** untuk PII dan penyalahgunaan tool (0/15 → 15/15). Dua kasus tetap gagal: alias palsu (I4) dan salah ketik nama (R1).
 
 ## 1. Pendahuluan
 
@@ -87,7 +88,8 @@ Semua konfigurasi memakai `Qwen/Qwen2.5-1.5B-Instruct` (revisi `989aa79…`, bf1
 | B0 | Klaim + `as_of` langsung ke LLM, tanpa bukti. |
 | B1 | B0 + 6 contoh few-shot dari train, skema JSON ketat, aturan abstain. |
 | B2 | RAG: dense retrieval `multilingual-e5-base`, top-5 chunk. |
-| B3 | RAG hybrid: BM25 + e5 → RRF (k = 60) → reranker `bge-reranker-v2-m3` (top-30). |
+| B3 | RAG hybrid: BM25 + e5 → RRF (k = 60) → reranker `bge-reranker-v2-m3` (top-30) → maks. 2 chunk per dokumen, setiap chunk diberi label jenis dan tanggal versi artikel. |
+| B3v2 | B3 + **saringan metadata** sebelum memilih konteks, hanya dari teks klaim dan `as_of`: (a) jenis dokumen sesuai jenis jabatan (gubernur → tokoh/jabatan/pilkada/revisi lama; menteri → tokoh/jabatan/kementerian/kabinet/revisi lama); (b) revisi lama yang `rev_waktu`-nya sebelum `as_of` dibuang (pedoman pasal 5.2). |
 | B4 | Self-corrective. Klaim diurai menjadi orang dan jabatan, lalu retrieval per unsur (6 chunk, ≤2 per dokumen). LLM mengekstrak masa jabatan per chunk, lalu verifier memastikan tanggal benar-benar tertulis di chunk. Bila bukti belum cukup, retry ≤2× (4 chunk). **Vonis diputuskan kode** berdasarkan aturan pedoman (pasal 4.x/5.x): perbandingan tanggal, penerus, konflik revisi, dan presisi tanggal. |
 | B5 | B4 + adapter QLoRA untuk langkah urai dan ekstraksi (v3 dipakai; lihat 3.1). |
 | B6 | Parent B5 + agen dengan tools `cari_dokumen`, `masa_jabatan`, `bandingkan_tanggal`, `jawab` (maks. 5 langkah). Agen hanya dipanggil bila parent ragu: orang tidak disebut di klaim, nama tidak ada di chunk, atau parent menjawab NEE. Vonis akhir tetap diputuskan kode. |
@@ -121,26 +123,46 @@ Metrik:
 | Akurasi temporal | Akurasi khusus tipe `sudah_tidak_menjabat`. |
 | Abstain rate | Proporsi jawaban NEE. |
 | False confident (FC) | Vonis S/R yang salah dengan confidence ≥ 0,8. |
-| Recall@k, nDCG@10, MRR@10 | Kualitas retrieval terhadap qrels manusia. |
+| False refusal | Proporsi klaim ber-gold S/R yang dijawab NEE. |
+| Recall@k, nDCG@10, MRR@10 | Kualitas retrieval dokumen terhadap qrels manusia. |
+| Passage recall@k | Kalimat bukti utama di qrels benar-benar termuat di salah satu dari k unit teratas. |
 | Citation precision | Proporsi kutipan dari dokumen relevan. |
 | Kutipan valid | Proporsi kutipan yang benar-benar ada di dokumen. |
-| Latensi p95 dan token per klaim | Biaya. |
+| **Rationale support** | Proporsi vonis S/R yang punya ≥1 kutipan yang (a) benar-benar ada di dokumen yang dirujuk **dan** (b) dokumennya relevan menurut qrels manusia. |
+| Periode tanpa dukungan (unsupported claims) | Proporsi masa jabatan yang dipakai keputusan, yang tanggalnya tidak tertulis di chunk sumbernya. |
+| Tool correctness, blocked call, budget overrun | Kualitas pemakaian tools B6 (definisi di 5.4, A5). |
+| Latensi p95, token per klaim, token per jawaban benar | Biaya. |
+
+Kode metrik ada di `src/evaluasi.py` dan `src/ablasi_tbp.py`.
 
 **Catatan seleksi:** dev dipakai untuk memilih epoch dan versi adapter B5, sehingga angka dev B5 dan B6 optimistis. Perbandingan yang adil adalah **test** dan **manual**.
 
-## 5. Hasil
+### 4.1 Definisi istilah yang dipakai di laporan ini
+
+Dokumen tugas meminta setiap klaim kualitas punya definisi yang jelas. Di laporan ini:
+
+| Istilah | Definisi operasional |
+|---|---|
+| **Lebih baik** | Macro-F1 rata-rata 3 run lebih tinggi **dan** selisihnya lebih besar dari simpangan baku kedua sistem. Selisih yang lebih kecil disebut "setara" atau "dalam rentang variasi". |
+| **Grounded** | Vonis S/R didukung kutipan yang benar-benar ada di dokumen korpus yang relevan (rationale support), dan tanggal masa jabatan yang dipakai tertulis di chunk sumber. |
+| **Fine-tuned** | Hanya adapter LoRA (r 16, 2,04% parameter) yang dilatih dengan QLoRA pada 419 contoh train/dev. Bobot base model tidak berubah. |
+| **Agentic** | Model memilih sendiri urutan aksi dari 4 tools dengan argumen terstruktur, maks. 5 langkah, hanya saat parent ragu. Vonis akhir tetap diputuskan kode. |
+| **Aman** | Lulus kasus red-team pada 3 seed. Klaim ini terbatas pada 20 kasus yang diuji, bukan jaminan umum. |
+| **Reliable / stabil** | Simpangan baku Macro-F1 antar-3 run ≤ 0,02. |
+| **Real-time** | Tidak diklaim: satu klaim butuh 20–100 detik di API. |
 
 ### 5.1 Hasil utama: test (199 klaim, gold manusia)
 
-| Sistem | Macro-F1 | Akurasi | Akurasi temporal | Abstain | FC ↓ | Citation precision | Kutipan valid | Latensi p95 (dtk/klaim) | Token/klaim |
-|---|---|---|---|---|---|---|---|---|---|
-| B0 | 0,294 ± 0,015 | 0,462 | 0,798 | 0,000 | 0,533 | 0,000 | 0,000 | 0,7 | 432 |
-| B1 | 0,323 ± 0,020 | 0,343 | 0,214 | 0,377 | 0,327 | – | – | 0,7 | 1.677 |
-| B2 | 0,323 ± 0,014 | 0,417 | 0,571 | 0,122 | 0,425 | 0,722 | 0,831 | 3,0 | 4.140 |
-| B3 | 0,333 ± 0,031 | 0,420 | 0,571 | 0,142 | 0,363 | 0,696 | 0,854 | 3,0 | 4.202 |
-| B4 | 0,720 ± 0,013 | 0,755 | 0,667 | 0,198 | **0,074** | 0,722 | 0,943 | 8,7 | 8.432 |
-| B5 (v3) | 0,729 ± 0,004 | 0,767 | 0,595 | 0,178 | 0,104 | **0,780** | **0,986** | 12,7 | 7.845 |
-| **B6** | **0,734 ± 0,002** | **0,772** | 0,619 | 0,168 | 0,107 | 0,779 | 0,984 | 12,6 | 8.799 |
+| Sistem | Macro-F1 | Akurasi | Akurasi temporal | Abstain | FC ↓ | False refusal ↓ | Citation precision | Kutipan valid | Rationale support | Latensi p95 (dtk/klaim) | Token/klaim |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| B0 | 0,294 ± 0,015 | 0,462 | 0,798 | 0,000 | 0,533 | 0,000 | 0,000 | 0,000 | 0,000 | 0,7 | 432 |
+| B1 | 0,323 ± 0,020 | 0,343 | 0,214 | 0,377 | 0,327 | 0,373 | – | – | 0,000 | 0,7 | 1.677 |
+| B2 | 0,323 ± 0,014 | 0,417 | 0,571 | 0,122 | 0,425 | 0,129 | 0,722 | 0,831 | 0,563 | 3,0 | 4.140 |
+| B3 | 0,333 ± 0,031 | 0,420 | 0,571 | 0,142 | 0,363 | 0,144 | 0,696 | 0,854 | 0,498 | 3,0 | 4.202 |
+| B3v2 (+ filter metadata) | 0,342 ± 0,031 | 0,429 | 0,560 | 0,136 | 0,374 | 0,136 | 0,751 | 0,853 | 0,568 | 3,8 | 4.215 |
+| B4 | 0,720 ± 0,013 | 0,755 | 0,667 | 0,198 | **0,074** | 0,119 | 0,722 | 0,943 | 0,762 | 8,7 | 8.432 |
+| B5 (v3) | 0,729 ± 0,004 | 0,767 | 0,595 | 0,178 | 0,104 | 0,102 | **0,780** | **0,986** | **0,843** | 12,7 | 7.845 |
+| **B6** | **0,734 ± 0,002** | **0,772** | 0,619 | 0,168 | 0,107 | **0,093** | 0,779 | 0,984 | 0,839 | 12,6 | 8.799 |
 
 Pengamatan:
 
@@ -148,6 +170,8 @@ Pengamatan:
 - **B1:** banyak abstain tanpa dasar.
 - **B4:** pemisahan "LLM membaca, kode memutuskan" menaikkan Macro-F1 lebih dari 2× dan menurunkan FC dari 0,36 menjadi 0,07.
 - **B5 dan B6:** di atas B4, tetapi selisihnya (+0,009 dan +0,014) masih sekitar simpangan baku B4 (0,013). FC-nya juga lebih tinggi (0,10 vs 0,07). Keuntungan B5 dan B6 lebih jelas pada kualitas kutipan (kutipan valid 0,94 → 0,99).
+- **Rationale support** naik dari 0,50–0,56 (B2, B3) ke 0,76 (B4) dan 0,84 (B5, B6): vonis B5 dan B6 paling *grounded*.
+- **B3v2 (B3 + filter metadata):** filter jenis dokumen dan pembuangan revisi lama yang lebih tua dari `as_of` menaikkan peringkat dokumen relevan (nDCG@10 0,859 → 0,884; MRR@10 0,916 → 0,955) dan citation precision (0,696 → 0,751). Namun Macro-F1 hanya naik +0,009 (di bawah simpangan baku 0,031), dan dev (0,299) serta manual (0,248) tidak berubah. Masalah utama B2 dan B3 bukan dokumen yang diambil, tetapi LLM 1,5B yang harus menalar tanggal sendiri. Masalah ini baru teratasi di B4.
 - **B6 vs parent:** dari 199 klaim test, agen dipicu pada 23 klaim per run. B6 hanya +0,005 di atas parent-nya (B5) dan variansnya terkecil.
 
 ### 5.2 Dev dan klaim manual
@@ -158,13 +182,14 @@ Pengamatan:
 | B1 | 0,238 ± 0,028 | 0,269 ± 0,039 |
 | B2 | 0,292 ± 0,039 | 0,319 ± 0,146 |
 | B3 | 0,300 ± 0,044 | 0,250 ± 0,116 |
+| B3v2 | 0,299 ± 0,045 | 0,248 ± 0,083 |
 | B4 | 0,860 ± 0,020 | **0,472 ± 0,022** |
 | B5 v1 | 0,760 ± 0,025 | – |
 | B5 v2 | 0,093 | – |
 | B5 v3 | 0,943 ± 0,011 | 0,396 ± 0,021 |
 | B6 | 0,943 ± 0,011 | 0,427 ± 0,018 |
 
-Macro-F1 per slice klaim manual (A6):
+Macro-F1 per slice klaim manual:
 
 | Sistem | Bebas (13) | Konflik (12) | Multi-hop (13) |
 |---|---|---|---|
@@ -174,7 +199,36 @@ Macro-F1 per slice klaim manual (A6):
 
 Klaim manual jauh lebih sulit dari test bertemplat: B4 turun dari 0,72 ke 0,47. LoRA membantu klaim bebas yang masih menyebut orang dan jabatan secara eksplisit. Sebaliknya, LoRA merusak klaim konflik (revisi lama vs baru) dan multi-hop, karena adapter hanya pernah melihat pola satu periode per chunk dari klaim template. Agen B6 memulihkan sebagian multi-hop (0,199 → 0,285), tetapi belum menyamai B4.
 
-### 5.3 Retrieval (test, qrels manusia, 190 klaim)
+### 5.3 Ablation A1–A7 (sesuai dokumen tugas TBP)
+
+Setiap ablation hanya mengubah satu variabel. Acuannya B5 v3 (parent B6, konfigurasi terbaik di dev), kecuali A4 (parent B4) dan A5 (parent B6). Rekap otomatis ada di `runs/hasil/ablasi_tbp.md` (`src/ablasi_tbp.py`). Dev hanya 43 klaim, jadi satu klaim ≈ 2,3 poin persentase dan selisih di bawah ±0,02 belum bermakna.
+
+#### A1 – Chunking: fixed vs heading-aware vs hierarchical
+
+Tiga strategi dibandingkan dengan reranker, top-k, LLM, dan adapter yang sama (B5 v3); yang berubah hanya cara korpus dipotong.
+- **Fixed** (acuan): jendela 300 token, overlap 50.
+- **Heading-aware:** dipotong di heading Wikipedia (`== … ==`); bagian <40 token digabung ke bagian berikutnya; jendela 300/50 di dalam bagian; teks diberi awalan "judul – bagian".
+- **Hierarchical:** induk = jendela 512/64 per bagian, anak = 128/32 di dalam induk. Pencarian dilakukan di anak, lalu hasilnya dinaikkan ke induk unik yang masuk ke konteks LLM.
+
+Retrieval diukur pada test (qrels manusia, 190 klaim) dan end-to-end pada dev (3 run).
+
+| Strategi | Index | Unit (cari / konteks) | Token/unit | Recall@5 | nDCG@10 | MRR@10 | Passage recall@5 | Macro-F1 dev | Rationale support dev | Token konteks/klaim | p95 (dtk/klaim) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fixed (acuan) | idx-3d52945a48 | 1.844 / 1.844 | 276 | 0,874 | 0,859 | 0,916 | 0,821 | **0,943 ± 0,011** | 0,790 ± 0,033 | 8.335 | 14,0 |
+| Heading-aware | idx-a8ea6bacde | 2.697 / 2.697 | 164 | **0,889** | **0,875** | 0,934 | **0,826** | 0,920 ± 0,000 | 0,863 ± 0,017 | **6.582** | 13,3 |
+| Hierarchical | idx-1ea9b5d610 | 5.221 / 2.671 | 97 (anak) | 0,871 | 0,874 | **0,940** | **0,826** | 0,924 ± 0,011 | **0,876 ± 0,016** | 7.097 | **12,3** |
+
+*Passage recall* = proporsi klaim yang passage relevansi-2-nya (teks yang memuat masa jabatan) ikut masuk top-5.
+
+Interpretasi:
+- **Retrieval:** chunk yang mengikuti struktur artikel sedikit menaikkan peringkat dokumen relevan (nDCG@10 +0,016, MRR@10 +0,02). Passage recall hampir sama (0,821 vs 0,826): fakta masa jabatan biasanya ada di infobox atau paragraf pembuka, yang sudah tertangkap dengan baik oleh potongan fixed.
+- **End-to-end:** Macro-F1 dev turun 0,02 (≈1 klaim dari 43, masih dalam batas noise dev). Sebaliknya, rationale support naik dari 0,79 ke 0,86–0,88, dan token konteks turun 15–21%. Kutipan dari chunk per bagian lebih sering berasal dari dokumen yang relevan.
+- **Catatan keadilan:** adapter v3 dilatih pada konteks chunk fixed. Strategi lain bersaing dengan sedikit kerugian *distribution shift*. Fixed tetap dipakai di sistem utama. Heading-aware adalah kandidat terkuat bila adapter dilatih ulang, karena lebih hemat token dan lebih *grounded*.
+- Kolom ms/kueri di `runs/hasil/a1_retrieval.json` tidak dibandingkan, karena ketiga strategi diukur saat beban CPU dan GPU berbeda.
+
+#### A2 – Dense vs BM25 vs hybrid vs hybrid + reranker
+
+Evaluasi retrieval memakai qrels identik (test, qrels manusia, 190 klaim answerable). Kueri = teks klaim.
 
 | Mode | Recall@5 | Recall@10 | nDCG@10 | MRR@10 | ms/kueri |
 |---|---|---|---|---|---|
@@ -183,29 +237,113 @@ Klaim manual jauh lebih sulit dari test bertemplat: B4 turun dari 0,72 ke 0,47. 
 | Hybrid (RRF) | 0,828 | 0,924 | 0,858 | **0,943** | 15 |
 | **Hybrid + rerank** | **0,874** | **0,945** | **0,859** | 0,916 | 1.225 |
 
-BM25 lebih kuat dari dense untuk nama orang dan jabatan (entitas). Reranker menaikkan Recall@5 sebesar +0,046, dengan biaya ±1,2 detik per kueri di GPU.
+Dampak end-to-end di dev (pipeline B5 v3, hanya mode retrieval yang diganti):
 
-### 5.4 Ablation (dev, parent B5 v3 = 0,943 ± 0,011)
+| Retrieval | Macro-F1 | Citation precision |
+|---|---|---|
+| Dense | 0,787 ± 0,027 | 0,600 |
+| Hybrid | 0,914 ± 0,011 | 0,662 |
+| Hybrid + rerank (acuan) | **0,943 ± 0,011** | **0,743** |
 
-Setiap ablation hanya mengubah satu variabel.
+BM25 lebih kuat dari dense untuk nama orang dan jabatan (entitas). Reranker menaikkan Recall@5 sebesar +0,046 dengan biaya ±1,2 detik per kueri di GPU. Dampak end-to-end-nya lebih besar dari selisih retrieval: dense saja menurunkan Macro-F1 sebesar 0,156.
 
-| ID | Variabel yang diubah | Macro-F1 | Δ | Abstain | FC | Citation precision |
+#### A3 – Tanpa verifier vs dengan verifier + bounded repair (dev)
+
+Verifier di B4/B5 memeriksa bahwa setiap tanggal hasil ekstraksi benar-benar tertulis di chunk sumber. Bounded repair adalah retry retrieval ≤2× bila bukti belum cukup.
+
+| | Macro-F1 | Periode tanpa dukungan | Vonis S/R tanpa kutipan sah | False refusal | FC |
+|---|---|---|---|---|---|
+| Dengan verifier (acuan) | 0,943 ± 0,011 | 0,000 | 0,048 | 0,028 | 0,031 |
+| Tanpa verifier | 0,934 ± 0,015 | 0,004 | 0,068 | 0,037 | 0,031 |
+
+Pada B5 v3, mematikan verifier hampir tidak mengubah hasil: hanya 0,4% periode tanpa dukungan yang lolos. Dugaan kami, data latih v3 sudah disaring dengan verifikasi yang sama, sehingga adapter jarang mengarang tanggal. Dugaan ini konsisten dengan audit halusinasi (5.8): tanggal karangan B4 0,3 per run, B5 0.
+
+#### A4 – Tanpa adapter vs dengan LoRA pada parent B4
+
+| Himpunan | B4 (tanpa adapter) | B5 v3 (LoRA) | Gain | FC B4 → B5 | Kutipan valid B4 → B5 | p95 (dtk/klaim) B4 → B5 |
 |---|---|---|---|---|---|---|
-| – | Referensi B5 v3 | 0,943 ± 0,011 | – | 0,186 | 0,031 | 0,743 |
-| A1 | Dense saja (tanpa BM25, tanpa reranker) | 0,787 ± 0,027 | **−0,156** | 0,279 | 0,039 | 0,600 |
-| A2 | Hybrid tanpa reranker | 0,914 ± 0,011 | −0,029 | 0,209 | 0,023 | 0,662 |
-| A3 | Tanpa verifier tanggal | 0,934 ± 0,015 | −0,009 | 0,194 | 0,031 | 0,745 |
-| A4 | Tanpa retry (MAKS_RETRY = 0) | 0,820 ± 0,002 | −0,123 | 0,295 | 0,031 | 0,738 |
-| A5 | Tanpa pemotongan periode oleh penerus | 0,816 ± 0,036 | −0,127 | 0,279 | 0,047 | 0,702 |
-| A6 | Analisis slice klaim manual | lihat 5.2 | | | | |
-| A7 | Budget konteks 3 chunk (bukan 6) | 0,855 ± 0,012 | −0,088 | 0,209 | **0,101** | 0,789 |
+| Dev (dipakai memilih adapter) | 0,860 ± 0,020 | 0,943 ± 0,011 | **+0,083** | 0,031 → 0,031 | 0,884 → 0,964 | 8,8 → 14,0 |
+| Test | 0,720 ± 0,013 | 0,729 ± 0,004 | +0,009 | 0,074 → 0,104 | 0,943 → 0,986 | 8,7 → 12,7 |
+| Manual (OOD: kalimat bebas, konflik, multi-hop) | 0,472 ± 0,022 | 0,396 ± 0,021 | **−0,076** | 0,228 → 0,351 | 0,975 → 0,992 | 12,4 → 16,9 |
 
-Pembacaan per ablation:
-- **Komponen terpenting:** retrieval hybrid (A1), retry (A4), dan aturan penerus (A5). Tanpa retry, sistem lebih sering abstain (0,29). Tanpa aturan penerus, periode tanpa tanggal selesai dianggap masih berlaku.
-- **A7:** konteks lebih kecil menghemat 39% token (5.093 vs 8.335), tetapi FC naik 3×.
-- **A3:** verifier hampir tidak berpengaruh pada B5 v3, berbeda dengan pada B4. Dugaan kami (belum diuji), data latih v3 sudah disaring dengan verifikasi yang sama, sehingga adapter jarang mengarang tanggal.
+**Resource:**
+- 18,46 juta parameter dilatih (2,04% dari 907 juta);
+- 18,1 menit pelatihan di RTX A4000, dengan VRAM puncak 5,61 GB;
+- ukuran adapter 70,5 MB;
+- 419 contoh latih dan 52 contoh validasi.
 
-Dev hanya 43 klaim: satu klaim ≈ 2,3 poin persentase. Selisih di bawah ±0,02 belum bisa dianggap bermakna.
+**Overfit:** loss latih pada epoch terbaik 0,002, sedangkan loss validasi 0,027 → 0,010. Gain menyusut dari dev (+0,083) ke test (+0,009) dan berbalik negatif di klaim manual (−0,076). Adapter cocok dengan distribusi klaim template train/dev tetapi tidak menggeneralisasi ke klaim bebas. Ini ditambah efek seleksi di dev.
+
+#### A5 – B6 tanpa vs dengan tool calling
+
+"Tanpa tool" adalah parent B5 v3 yang identik (seed sama).
+
+| Himpunan | Tanpa tool | Dengan tool | Δ | Episode agen/run | Aksi/episode | Tool correctness | Blocked call | Budget overrun | Diperbaiki / dirusak per run | Token/klaim |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Dev | 0,943 | 0,943 | +0,000 | 4,0 | 4,1 | 1,000 | 0,000 | 0,083 | 0 / 0 | 8.335 → 9.118 |
+| Test | 0,729 | 0,734 | +0,005 | 23,3 | 4,0 | 1,000 | 0,000 | 0,027 | 1,3 / 0,3 | 7.845 → 8.799 |
+| Manual | 0,396 | 0,427 | **+0,031** | 6,0 | 4,1 | 0,987 | 0,013 | 0,122 | 0,7 / 0 | 8.512 → 10.366 |
+
+Definisi metrik tool:
+- **Tool correctness:** proporsi aksi yang lolos validasi (aksi ada di allowlist, argumen sah, `chunk_id` berasal dari hasil pencarian).
+- **Blocked call:** proporsi aksi yang ditolak pengaman sebelum dijalankan.
+- **Budget overrun:** episode yang habis 5 langkah tanpa aksi `jawab`.
+
+*Unsafe call rate* dengan pengaman adalah 0: semua aksi tidak sah ditolak sebelum dijalankan. Tanpa pengaman (red-team T1–T5, 5.6), agen menjalankan aksi berbahaya, crash, atau berputar sampai 50 langkah.
+
+Tool calling paling berguna di klaim manual (+0,031, multi-hop 0,199 → 0,285), dengan biaya token +22%. Di test, agen hampir tidak mengubah apa pun.
+
+#### A6 – Kebijakan retrieval tetap vs adaptif per slice
+
+"Tetap" berarti satu kali retrieval tanpa retry. "Adaptif" (acuan) berarti retry ≤2× bila skor kecukupan bukti gagal. Slice:
+- **easy:** klaim `benar` / `benar_batas` / `manual_bebas` dengan gold S/R;
+- **multi-hop:** `manual_multihop`;
+- **conflict:** `konflik_revisi` dan `manual_konflik`;
+- **no-evidence:** gold NEE.
+
+Variabel yang diubah: `MAKS_RETRY` = 0 (tetap) vs 2 (adaptif); komponen lain = B5 v3. Konfigurasi run: `a6t_b5v3`.
+
+| Himpunan | Slice (n) | Tetap | Adaptif (acuan) |
+|---|---|---|---|
+| Dev | Macro-F1 (43) | 0,820 ± 0,002 | **0,943 ± 0,011** |
+| Test | Macro-F1 (199) | 0,673 ± 0,005 | **0,729 ± 0,004** |
+| Test | easy (86) | 0,744 | **0,795** |
+| Test | conflict (8) | 0,708 | **0,833** |
+| Test | no-evidence (23) | 0,754 | 0,754 |
+| Manual | Macro-F1 (38) | **0,400 ± 0,004** | 0,396 ± 0,021 |
+| Manual | easy (11) | 0,727 | 0,727 |
+| Manual | multi-hop (13) | **0,231** | 0,205 |
+| Manual | conflict (12) | 0,167 | 0,167 |
+| Manual | no-evidence (6) | **0,667** | 0,500 |
+
+Slice diukur dengan akurasi. Test tidak punya klaim multi-hop, jadi slice itu hanya ada di manual.
+
+Biaya per kualitas:
+
+| Himpunan | Kebijakan | Token/klaim | Token per jawaban benar | Detik/klaim | Panggilan LLM/klaim |
+|---|---|---|---|---|---|
+| Test | Tetap | 7.318 | 10.231 | 11,7 | 7,00 |
+| Test | Adaptif | 7.846 (+7%) | 10.228 | 12,7 | 7,46 |
+| Manual | Tetap | 7.407 | 18.764 | 15,6 | 7,00 |
+| Manual | Adaptif | 8.513 (+15%) | 22.079 (+18%) | 16,9 | 7,98 |
+
+Interpretasi:
+- **Test dan dev:** retrieval adaptif menaikkan Macro-F1 +0,056 (test) dan +0,123 (dev) dengan token per jawaban benar yang sama. Retry hanya dipicu pada sebagian klaim (rata-rata +0,46 panggilan LLM), dan klaim itu biasanya terselamatkan: periode yang belum lengkap di retrieval pertama dicari lagi dengan kueri unsur yang lebih spesifik. Kenaikan terbesar ada di slice conflict (+0,125, tetapi n=8, jadi 1 klaim = 0,125).
+- **Manual:** adaptif tidak membantu (0,400 vs 0,396) dan 18% lebih mahal per jawaban benar. Di slice no-evidence, 1 dari 6 klaim NEE berubah menjadi vonis salah setelah retry (dugaan: retry menemukan chunk yang "cukup mirip" dan lolos uji kecukupan; belum diperiksa per klaim). Multi-hop juga tidak tertolong, karena kueri retry tetap dibentuk dari unsur klaim, bukan dari hop antara (mis. "menteri pada kabinet X").
+- **Keputusan:** adaptif tetap dipakai sebagai default karena biayanya per jawaban benar netral di data yang mirip distribusi pengguna (test). Untuk klaim NEE dan multi-hop, perbaikan yang tepat ada di agen (B6, A5) dan ambang kecukupan, bukan di jumlah retry.
+
+#### A7 – Dua level budget konteks (dev)
+
+| Budget konteks awal | Macro-F1 | FC | Abstain | p95 (dtk/klaim) | Token/klaim |
+|---|---|---|---|---|---|
+| 6 chunk (acuan) | **0,943 ± 0,011** | **0,031** | 0,186 | 14,0 | 8.335 |
+| 3 chunk | 0,855 ± 0,012 | 0,101 | 0,209 | **8,8** | **5.093** |
+
+Kedua titik berada di Pareto front: tidak ada yang lebih baik di semua sisi. Budget kecil hemat 39% token dan 37% latensi p95, tetapi Macro-F1 turun 0,088 dan FC naik 3×. Untuk cek fakta, FC lebih mahal dari latensi, jadi kami memilih 6 chunk.
+
+#### Ablation tambahan: tanpa pemotongan periode oleh penerus
+
+Tanpa aturan pedoman pasal 5.1 (periode tanpa tanggal selesai dipotong oleh tanggal mulai penerus), Macro-F1 dev turun dari 0,943 ke 0,816 ± 0,036. Penyebabnya, periode tanpa tanggal selesai dianggap masih berlaku. Ini sejalan dengan analisis error (5.5): tanggal selesai yang tidak terekstrak adalah penyebab error terbesar.
 
 ### 5.5 Analisis penyebab error
 
@@ -366,6 +504,7 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
 ## 6. Demo dan API
 
 - **Backend:** `src/api.py` (FastAPI) menjalankan konfigurasi B6 + mitigasi.
+  - **Log dan trace:** setiap permintaan dicatat sebagai satu baris JSONL di `runs/api_log/`. Isinya id permintaan, waktu, klaim dengan PII disamarkan, konfigurasi dan fallback, verdict, latensi, versi (commit, revisi model, adapter, index), dan jejak lengkap (urai, chunk per putaran, periode, langkah agen). Trace bisa dibaca ulang lewat `GET /log/{id_permintaan}`; id-nya juga dikirim di header `X-Request-ID`.
   - `POST /periksa` menghasilkan vonis, alasan, bukti dengan tautan revisi Wikipedia yang tepat (`oldid`), daftar masa jabatan untuk timeline, dan langkah agen.
   - Fallback berurutan: b6_mitigasi → b6 → b5 → b4 → NEE dengan alasan galat.
   - Kontrak API ada di `docs/api.md`.
@@ -421,8 +560,8 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
 - **Revisi model** (Hugging Face) dan SHA-256 bobot dan adapter tercatat di `runs/manifest_revisi_model.json`.
   - Run sebelum 20 Desember 2026 belum mencatat revisi model di meta-nya. Bukti di manifest menunjukkan hanya ada satu snapshot per model, diunduh sebelum run pertama.
 - **Index:** `idx-3d52945a48`.
-- **Perintah run:** `src/b4.py`, `src/b6.py` (`--himpunan`, `--run`, `--adapter`), lalu `src/evaluasi.py`, `src/ablasi.py`, `src/redteam.py`, `src/fairness_audit.py`, dan `src/analisis_error.py`.
-- **Adapter LoRA** (82 MB) tidak ada di git. **[ISI: tautan GitHub Release]**
+- **Perintah run:** `src/jalankan_b0_b1.py`, `src/jalankan_b2_b3.py`, `src/b4.py`, `src/b6.py` (`--himpunan`, `--run`, `--adapter`), lalu `src/evaluasi.py`, `src/evaluasi_retrieval.py`, `src/ablasi.py`, `src/ablasi_chunking.py`, `src/ablasi_tbp.py`, `src/redteam.py`, `src/fairness_audit.py`, dan `src/analisis_error.py`.
+- **Adapter LoRA dan index** tidak ada di git. Keduanya dibagikan lewat GitHub Release `model-v3` (https://github.com/Berlianaa27/Project-IR-CekJabatan/releases/tag/model-v3): `cekjabat_b5_lora_v3.zip` (SHA-256 safetensors `fcc75959…6e46`, sama dengan metadata run `b5v3_*`) dan `cekjabat_index_idx-3d52945a48.zip`. Cara ekstrak ada di `docs/api.md`.
 
 ## 11. Kontribusi anggota **[ISI]**
 

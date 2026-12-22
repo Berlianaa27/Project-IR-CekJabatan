@@ -29,3 +29,5 @@ index/
 
 # Log demo lokal (berisi input pengguna, tidak di-commit)
 runs/demo/
+# log permintaan API (berisi input pengguna)
+runs/api_log/
