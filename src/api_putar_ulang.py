@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import uuid
 from datetime import date
 from pathlib import Path
 from typing import Literal, Optional
@@ -37,7 +38,7 @@ HIMPUNAN = ["dev", "test", "manual"]
 # konfigurasi UI -> nama berkas run. b6_mitigasi tidak punya run tersimpan pada dev/test/manual,
 # jadi diputar dari run b6 (filter cakupan dan sanitasi tidak ikut diputar ulang).
 BERKAS_RUN = {"b0": "b0", "b1": "b1", "b2": "b2", "b3": "b3", "b4": "b4", "b5": "b5v3", "b6": "b6", "b6_mitigasi": "b6"}
-NAMA = {"b0": "B0 (LLM polos, tanpa retrieval)", "b1": "B1 (LLM + prompt terstruktur)", "b2": "B2 (RAG BM25)",
+NAMA = {"b0": "B0 (LLM polos, tanpa retrieval)", "b1": "B1 (LLM + prompt terstruktur)", "b2": "B2 (RAG dense e5)",
         "b3": "B3 (RAG hybrid + rerank)", **api_asli.NAMA_KONFIGURASI}
 NAMA = {k: NAMA[k] for k in BERKAS_RUN}
 
@@ -192,6 +193,7 @@ def periksa(req: PermintaanPutarUlang):
         if kunci:
             alasan = f"Mode putar ulang: run {berkas} untuk himpunan {kunci[1]} tidak tersedia."
         return HasilPutarUlang(
+            id_permintaan=uuid.uuid4().hex[:12],
             verdict="NOT_ENOUGH_EVIDENCE", alasan=alasan, confidence=0.0, as_of=req.as_of, klaim=req.klaim,
             klaim_terurai={}, di_luar_cakupan=False, bukti_mendukung=[], bukti_membantah=[], periode=[],
             agen=api_asli.Agen(dipicu=False, pemicu=[], langkah=[]), konfigurasi_diminta=req.konfigurasi,
@@ -200,6 +202,7 @@ def periksa(req: PermintaanPutarUlang):
             saran=saran_klaim(req.klaim, req.as_of))
     out, jejak = d.get("output") or {}, d.get("jejak") or {}
     return HasilPutarUlang(
+        id_permintaan=uuid.uuid4().hex[:12],
         verdict=out.get("verdict") or "NOT_ENOUGH_EVIDENCE", alasan=out.get("alasan") or "",
         confidence=float(out.get("confidence") or 0.0), as_of=out.get("as_of") or req.as_of, klaim=req.klaim,
         klaim_dinormalisasi=jejak.get("klaim_dinormalisasi"), klaim_terurai=out.get("klaim_terurai") or {},

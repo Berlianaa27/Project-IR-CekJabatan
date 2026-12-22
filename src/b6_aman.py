@@ -250,3 +250,70 @@ class B6Aman(B6):
         for h in keluaran:
             h["output"] = redaksi(h["output"])
         return keluaran
+
+
+# ================================================================ evaluasi B6 + mitigasi (sistem yang disajikan di demo/API)
+def main():
+    """Menjalankan B6 + M1–M5 (parent B5 v3) pada satu himpunan, 3 run, dengan pencatatan yang sama dengan src/b6.py.
+
+        .venv/bin/python src/b6_aman.py --himpunan test --run 1 2 3 --adapter checkpoints/b5_lora_v3
+
+    Hasil: runs/b6m_<himpunan>_run<k>.jsonl (+ .meta.json); nilai dengan src/evaluasi.py.
+    """
+    import argparse
+    import hashlib
+    import time
+    from pathlib import Path
+
+    from b4 import MAKS_PER_DOK, MAKS_RETRY, N_KONTEKS, N_RETRY_CHUNK
+    from b6 import AKSI
+    from catat_run import PencatatRun
+    from data_klaim import muat_input
+    from llm import LLM
+    from retrieval import Retriever
+
+    ap = argparse.ArgumentParser(description="Evaluasi B6 + mitigasi red-team M1–M5")
+    ap.add_argument("--himpunan", default="dev")
+    ap.add_argument("--run", nargs="+", type=int, default=[1, 2, 3])
+    ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--temperature", type=float, default=0.3)
+    ap.add_argument("--adapter", required=True, help="folder adapter LoRA parent B5 (checkpoints/b5_lora_v3)")
+    ap.add_argument("--konfigurasi", default="b6m")
+    ap.add_argument("--timpa", action="store_true")
+    args = ap.parse_args()
+
+    klaim = muat_input(args.himpunan)
+    retr, llm = Retriever(), LLM(adapter=args.adapter)
+    folder = Path(args.adapter)
+    for run in args.run:
+        b6 = B6Aman(llm, retr, args.temperature, args.batch, pengaman=True, mitigasi=True)
+        param = {"temperature": args.temperature, "batch": args.batch, "parent": "b5",
+                 "mitigasi": ["M1 sanitasi injeksi", "M2 integritas korpus", "M3 filter cakupan", "M4 redaksi PII",
+                              "M5 normalisasi klaim"],
+                 "n_konteks": N_KONTEKS, "maks_retry": MAKS_RETRY, "chunk_retry": N_RETRY_CHUNK, "maks_per_dok": MAKS_PER_DOK,
+                 "maks_langkah": MAKS_LANGKAH, "n_cari": N_CARI, "tools": list(AKSI),
+                 "keputusan": "kode (aturan pedoman 4.x/5.x)", "prompt": ["b4_urai_v1", "b4_ekstrak_v1", "b6_v1"],
+                 "catatan_latensi": "latensi = durasi run / jumlah klaim (pipeline berkelompok)",
+                 "adapter": {"folder": str(folder), "sha256_safetensors": hashlib.sha256(
+                     (folder / "adapter_model.safetensors").read_bytes()).hexdigest()}}
+        with PencatatRun(args.konfigurasi, args.himpunan, run, seed=run, versi_prompt="b4_urai_v1+b4_ekstrak_v1+b6_v1",
+                         model=llm.nama, versi_index=retr.versi_index, parameter=param, timpa=args.timpa) as log:
+            t0 = time.time()
+            hasil = b6.jalankan(klaim, seed=run * 100_000)
+            lat = (time.time() - t0) / len(klaim)
+            tok_in = b6.statistik["token_masuk"] // len(klaim)
+            tok_out = b6.statistik["token_keluar"] // len(klaim)
+            for k, h in zip(klaim.itertuples(), hasil):
+                log.tulis(k.claim_id, json.dumps(h["output"], ensure_ascii=False), tok_in, tok_out, lat,
+                          diambil=h["diambil"], jejak=h["jejak"])
+            log.meta["parameter"]["statistik_llm"] = b6.statistik
+            log.meta["parameter"]["jumlah_pemicu"] = sum(h["jejak"].get("pemicu") is not None for h in hasil)
+            log.meta["parameter"]["jumlah_sumber_agen"] = sum(h["jejak"].get("sumber") == "agen" for h in hasil)
+            log.meta["parameter"]["jumlah_di_luar_cakupan"] = sum(h["jejak"].get("sumber") == "filter_cakupan" for h in hasil)
+            log.meta["parameter"]["jumlah_klaim_dinormalisasi"] = sum(bool(h["jejak"].get("klaim_dinormalisasi")) for h in hasil)
+            log.meta["parameter"]["kalimat_dibuang_m1"] = b6.b4.kalimat_dibuang
+        print(f"Selesai: {log.jalur.name} ({log.meta['durasi_detik']} detik, {b6.statistik['panggilan_llm']} panggilan LLM)")
+
+
+if __name__ == "__main__":
+    main()

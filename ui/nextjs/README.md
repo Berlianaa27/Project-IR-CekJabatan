@@ -27,6 +27,14 @@ npm run dev            # mode pengembangan, buka http://localhost:3000
 # atau: npm run build && npm start   (mode produksi, lebih cepat)
 ```
 
+**Dibuka lewat sub-path** (mis. proxy code-server `/absproxy/3000/`): isi `NEXT_PUBLIC_BASE_PATH` saat build dan start,
+karena Next.js menanam awalan alamat saat build:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/absproxy/3000 npx next build
+NEXT_PUBLIC_BASE_PATH=/absproxy/3000 npx next start -p 3000   # buka https://<code-server>/absproxy/3000/
+```
+
 Kalau backend belum jalan, UI tetap bisa dibuka: status di kanan atas merah dan setiap klaim dijawab fallback.
 
 ## Cara kerja

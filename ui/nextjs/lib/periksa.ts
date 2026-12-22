@@ -4,7 +4,7 @@
 import type { HasilPeriksa } from "@/lib/jenis";
 
 export async function periksaKlaim(klaim: string, as_of: string, konfigurasi: string): Promise<HasilPeriksa> {
-  const r = await fetch("/api/periksa", {
+  const r = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/periksa`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ klaim, as_of, konfigurasi }),
