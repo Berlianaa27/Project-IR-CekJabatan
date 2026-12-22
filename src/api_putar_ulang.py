@@ -35,9 +35,8 @@ import api as api_asli  # noqa: E402  (tidak memuat torch; model hanya dimuat di
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
 HIMPUNAN = ["dev", "test", "manual"]
-# konfigurasi UI -> nama berkas run. b6_mitigasi tidak punya run tersimpan pada dev/test/manual,
-# jadi diputar dari run b6 (filter cakupan dan sanitasi tidak ikut diputar ulang).
-BERKAS_RUN = {"b0": "b0", "b1": "b1", "b2": "b2", "b3": "b3", "b4": "b4", "b5": "b5v3", "b6": "b6", "b6_mitigasi": "b6"}
+# konfigurasi UI -> nama berkas run. b6_mitigasi diputar dari run b6m (B6 + M1–M5, src/b6_aman.py).
+BERKAS_RUN = {"b0": "b0", "b1": "b1", "b2": "b2", "b3": "b3", "b4": "b4", "b5": "b5v3", "b6": "b6", "b6_mitigasi": "b6m"}
 NAMA = {"b0": "B0 (LLM polos, tanpa retrieval)", "b1": "B1 (LLM + prompt terstruktur)", "b2": "B2 (RAG dense e5)",
         "b3": "B3 (RAG hybrid + rerank)", **api_asli.NAMA_KONFIGURASI}
 NAMA = {k: NAMA[k] for k in BERKAS_RUN}
@@ -182,8 +181,6 @@ def periksa(req: PermintaanPutarUlang):
     kunci = KLAIM.get((_norm(req.klaim), req.as_of))
     berkas = BERKAS_RUN[req.konfigurasi]
     catatan = []
-    if req.konfigurasi == "b6_mitigasi":
-        catatan.append("putar ulang: b6_mitigasi diputar dari run b6 (filter cakupan dan sanitasi tidak ikut diputar ulang)")
     d = None
     if kunci:
         d = ambil_run(berkas, kunci[1]).get(kunci[0])

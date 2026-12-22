@@ -12,7 +12,7 @@ import { periksaKlaim } from "@/lib/periksa";
 
 type Sisi = "a" | "b";
 
-const PRESET: [string, string][] = [["b0", "b6"], ["b3", "b4"], ["b4", "b5"], ["b6", "b6_mitigasi"]];
+const PRESET: [string, string][] = [["b0", "b6_mitigasi"], ["b3", "b4"], ["b4", "b5"], ["b5", "b6_mitigasi"]];
 
 function semuaBukti(h: HasilPeriksa): Bukti[] {
   return [...h.bukti_mendukung, ...h.bukti_membantah];

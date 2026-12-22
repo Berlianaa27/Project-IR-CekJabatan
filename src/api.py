@@ -11,6 +11,7 @@ Endpoint:
 
 Fallback: bila konfigurasi gagal (mis. GPU penuh), diturunkan berurutan b6_mitigasi -> b6 -> b5 -> b4; bila semua gagal
 -> NOT_ENOUGH_EVIDENCE dengan alasan galat sistem. Konfigurasi yang dipakai dan catatan fallback ikut di response.
+B0–B3 (src/sistem_prompt.py) tersedia hanya untuk perbandingan: tanpa fallback dan tanpa mitigasi red-team.
 
 Log dan trace: setiap POST /periksa dicatat satu baris JSON di runs/api_log/<tanggal UTC>.jsonl berisi id permintaan,
 waktu, klaim (PII disamarkan), as_of, konfigurasi diminta/dipakai, catatan fallback, verdict, latensi, versi (commit git,
@@ -51,8 +52,13 @@ ROOT = Path(__file__).resolve().parent.parent
 ADAPTER = "checkpoints/b5_lora_v3"
 BATAS_DATA = "2026-12-13"
 URUTAN_FALLBACK = ["b6_mitigasi", "b6", "b5", "b4"]
-NAMA_KONFIGURASI = {"b6_mitigasi": "B6 + mitigasi red-team (agen, parent B5 LoRA v3)",
-                    "b6": "B6 (agen, parent B5 LoRA v3)",
+KONFIGURASI_PEMBANDING = ["b0", "b1", "b2", "b3"]  # baseline, tanpa fallback dan tanpa mitigasi
+NAMA_KONFIGURASI = {"b0": "B0 (LLM polos, tanpa retrieval)",
+                    "b1": "B1 (few-shot + aturan abstain, tanpa retrieval)",
+                    "b2": "B2 (RAG dense e5, top-5)",
+                    "b3": "B3 (RAG hybrid BM25 + dense + reranker)",
+                    "b6_mitigasi": "B6 (agen dengan pengaman + mitigasi red-team M1–M5, parent B5 LoRA v3)",
+                    "b6": "B6 tanpa mitigasi (hanya untuk perbandingan/fallback)",
                     "b5": "B5 (pipeline self-corrective + LoRA v3)",
                     "b4": "B4 (pipeline self-corrective, tanpa LoRA)"}
 CONTOH = [
@@ -100,7 +106,10 @@ def _sistem(konfigurasi):
     kunci = f"sistem:{konfigurasi}"
     if kunci not in _cache:
         retr = _retriever()
-        if konfigurasi == "b4":
+        if konfigurasi in KONFIGURASI_PEMBANDING:
+            from sistem_prompt import SistemPrompt
+            _cache[kunci] = SistemPrompt(konfigurasi, _llm(None), retr if konfigurasi in ("b2", "b3") else None)
+        elif konfigurasi == "b4":
             from b4 import B4
             _cache[kunci] = B4(_llm(None), retr)
         elif konfigurasi == "b5":
@@ -117,8 +126,8 @@ class PermintaanPeriksa(BaseModel):
     klaim: str = Field(..., min_length=3, max_length=500,
                        description="Klaim jabatan dalam bahasa Indonesia, mis. 'Gubernur Jawa Tengah dijabat oleh Ganjar Pranowo.'")
     as_of: str = Field(..., description="Tanggal acuan klaim, format YYYY-MM-DD.", examples=["2025-07-15"])
-    konfigurasi: Literal["b6_mitigasi", "b6", "b5", "b4"] = Field(
-        "b6_mitigasi", description="Sistem yang dipakai. Biarkan default untuk UI.")
+    konfigurasi: Literal["b6_mitigasi", "b6", "b5", "b4", "b3", "b2", "b1", "b0"] = Field(
+        "b6_mitigasi", description="Sistem yang dipakai. Biarkan default untuk UI; b0–b3 hanya untuk perbandingan.")
     sertakan_jejak: bool = Field(False, description="True = sertakan jejak mentah lengkap (untuk debug; besar).")
 
     @field_validator("klaim")
@@ -249,7 +258,7 @@ def _versi(konfigurasi):
         from catat_run import _commit_git as commit_git, revisi_model
         _cache["versi"] = {"commit_git": commit_git(), "revisi_model": revisi_model()}
     v = dict(_cache["versi"])
-    v["adapter"] = None if konfigurasi in ("b4", "fallback") else ADAPTER
+    v["adapter"] = None if konfigurasi in ("b4", "fallback", *KONFIGURASI_PEMBANDING) else ADAPTER
     retr = _cache.get("retr")
     v["versi_index"] = retr.versi_index if retr else None
     return v
@@ -274,7 +283,10 @@ def periksa(req: PermintaanPeriksa) -> HasilPeriksa:
     catatan, h, dipakai = [], None, "fallback"
     t0 = time.time()
     with _kunci_gpu:
-        for k in URUTAN_FALLBACK[URUTAN_FALLBACK.index(req.konfigurasi):]:
+        # b0–b3 tidak punya fallback ke sistem lain (agar perbandingan jujur); bila gagal langsung NEE galat sistem
+        urutan = (URUTAN_FALLBACK[URUTAN_FALLBACK.index(req.konfigurasi):] if req.konfigurasi in URUTAN_FALLBACK
+                  else [req.konfigurasi])
+        for k in urutan:
             try:
                 h = _sistem(k).jalankan(df, seed=1)[0]
                 dipakai = k

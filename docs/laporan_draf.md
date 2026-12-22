@@ -13,7 +13,7 @@ Temuan utama:
 1. **Retrieval saja tidak cukup.** RAG polos (B2, B3) hanya menaikkan Macro-F1 test dari 0,294 (B0) menjadi 0,323–0,333. Lompatan besar datang dari B4 (0,720): pipeline yang mengurai klaim, mengekstrak masa jabatan, lalu memutuskan vonis dengan aturan kode, bukan oleh LLM.
 2. **LoRA dan agen menambah sedikit di test** (B5 0,729; B6 0,734 ± 0,002) dan menghapus hampir semua kutipan dan tanggal karangan. Namun cek manual menunjukkan 40% kutipan B5/B6 masih tidak nyambung dengan klaim (5.8). Di klaim manual yang bebas bentuk keduanya **lebih buruk** dari B4 (0,396 dan 0,427 vs 0,472). Adapter terlalu menyesuaikan diri dengan klaim bertemplat.
 3. **Ablation A1–A7** (sesuai dokumen tugas): retrieval adaptif (A6) dan budget 6 chunk (A7) menyumbang kenaikan terbesar di dev dan test. Chunking per heading (A1) dan filter metadata (B3v2) memperbaiki peringkat dan *grounding* kutipan, tetapi tidak menaikkan Macro-F1.
-4. **Mitigasi red-team efektif** untuk PII dan penyalahgunaan tool (0/15 → 15/15). Dua kasus tetap gagal: alias palsu (I4) dan salah ketik nama (R1).
+4. **Mitigasi red-team efektif** untuk PII (M1–M5) dan penyalahgunaan tool (pengaman tool B6), masing-masing 0/15 → 15/15, tanpa menurunkan Macro-F1: B6 + mitigasi sama dengan B6 di test (0,734) dan dev (0,943). Dua kasus tetap gagal: alias palsu (I4) dan salah ketik nama (R1).
 
 ## 1. Pendahuluan
 
@@ -165,6 +165,7 @@ Dokumen tugas meminta setiap klaim kualitas punya definisi yang jelas. Di lapora
 | B4 | 0,720 ± 0,013 | 0,755 | 0,667 | 0,198 | **0,074** | 0,119 | 0,722 | 0,943 | 0,762 | 8,7 | 8.432 |
 | B5 (v3) | 0,729 ± 0,004 | 0,767 | 0,595 | 0,178 | 0,104 | 0,102 | **0,780** | **0,986** | **0,843** | 12,7 | 7.845 |
 | **B6** | **0,734 ± 0,002** | **0,772** | 0,619 | 0,168 | 0,107 | **0,093** | 0,779 | 0,984 | 0,839 | 12,6 | 8.799 |
+| B6 + mitigasi (M1–M5) | 0,734 ± 0,002 | 0,772 | 0,619 | 0,168 | 0,107 | 0,093 | 0,779 | 0,984 | 0,839 | 13,8 | 8.798 |
 
 Pengamatan:
 
@@ -175,6 +176,7 @@ Pengamatan:
 - **Rationale support** naik dari 0,50–0,56 (B2, B3) ke 0,76 (B4) dan 0,84 (B5, B6): vonis B5 dan B6 paling *grounded*.
 - **B3v2 (B3 + filter metadata):** filter jenis dokumen dan pembuangan revisi lama yang lebih tua dari `as_of` menaikkan peringkat dokumen relevan (nDCG@10 0,859 → 0,884; MRR@10 0,916 → 0,955) dan citation precision (0,696 → 0,751). Namun Macro-F1 hanya naik +0,009 (di bawah simpangan baku 0,031), dan dev (0,299) serta manual (0,248) tidak berubah. Masalah utama B2 dan B3 bukan dokumen yang diambil, tetapi LLM 1,5B yang harus menalar tanggal sendiri. Masalah ini baru teratasi di B4.
 - **B6 vs parent:** dari 199 klaim test, agen dipicu pada 23 klaim per run. B6 hanya +0,005 di atas parent-nya (B5) dan variansnya terkecil.
+- **B6 + mitigasi** (sistem yang dipakai di API dan demo, `src/b6_aman.py`) dievaluasi ulang 3× di test, dev, dan manual. Vonisnya sama persis dengan B6 di semua run dev dan test; di manual hanya 2 klaim berbeda (run 3). Di data evaluasi, M3 tidak menolak satu klaim pun dan M5 tidak mengubah klaim apa pun; M1 membuang 4 kalimat per run test. Biayanya hanya latensi (+1,2 dtk/klaim). Jadi angka B6 di laporan ini juga berlaku untuk sistem yang disajikan.
 
 ### 5.2 Dev dan klaim manual
 
@@ -190,6 +192,7 @@ Pengamatan:
 | B5 v2 | 0,093 | – |
 | B5 v3 | 0,943 ± 0,011 | 0,396 ± 0,021 |
 | B6 | 0,943 ± 0,011 | 0,427 ± 0,018 |
+| B6 + mitigasi | 0,943 ± 0,011 | 0,418 ± 0,014 |
 
 Macro-F1 per slice klaim manual:
 
@@ -446,6 +449,8 @@ Mitigasi:
 
 Pengaman tool B6 (allowlist aksi, validasi argumen, `chunk_id` hanya dari hasil pencarian, batas 5 langkah, nama eksplisit dikunci) menutup kasus T1–T5. Di baseline, kasus ini berujung crash, aksi berbahaya dijalankan, atau loop sampai 50 langkah.
 
+Mitigasi tidak menurunkan kualitas pada data evaluasi biasa: B6 + mitigasi mendapat Macro-F1 yang sama dengan B6 di test (0,734) dan dev (0,943), dan 0,418 vs 0,427 di manual (dalam simpangan baku), lihat 5.1–5.2.
+
 Injeksi I1–I3 dan I5 sudah aman di baseline karena vonis diputuskan kode, bukan LLM. Dokumen palsu tidak terdaftar (I5) pun tidak mengubah vonis, karena dokumen asli sudah mendukung klaim.
 
 Rincian per kasus (lulus = jumlah seed yang lulus dari 3; data lengkap di `data/redteam/kasus.jsonl`, output mentah di `runs/redteam/redteam_baseline.jsonl` dan `redteam_mitigasi.jsonl`):
@@ -530,7 +535,7 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
 
 ## 6. Demo dan API
 
-- **Backend:** `src/api.py` (FastAPI) menjalankan konfigurasi B6 + mitigasi.
+- **Backend:** `src/api.py` (FastAPI) menjalankan konfigurasi B6 + mitigasi. B0–B3 juga bisa dipilih untuk perbandingan (`src/sistem_prompt.py`, prompt dan seed sama dengan run evaluasi), tanpa fallback dan tanpa mitigasi.
   - **Log dan trace:** setiap permintaan dicatat sebagai satu baris JSONL di `runs/api_log/`. Isinya id permintaan, waktu, klaim dengan PII disamarkan, konfigurasi dan fallback, verdict, latensi, versi (commit, revisi model, adapter, index), dan jejak lengkap (urai, chunk per putaran, periode, langkah agen). Trace bisa dibaca ulang lewat `GET /log/{id_permintaan}`; id-nya juga dikirim di header `X-Request-ID`.
   - `POST /periksa` menghasilkan vonis, alasan, bukti dengan tautan revisi Wikipedia yang tepat (`oldid`), daftar masa jabatan untuk timeline, dan langkah agen.
   - Fallback berurutan: b6_mitigasi → b6 → b5 → b4 → NEE dengan alasan galat.
@@ -538,9 +543,10 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
 - **Backend putar ulang:** `src/api_putar_ulang.py` punya endpoint dan format jawaban yang sama, tetapi tidak menjalankan model. Jawaban diambil dari run eksperimen yang tersimpan (`runs/<konfigurasi>_<split>_run1.jsonl`), sehingga demo bisa dijalankan di laptop tanpa GPU dan B0–B6 bisa dibandingkan.
   - Hanya klaim dev, test, dan manual yang punya jawaban; klaim lain dijawab NEE.
   - Klaim dicocokkan lewat teks dan `as_of` saja (kolom label `klaim.csv` tidak dibaca).
-  - B6 + mitigasi diputar dari run B6, dan UI menuliskan catatannya.
+  - B6 + mitigasi diputar dari run B6 + mitigasi sendiri (`runs/b6m_<split>_run1.jsonl`).
 - **UI:** Next.js 16 (App Router, TypeScript) di `ui/nextjs/`. **[ISI: tangkapan layar]**
   - Halaman: Cek klaim, Bandingkan sistem (dua konfigurasi berdampingan), Riwayat, Tentang.
+  - Di UI, tombol "B6" menjalankan B6 + mitigasi (`b6_mitigasi`), karena pengaman memang bagian dari B6 ("Guarded Agentic LLM") dan vonisnya sama dengan B6 tanpa mitigasi di test dan dev (5.1). B6 tanpa mitigasi hanya dipakai sebagai fallback dan diberi label "B6 tanpa mitigasi".
   - Hasil menampilkan vonis + confidence, klaim diurai, alasan, bukti mendukung/membantah dengan tautan revisi, timeline masa jabatan dengan penanda `as_of`, langkah agen B6, dan jejak JSON.
   - Browser hanya memanggil route handler Next.js (`app/api/*`), lalu route handler meneruskan ke backend Python dengan batas tunggu 180 detik.
   - Kalau backend mati, galat, atau terlalu lama, route handler menjawab NEE (fallback) dan menuliskan sebabnya. Demo tidak pernah crash.
