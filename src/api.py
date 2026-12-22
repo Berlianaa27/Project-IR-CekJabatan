@@ -51,8 +51,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ADAPTER = "checkpoints/b5_lora_v3"
 BATAS_DATA = "2026-12-13"
 URUTAN_FALLBACK = ["b6_mitigasi", "b6", "b5", "b4"]
-NAMA_KONFIGURASI = {"b6_mitigasi": "B6 + mitigasi red-team (agen, parent B5 LoRA v3)",
-                    "b6": "B6 (agen, parent B5 LoRA v3)",
+NAMA_KONFIGURASI = {"b6_mitigasi": "B6 (agen dengan pengaman + mitigasi red-team M1–M5, parent B5 LoRA v3)",
+                    "b6": "B6 tanpa mitigasi (hanya untuk perbandingan/fallback)",
                     "b5": "B5 (pipeline self-corrective + LoRA v3)",
                     "b4": "B4 (pipeline self-corrective, tanpa LoRA)"}
 CONTOH = [

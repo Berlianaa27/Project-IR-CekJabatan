@@ -546,6 +546,7 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
   - B6 + mitigasi diputar dari run B6 + mitigasi sendiri (`runs/b6m_<split>_run1.jsonl`).
 - **UI:** Next.js 16 (App Router, TypeScript) di `ui/nextjs/`. **[ISI: tangkapan layar]**
   - Halaman: Cek klaim, Bandingkan sistem (dua konfigurasi berdampingan), Riwayat, Tentang.
+  - Di UI, tombol "B6" menjalankan B6 + mitigasi (`b6_mitigasi`), karena pengaman memang bagian dari B6 ("Guarded Agentic LLM") dan vonisnya sama dengan B6 tanpa mitigasi di test dan dev (5.1). B6 tanpa mitigasi hanya dipakai sebagai fallback dan diberi label "B6 tanpa mitigasi".
   - Hasil menampilkan vonis + confidence, klaim diurai, alasan, bukti mendukung/membantah dengan tautan revisi, timeline masa jabatan dengan penanda `as_of`, langkah agen B6, dan jejak JSON.
   - Browser hanya memanggil route handler Next.js (`app/api/*`), lalu route handler meneruskan ke backend Python dengan batas tunggu 180 detik.
   - Kalau backend mati, galat, atau terlalu lama, route handler menjawab NEE (fallback) dan menuliskan sebabnya. Demo tidak pernah crash.

@@ -3,21 +3,23 @@
 export const BATAS_DATA_BAWAAN = "2026-12-13";
 
 export const KONFIGURASI_BAWAAN: Record<string, string> = {
-  b6_mitigasi: "B6 + mitigasi red-team (agen, parent B5 LoRA v3)",
-  b6: "B6 (agen, parent B5 LoRA v3)",
+  b6_mitigasi: "B6 (agen dengan pengaman + mitigasi red-team M1–M5, parent B5 LoRA v3)",
   b5: "B5 (pipeline self-corrective + LoRA v3)",
   b4: "B4 (pipeline self-corrective, tanpa LoRA)",
 };
 
-/** Urutan tampil tombol konfigurasi: B0 … B6, lalu B6 + mitigasi. */
+/** Urutan tampil tombol konfigurasi: B0 … B6. B6 yang ditampilkan adalah b6_mitigasi (B6 + mitigasi
+ *  red-team); b6 tanpa mitigasi disembunyikan bila b6_mitigasi tersedia, agar tidak ada dua tombol "B6". */
 export function urutkanKonfigurasi(kode: string[]): string[] {
   const urut = ["b0", "b1", "b2", "b3", "b4", "b5", "b6", "b6_mitigasi"];
-  return [...kode].sort((a, b) => urut.indexOf(a) - urut.indexOf(b));
+  const tampil = kode.includes("b6_mitigasi") ? kode.filter((k) => k !== "b6") : kode;
+  return [...tampil].sort((a, b) => urut.indexOf(a) - urut.indexOf(b));
 }
 
-/** Label pendek di tombol: b6_mitigasi -> "B6+M", b5 -> "B5". */
+/** Label pendek di tombol: b6_mitigasi -> "B6", b6 (hanya muncul saat fallback) -> "B6 tanpa mitigasi", b5 -> "B5". */
 export function labelPendek(kode: string): string {
-  if (kode === "b6_mitigasi") return "B6+M";
+  if (kode === "b6_mitigasi") return "B6";
+  if (kode === "b6") return "B6 tanpa mitigasi";
   return kode.toUpperCase();
 }
 

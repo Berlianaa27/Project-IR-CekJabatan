@@ -25,7 +25,8 @@ export default function Tentang() {
         <h3>Sistem</h3>
         <p>Semua sistem memakai model dasar Qwen2.5-1.5B-Instruct. B0 = LLM tanpa korpus; B1–B3 = RAG (BM25, hybrid, reranker);
           B4 = pipeline self-corrective; B5 = B4 + LoRA; B6 = agen dengan alat (cari dokumen, masa jabatan, bandingkan tanggal).
-          B6+M = B6 dengan mitigasi red-team.</p>
+          B6 di demo ini sudah termasuk pengaman tool dan mitigasi red-team (sanitasi injeksi, filter cakupan, redaksi data pribadi);
+          di evaluasi laporan, vonisnya sama dengan B6 tanpa mitigasi.</p>
 
         <h3>Tiga cara jawaban dibuat</h3>
         <p><b>Sistem langsung</b>: backend Python (<code>src/api.py</code>) menjalankan model di mesin ber-GPU.<br />
