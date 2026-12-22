@@ -61,7 +61,7 @@ async function panggilApi(alamat, isi) {
 
 async function muatInfo() {
   try {
-    const info = await panggilApi("/api/info");
+    const info = await panggilApi("api/info");
     $("info-korpus").textContent = `${info.jumlah_dokumen} dokumen`;
     $("info-batas").textContent = `Data per ${tanggalIndo(info.batas_data)}`;
     $("as-of").value = info.batas_data;
@@ -153,7 +153,7 @@ $("form-cek").addEventListener("submit", async (ev) => {
   $("vonis-mode").textContent = sistemDipilih;
 
   try {
-    const hasil = await panggilApi("/api/periksa", { klaim, as_of, konfigurasi: sistemDipilih });
+    const hasil = await panggilApi("api/periksa", { klaim, as_of, konfigurasi: sistemDipilih });
     tampilkanHasil(hasil);
     simpanRiwayat(klaim, as_of, sistemDipilih, hasil.verdict);
   } catch (e) {
@@ -408,7 +408,7 @@ $("form-banding").addEventListener("submit", async (ev) => {
   tombol.querySelector("span").textContent = "Mengadu…";
   $("tukar-sistem").classList.add("putar-terus");
   try {
-    const h = await panggilApi("/api/bandingkan", isi);
+    const h = await panggilApi("api/bandingkan", isi);
     tampilkanBanding(h.kiri, h.kanan);
     simpanRiwayat(isi.klaim, isi.as_of, `${pilihan.a} vs ${pilihan.b}`,
       h.kiri.verdict === h.kanan.verdict ? h.kiri.verdict : "BERBEDA");

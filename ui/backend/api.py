@@ -3,7 +3,7 @@ Backend demo CekJabat: FastAPI (API) yang melayani tampilan di ui/frontend/.
 
 Cara menjalankan (dari folder IR/):
     source .venv/bin/activate
-    uvicorn api:app --app-dir ui/backend --reload
+    uvicorn api:app --app-dir ui/backend
 Lalu buka http://127.0.0.1:8000 di browser.
 Dokumentasi API otomatis: http://127.0.0.1:8000/docs
 
@@ -27,6 +27,9 @@ FOLDER_WEB = Path(__file__).resolve().parent.parent / "frontend"
 @asynccontextmanager
 async def _siklus(_app):
     indeks()  # bangun indeks BM25 sekali saat server mulai
+    if SISTEM:  # muat model B6 dan B4 sekarang supaya permintaan pertama tidak lama (±1 menit)
+        from sambungan import muat_awal
+        muat_awal()
     yield
 
 

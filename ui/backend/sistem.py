@@ -27,6 +27,7 @@ Aturan anti-bocor: file ini HANYA membaca data/korpus_retrieval.jsonl.
 
 import json
 import math
+import os
 import re
 import time
 from collections import Counter
@@ -38,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 KORPUS = ROOT / "data" / "korpus_retrieval.jsonl"
 FOLDER_LOG = ROOT / "runs" / "demo"
 HARI_INI = date(2026, 12, 13)          # tanggal pembekuan data (aturan proyek)
-BATAS_WAKTU_DETIK = 120                 # sistem lebih lama dari ini -> fallback
+BATAS_WAKTU_DETIK = 300                 # sistem lebih lama dari ini -> fallback (B6 bisa ±100 detik + antre GPU)
 LABEL_SAH = {"SUPPORTED", "REFUTED", "NOT_ENOUGH_EVIDENCE"}
 
 DAFTAR_KONFIGURASI = {
@@ -51,8 +52,17 @@ DAFTAR_KONFIGURASI = {
     "B6": "Agentic + tools",
 }
 
-# Diisi temanmu: "B0": fungsi_b0, dst. Kosong = belum tersambung (pakai fallback).
+# Kode sistem -> fungsi (klaim, as_of). Yang tidak ada di sini memakai fallback.
 SISTEM = {}
+
+# B4–B6 disambungkan ke sistem asli di src/ (lihat sambungan.py). B0–B3 masih fallback.
+# Matikan dengan CEKJABAT_SISTEM_ASLI=0 (mis. di laptop tanpa GPU) untuk demo fallback saja.
+if os.environ.get("CEKJABAT_SISTEM_ASLI", "1") == "1":
+    try:
+        from sambungan import sambungkan
+        sambungkan(SISTEM)
+    except Exception as e:  # noqa: BLE001 – demo tetap jalan dengan fallback
+        print(f"[sistem] sistem asli tidak bisa disambungkan ({type(e).__name__}: {e}); semua memakai fallback.")
 
 
 # ---------------------------------------------------------------------------

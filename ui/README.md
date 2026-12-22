@@ -25,10 +25,21 @@ Dari folder `IR/`:
 
 ```bash
 source .venv/bin/activate
-uvicorn api:app --app-dir ui/backend --reload
+uvicorn api:app --app-dir ui/backend
 ```
 
 Buka **http://127.0.0.1:8000** di browser. Hentikan dengan `Ctrl + C`.
+
+**Sistem asli B4–B6.** Tombol B4, B5, dan B6 menjalankan model sungguhan dari `src/` lewat `backend/sambungan.py`:
+B4 = self-corrective tanpa LoRA, B5 = B4 + LoRA v3, B6 = agen + tools dengan mitigasi red-team. B0–B3 masih fallback.
+Syaratnya: GPU (VRAM ±8 GB untuk B4 + B5/B6 sekaligus), serta adapter `checkpoints/b5_lora_v3/` dan index
+`index/idx-3d52945a48/` dari GitHub Release `model-v3` (cara ekstrak di `docs/api.md`). Saat server menyala, model
+dimuat ±1 menit. Satu klaim butuh 20–100 detik, dan permintaan antre karena GPU hanya satu. Di laptop tanpa GPU,
+jalankan dengan `CEKJABAT_SISTEM_ASLI=0` supaya semua tombol memakai fallback. Jangan pakai `--reload` saat model
+dimuat, karena setiap perubahan file akan memuat ulang model.
+
+Halaman bisa dibuka di root (`http://127.0.0.1:8000/`) atau lewat proxy, misalnya code-server `/proxy/8000/`,
+karena semua alamat aset dan API di frontend relatif.
 
 - Dokumentasi dan uji coba API: **http://127.0.0.1:8000/docs**
 - Versi cadangan Gradio: `python ui/gradio/app.py`, lalu buka http://127.0.0.1:7860
