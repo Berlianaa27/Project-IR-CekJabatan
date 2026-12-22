@@ -72,6 +72,10 @@ async function muatInfo() {
       ? `${tersambung}/7 sistem tersambung`
       : "0/7 sistem tersambung · mode fallback";
 
+    // pilihan awal = sistem tersambung terakhir (B6 bila sistem asli aktif), bukan fallback
+    const terakhir = info.konfigurasi.filter((k) => k.tersambung).pop();
+    if (terakhir) sistemDipilih = terakhir.kode;
+
     // tombol B0–B6
     const segmen = $("segmen-sistem");
     segmen.innerHTML = "";
