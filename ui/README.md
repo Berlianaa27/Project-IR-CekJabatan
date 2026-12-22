@@ -1,5 +1,9 @@
 # UI Demo CekJabat
 
+> **UI utama sekarang ada di [`nextjs/`](nextjs/README.md)** (Next.js 16, tersambung ke `src/api.py`
+> atau `src/api_putar_ulang.py`). Folder `backend/`, `frontend/`, dan `gradio/` di bawah ini adalah
+> versi awal (FastAPI + HTML) yang dipakai sebelum sistem B0–B6 selesai; desainnya dipindahkan ke Next.js.
+
 Folder ini berisi semua bagian **tampilan demo** CekJabat: halaman web untuk mengecek klaim
 "X menjabat Y pada tanggal T", beserta API-nya.
 
@@ -8,6 +12,7 @@ Folder ini berisi semua bagian **tampilan demo** CekJabat: halaman web untuk men
 ```
 ui/
 ├── README.md          ← file ini
+├── nextjs/            ← UI UTAMA (Next.js), lihat nextjs/README.md
 ├── backend/           ← "dapur": menerima permintaan dan memanggil sistem
 │   ├── api.py         ← server FastAPI: alamat /api/... + menyajikan halaman web
 │   └── sistem.py      ← colokan sistem B0–B6 + fallback BM25 + log

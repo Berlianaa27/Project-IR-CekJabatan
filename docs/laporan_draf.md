@@ -369,7 +369,17 @@ Batasan cek manual: hanya satu pemeriksa (annotator A), jadi tidak ada kappa, da
   - `POST /periksa` menghasilkan vonis, alasan, bukti dengan tautan revisi Wikipedia yang tepat (`oldid`), daftar masa jabatan untuk timeline, dan langkah agen.
   - Fallback berurutan: b6_mitigasi → b6 → b5 → b4 → NEE dengan alasan galat.
   - Kontrak API ada di `docs/api.md`.
-- **UI:** Next.js **[ISI: tautan / tangkapan layar]**.
+- **Backend putar ulang:** `src/api_putar_ulang.py` punya endpoint dan format jawaban yang sama, tetapi tidak menjalankan model. Jawaban diambil dari run eksperimen yang tersimpan (`runs/<konfigurasi>_<split>_run1.jsonl`), sehingga demo bisa dijalankan di laptop tanpa GPU dan B0–B6 bisa dibandingkan.
+  - Hanya klaim dev, test, dan manual yang punya jawaban; klaim lain dijawab NEE.
+  - Klaim dicocokkan lewat teks dan `as_of` saja (kolom label `klaim.csv` tidak dibaca).
+  - B6 + mitigasi diputar dari run B6, dan UI menuliskan catatannya.
+- **UI:** Next.js 16 (App Router, TypeScript) di `ui/nextjs/`. **[ISI: tangkapan layar]**
+  - Halaman: Cek klaim, Bandingkan sistem (dua konfigurasi berdampingan), Riwayat, Tentang.
+  - Hasil menampilkan vonis + confidence, klaim diurai, alasan, bukti mendukung/membantah dengan tautan revisi, timeline masa jabatan dengan penanda `as_of`, langkah agen B6, dan jejak JSON.
+  - Browser hanya memanggil route handler Next.js (`app/api/*`), lalu route handler meneruskan ke backend Python dengan batas tunggu 180 detik.
+  - Kalau backend mati, galat, atau terlalu lama, route handler menjawab NEE (fallback) dan menuliskan sebabnya. Demo tidak pernah crash.
+  - Setiap permintaan dicatat di `runs/demo/log_<tanggal>.jsonl` (klaim, konfigurasi diminta/dipakai, vonis, fallback, latensi, `id_log`).
+  - Lencana di kartu vonis menunjukkan sumber jawaban: sistem langsung, putar ulang, atau fallback.
 - **Latensi:** ±20–100 detik per klaim di GPU.
 
 ## 7. Etika
