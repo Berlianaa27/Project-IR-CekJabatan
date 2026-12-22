@@ -30,8 +30,10 @@ uvicorn api:app --app-dir ui/backend
 
 Buka **http://127.0.0.1:8000** di browser. Hentikan dengan `Ctrl + C`.
 
-**Sistem asli B4–B6.** Tombol B4, B5, dan B6 menjalankan model sungguhan dari `src/` lewat `backend/sambungan.py`:
-B4 = self-corrective tanpa LoRA, B5 = B4 + LoRA v3, B6 = agen + tools dengan mitigasi red-team. B0–B3 masih fallback.
+**Sistem asli B0–B6.** Semua tombol menjalankan model sungguhan dari `src/` lewat `backend/sambungan.py`:
+B0–B3 memakai prompt, parameter, dan seed yang sama dengan run 1 evaluasi (B3 = hybrid + reranker tanpa saringan
+B3v2); B4 = self-corrective tanpa LoRA, B5 = B4 + LoRA v3, B6 = agen + tools dengan mitigasi red-team.
+Kalau satu sistem error atau terlalu lama, jawabannya otomatis pindah ke fallback.
 Syaratnya: GPU (VRAM ±8 GB untuk B4 + B5/B6 sekaligus), serta adapter `checkpoints/b5_lora_v3/` dan index
 `index/idx-3d52945a48/` dari GitHub Release `model-v3` (cara ekstrak di `docs/api.md`). Saat server menyala, model
 dimuat ±1 menit. Satu klaim butuh 20–100 detik, dan permintaan antre karena GPU hanya satu. Di laptop tanpa GPU,

@@ -1,10 +1,15 @@
 """
-Sambungan UI demo ke sistem asli CekJabat di src/ (B4, B5, B6).
+Sambungan UI demo ke sistem asli CekJabat di src/ (B0–B6).
 
 Dipakai oleh sistem.py: `sambungkan(SISTEM)` mengisi kamus SISTEM dengan fungsi
 (klaim, as_of) -> dict berformat JSON wajib, sehingga tombol B4–B6 di UI menjalankan
 model sungguhan, bukan fallback.
 
+  B0 = LLM polos (prompt b0_v1), B1 = few-shot + aturan abstain (b1_v1), keduanya tanpa retrieval
+  B2 = RAG dense e5, top-5 chunk (prompt b2_v1)
+  B3 = hybrid BM25 + dense -> RRF -> reranker, maks 2 chunk/dokumen (prompt b2_v1)
+       B0–B3 memakai prompt, parameter, dan seed yang sama dengan run 1 evaluasi (src/jalankan_b0_b1.py,
+       src/jalankan_b2_b3.py); output mentah LLM diurai dengan src/skema_output.py
   B4 = pipeline self-corrective, Qwen2.5-1.5B-Instruct tanpa adapter
   B5 = B4 + adapter LoRA checkpoints/b5_lora_v3
   B6 = agen dengan tools (parent B5) + mitigasi red-team M1–M5 (sama dengan default src/api.py)
@@ -29,6 +34,10 @@ if str(ROOT / "src") not in sys.path:
 
 ADAPTER = ROOT / "checkpoints" / "b5_lora_v3"
 NAMA_ASLI = {
+    "B0": "B0 (LLM polos, tanpa bukti)",
+    "B1": "B1 (few-shot + aturan abstain, tanpa bukti)",
+    "B2": "B2 (RAG dense e5, top-5)",
+    "B3": "B3 (hybrid BM25 + dense + reranker)",
     "B4": "B4 (self-corrective, tanpa LoRA)",
     "B5": "B5 (B4 + LoRA v3)",
     "B6": "B6 (agen + tools, parent B5, mitigasi red-team)",
@@ -54,12 +63,51 @@ def _llm(adapter):
     return _cache[kunci]
 
 
+class SistemPrompt:
+    """B0–B3: satu panggilan LLM dengan prompt registry; B2/B3 menambah konteks hasil retrieval."""
+
+    def __init__(self, kode):
+        from llm import muat_prompt
+        self.kode = kode.lower()
+        self.llm = _llm(None)
+        if self.kode in ("b0", "b1"):
+            from jalankan_b0_b1 import VERSI_PROMPT
+            self.versi, self.konfig, self.retr = VERSI_PROMPT[self.kode], None, None
+        else:
+            from jalankan_b2_b3 import KONFIG
+            self.konfig = KONFIG[self.kode]
+            self.versi, self.retr = self.konfig["versi_prompt"], _retriever()
+        self.system, self.user = muat_prompt(self.versi)
+
+    def jalankan(self, df, seed=1):
+        from llm import isi_placeholder
+        from skema_output import urai_output
+        k = df.iloc[0]
+        isi = {"klaim": k["klaim"], "as_of": k["as_of"]}
+        jejak = {"versi_prompt": self.versi}
+        maks_token = 320
+        if self.konfig:
+            from jalankan_b2_b3 import N_PERINGKAT, format_dokumen, pilih_konteks
+            hasil = self.retr.cari(k["klaim"], self.konfig["mode"], N_PERINGKAT)
+            konteks = pilih_konteks(hasil, self.konfig["top_k"], self.konfig["maks_per_dok"])
+            isi["dokumen"] = format_dokumen(konteks)
+            jejak["chunk_ke_llm"] = [c["chunk_id"] for c in konteks]
+            maks_token = 512
+        chat = self.llm.teks_chat(self.system, isi_placeholder(self.user, **isi))
+        h = self.llm.hasilkan([chat], temperature=0.3, seed=seed * 100_000, max_new_tokens=maks_token)[0]
+        keluaran, valid, masalah = urai_output(h["teks"])
+        jejak.update(format_valid=valid, masalah_format=masalah[:5], teks_mentah=h["teks"][:1500])
+        return [{"output": keluaran, "jejak": jejak}]
+
+
 def sistem(kode):
     """Objek sistem untuk B4/B5/B6, dimuat sekali lalu disimpan."""
     with _kunci_muat:
         kunci = f"sistem:{kode}"
         if kunci not in _cache:
-            if kode == "B4":
+            if kode in ("B0", "B1", "B2", "B3"):
+                _cache[kunci] = SistemPrompt(kode)
+            elif kode == "B4":
                 from b4 import B4
                 _cache[kunci] = B4(_llm(None), _retriever())
             elif kode == "B5":
@@ -100,7 +148,14 @@ def buat_fungsi(kode):
         with kunci_gpu:
             h = obj.jalankan(df, seed=1)[0]
         hasil = dict(h["output"])
-        hasil["trace"] = {"sistem_asli": NAMA_ASLI[kode], **_jejak_ringkas(h.get("jejak") or {})}
+        hasil["as_of"] = hasil.get("as_of") or as_of
+        hasil["confidence"] = float(hasil.get("confidence") or 0.0)
+        hasil["klaim_terurai"] = hasil.get("klaim_terurai") or {}
+        jejak = h.get("jejak") or {}
+        hasil["trace"] = {"sistem_asli": NAMA_ASLI[kode], **_jejak_ringkas(jejak)}
+        for kunci in ("versi_prompt", "chunk_ke_llm", "format_valid", "masalah_format", "teks_mentah"):
+            if kunci in jejak:
+                hasil["trace"][kunci] = jejak[kunci]
         return hasil
     jalankan.__name__ = f"jalankan_{kode.lower()}"
     return jalankan
@@ -108,7 +163,7 @@ def buat_fungsi(kode):
 
 def sambungkan(kamus):
     """Isi kamus SISTEM. Kembalikan daftar kode yang tersambung."""
-    kode = ["B4"]
+    kode = ["B0", "B1", "B2", "B3", "B4"]
     if (ADAPTER / "adapter_model.safetensors").exists():
         kode += ["B5", "B6"]
     else:

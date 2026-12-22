@@ -55,7 +55,7 @@ DAFTAR_KONFIGURASI = {
 # Kode sistem -> fungsi (klaim, as_of). Yang tidak ada di sini memakai fallback.
 SISTEM = {}
 
-# B4–B6 disambungkan ke sistem asli di src/ (lihat sambungan.py). B0–B3 masih fallback.
+# B0–B6 disambungkan ke sistem asli di src/ (lihat sambungan.py).
 # Matikan dengan CEKJABAT_SISTEM_ASLI=0 (mis. di laptop tanpa GPU) untuk demo fallback saja.
 if os.environ.get("CEKJABAT_SISTEM_ASLI", "1") == "1":
     try:
