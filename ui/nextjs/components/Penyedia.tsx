@@ -45,7 +45,7 @@ export function Penyedia({ children }: { children: React.ReactNode }) {
   const [hasilTerakhir, setHasilTerakhir] = useState<HasilPeriksa | null>(null);
 
   const muatUlangInfo = useCallback(() => {
-    fetch("/api/kesehatan", { cache: "no-store" })
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/kesehatan`, { cache: "no-store" })
       .then((r) => r.json())
       .then((d: InfoSistem) => {
         setInfo(d);
@@ -61,7 +61,7 @@ export function Penyedia({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     muatUlangInfo();
-    fetch("/api/contoh").then((r) => r.json()).then(setContoh).catch(() => setContoh([]));
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/contoh`).then((r) => r.json()).then(setContoh).catch(() => setContoh([]));
     // riwayat dibaca setelah hidrasi (server tidak punya localStorage)
     queueMicrotask(() => {
       try {
